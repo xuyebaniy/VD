@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#086ee6">
+<meta name="color-scheme" content="light">
+<title>Лекарственный кабинет пациента · адаптивный прототип 65+</title>
+<meta name="description" content="Лекарственный кабинет пациента: автономный проект интеграционного модуля для ЕМИАС. Рецепты, назначения, приверженность, безопасность терапии и связь с врачом.">
+<style>
+:root{--bg:#f5f8f6;--bg2:#eff8f8;--paper:#fff;--ink:#173b48;--ink2:#284d5c;--muted:#526873;--line:#dbe8e8;--mint:#d8f6ed;--mint2:#edf9f4;--green:#176c57;--aqua:#dceff9;--blue:#236480;--lilac:#ebe5ff;--purple:#655096;--peach:#fff0df;--orange:#9a4b1e;--amber:#ffedca;--amberInk:#845210;--red:#913e3e;--coral:#ffe9e5;--shadow:0 10px 35px rgba(22,66,76,.065);--radius:22px;--base:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 95% 0%,#e4f4ff 0,transparent 34%),radial-gradient(circle at 2% 45%,#ebf9ef 0,transparent 30%),var(--bg);font:400 var(--base)/1.48 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.large{--base:22.5px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:#185d78}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #196c9a;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.5}strong,b{font-weight:760}button,a{-webkit-tap-highlight-color:transparent}
+.shell{max-width:1580px;min-height:100vh;display:grid;grid-template-columns:254px minmax(0,1fr);margin:auto}
+.side{padding:25px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(175deg,#fff 1%,#f6fbfa 80%);border-right:1px solid var(--line);z-index:6}
+.logo{display:flex;gap:12px;align-items:center;padding:9px 11px 17px;text-decoration:none;color:inherit}.logo-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:18px;background:linear-gradient(135deg,#c2efe9,#e0edff);box-shadow:inset 0 2px #fff;flex:none}.logo svg{width:35px;height:35px}.logo b{display:block;letter-spacing:-.035em;font-size:21px;line-height:1.05}.logo small{display:block;font-size:11px;letter-spacing:.03em;color:var(--muted);line-height:1.3;margin-top:5px}.nav-label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#607782;padding:11px 15px 6px}
+.nav{display:flex;flex-direction:column;gap:5px}.nav button{display:flex;align-items:center;gap:13px;min-height:51px;border:0;background:transparent;width:100%;padding:11px 14px;color:#3b5b67;text-align:left;border-radius:16px;font-size:15px;font-weight:650;line-height:1.15}.nav button svg{width:21px;height:21px;flex:none}.nav button.active{background:#e2f6f1;color:#125a4f;box-shadow:inset 0 0 0 1px #c0e6dc}.nav button:hover:not(.active){background:#f0f7f7}.side-foot{margin-top:28px;border-radius:19px;background:var(--aqua);padding:15px;font-size:12px;color:#335b6e;line-height:1.5}.side-foot strong{display:block;margin-bottom:5px}
+.stage{min-width:0;padding:0 34px 50px}.topbar{position:sticky;top:0;z-index:5;background:rgba(247,250,248,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:13px 0;margin:0 0 25px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.top-left{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.eyebrow{font-weight:800;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#356a76}.top-title{font-weight:800;font-size:18px;letter-spacing:-.025em}.mock-pill{border-radius:99px;padding:6px 11px;background:var(--peach);color:#875427;font-size:11px;font-weight:850;border:1px solid #f7dcc0;white-space:nowrap}.role-switch{display:flex;gap:4px;padding:4px;background:#ecf1f0;border-radius:16px;flex-wrap:wrap}.role-switch button{border:0;background:transparent;min-height:43px;padding:9px 12px;border-radius:12px;font-size:13px;color:#4b626c;font-weight:700}.role-switch button.active{background:white;color:#145c6b;box-shadow:0 3px 10px #264a5030}.utility{display:flex;gap:8px;align-items:center}.icon-button{min-width:47px;min-height:47px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:15px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;padding:8px}.icon-button.active{background:var(--mint)}.icon-button .mini{font-size:12px;font-weight:800}.mobile-nav{display:none}
+main{min-width:0}.page-head{margin:0 0 18px}.page-head h1{font-size:clamp(29px,3vw,41px);font-weight:830;letter-spacing:-.052em;line-height:1.06;margin:6px 0 9px}.page-head p{margin:0;color:var(--muted);font-size:17px;max-width:900px}.kicker{font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:#2b7280}.h2{font-size:clamp(22px,2vw,27px);line-height:1.15;letter-spacing:-.035em;margin:0 0 14px}.h3{font-size:19px;line-height:1.2;margin:0 0 9px;letter-spacing:-.015em}.muted{color:var(--muted)}.fine{font-size:12px;color:#5b7180}.section{margin-top:26px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.75fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);min-width:0}.card.flat{box-shadow:none}.tint-mint{background:linear-gradient(135deg,#e6f8f2,#fafdff)}.tint-blue{background:linear-gradient(135deg,#e5f2fb,#fafdff)}.tint-lilac{background:linear-gradient(135deg,#ece6ff,#fafdff)}.tint-peach{background:linear-gradient(135deg,#fff0e2,#fffaf3)}
+.hero{position:relative;background:linear-gradient(114deg,#e0f5f3 0,#eaf5ff 49%,#f3ebff 100%);border:1px solid #d1ebed;border-radius:30px;padding:27px 28px;min-height:210px;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.hero:after{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border:45px solid rgba(255,255,255,.34);border-radius:50%;pointer-events:none}.hero>*{position:relative;z-index:1}.hero h1{font-size:clamp(29px,3vw,43px);line-height:1.08;margin:5px 0 12px;letter-spacing:-.045em}.hero p{max-width:620px;font-size:16px;color:#345762;margin:0}.hero .actions{margin-top:20px}.big-ring{display:grid;place-items:center;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--ringColor,#2d947b) calc(var(--pct,74)*1%),#f1f7f7 0);box-shadow:0 6px 28px #486f8126}.big-ring .inside{display:grid;place-items:center;align-content:center;text-align:center;width:139px;height:139px;border-radius:50%;background:#fff;box-shadow:inset 0 2px 8px #53798118}.big-ring b{font-size:49px;line-height:1;letter-spacing:-.06em}.big-ring span{font-size:11px;font-weight:750;color:var(--muted);max-width:90px;line-height:1.25;margin-top:7px}
+.btn{border:1.5px solid transparent;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 17px;min-height:49px;font-size:15px;font-weight:760;text-align:center;line-height:1.22;background:white;color:var(--ink);transition:background .12s,transform .12s}.btn:active{transform:translateY(1px)}.btn.primary{background:#196f78;color:#fff;border-color:#196f78}.btn.primary:hover{background:#125a61}.btn.soft{background:#e4f5f0;color:#155e55;border-color:#c8eae1}.btn.blue{background:#e4f2fb;color:#225e80;border-color:#cbdfee}.btn.orange{background:#fff1dd;color:#93511e;border-color:#f5d9b4}.btn.warn{background:#ffebe7;color:#883e3d;border-color:#f4d2c8}.btn.ghost{background:white;border-color:#d4e3e3;color:#315363}.btn.sm{padding:8px 12px;min-height:48px;font-size:13px;border-radius:12px}.btn.block{width:100%}.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #d4e6e5;border-radius:99px;padding:6px 10px;background:#fff;font-size:12px;color:#3a5965;font-weight:700}.chip.good{background:#e2f7eb;color:#1c6d50;border-color:#c0e5d4}.chip.mid{background:#fff0d1;color:#76501e;border-color:#f1d9a5}.chip.bad{background:#ffe9e6;color:#883c3c;border-color:#f6ccca}.chip.info{background:#e5f2fa;color:#236484;border-color:#cbdfea}.stat{padding:17px 16px}.stat strong{display:block;font-size:27px;letter-spacing:-.04em}.stat small{font-size:12px;color:var(--muted);display:block;margin-top:5px}.stat .stat-icon{font-size:26px;line-height:1;margin-bottom:9px}.metric-row{margin-top:15px}
+.subbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.info-line{padding:13px 16px;background:#eff7fa;border-left:4px solid #71b7d4;border-radius:14px;color:#2d5668;font-size:14px}.info-line.warning{background:#fff4e7;border-color:#e6ab5c;color:#78501e}.info-line.alert{background:#fff0ee;border-color:#d78a7c;color:#82423a}.divline{height:1px;background:var(--line);margin:17px 0}.group-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.group-title h3{font-size:19px;margin:0}.med-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.event-card{border-radius:20px;background:white;border:1px solid var(--line);padding:16px;box-shadow:var(--shadow)}.event-card.done{background:#f3fbf7;border-color:#bedfd2}.event-card.missed{background:#fff7f5;border-color:#f0c9c2}.event-card.deferred{background:#fff9ed;border-color:#eed9a8}.event-top{display:flex;gap:11px;align-items:start}.time-tile{background:#e7f2f4;min-width:65px;border-radius:12px;padding:9px 6px;text-align:center;font-weight:800;color:#255e6c;font-size:16px}.event-title{font-size:18px;font-weight:800;line-height:1.15}.event-desc{margin-top:4px;font-size:13px;color:#526a75}.event-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.event-actions .btn{flex:1;padding:8px;min-width:110px}.event-state{margin-top:13px;color:#2d675e;font-weight:750;font-size:14px}
+.week-wrap{overflow-x:auto}.week{display:grid;grid-template-columns:repeat(7,minmax(88px,1fr));gap:7px;min-width:690px}.week-day{border:1px solid #dce8e8;border-radius:15px;padding:10px 7px;background:#fff;min-width:0;text-align:center}.week-day.today{background:#eaf8f2;border-color:#80c7b7}.week-day b{font-size:12px;display:block}.week-day small{font-size:11px;color:var(--muted)}.week-slots{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:8px}.week-cell{height:33px;border-radius:9px;border:1px solid #dae8e7;background:#eef5f6;color:#47727e;font-weight:800;font-size:12px}.week-cell.done{background:#c9eddd;color:#16694b}.week-cell.partial{background:#fff0c7;color:#795318}.week-cell.miss{background:#ffe3df;color:#994747}.week-cell.future{background:#f0f4f4;color:#87969b}
+.field{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#365968;font-weight:750}.field input,.field select,.field textarea{width:100%;min-height:49px;padding:11px 13px;border:1.5px solid #cfdfe2;border-radius:13px;background:#fff;color:#173b48;outline-offset:2px;font-size:16px}.field textarea{min-height:100px;resize:vertical}.field-inline{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.field-inline .field{flex:1;min-width:150px}.toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:14px 0}.filter-row{display:flex;gap:7px;flex-wrap:wrap}.filter-row button{background:#fff;border:1px solid #cfdede;border-radius:999px;padding:10px 13px;font-size:13px;font-weight:750;color:#47636f;min-height:44px}.filter-row button.on{background:#dff3f0;color:#185a56;border-color:#8bd2c3}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:19px;background:#fff}.med-table{width:100%;border-collapse:collapse;min-width:790px}.med-table th,.med-table td{padding:13px 12px;text-align:left;border-bottom:1px solid #e7efef;font-size:13px;vertical-align:middle}.med-table th{background:#f1f7f7;color:#4b6570;letter-spacing:.05em;text-transform:uppercase;font-weight:830;font-size:10px}.med-table tbody tr:hover{background:#f8fcfc}.med-table tbody tr:last-child td{border-bottom:0}.med-table td strong{font-size:15px;display:block;color:var(--ink)}.med-table td small{display:block;font-size:12px;color:var(--muted)}.textlink{border:0;background:none;color:#176680;text-decoration:underline;text-decoration-color:#bed0d6;padding:6px 0;text-align:left;font-weight:750;font-size:13px}.bar{height:8px;background:#e7eff0;border-radius:999px;overflow:hidden;margin:5px 0 2px}.bar span{display:block;height:100%;border-radius:999px;background:#3d9e8e;min-width:0}.bar.yellow span{background:#dfad50}.bar.red span{background:#d07f76}.details{padding:20px;border:1px solid #c7e4e0;border-radius:18px;margin:13px 0;background:#f8fcfb}.cal14{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:8px}.cal-cell{min-width:0;background:#eff4f4;border-radius:8px;text-align:center;padding:6px 1px;font-size:11px;font-weight:800}.cal-cell.ok{background:#c5edda;color:#185e47}.cal-cell.no{background:#ffe5df;color:#89443b}.cal-cell.pending{background:#f0f4f4;color:#778a8d}
+.test-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.test-choice{border:1px solid var(--line);background:#fff;border-radius:20px;padding:18px;text-align:left;min-height:140px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}.test-choice:hover{border-color:#66b7ac;background:#f5fcfa}.test-choice strong{font-size:18px}.test-choice span{color:var(--muted);font-size:13px}.progress-track{background:#e4eeef;border-radius:99px;height:11px;overflow:hidden}.progress-track i{display:block;height:100%;background:#339f8e;border-radius:99px;transition:width .2s}.question{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.23;letter-spacing:-.03em;max-width:750px;margin:22px 0}.answer-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.answer-list button{min-height:82px;background:#fff;border:2px solid #d6e4e4;border-radius:18px;font-size:19px;font-weight:800;color:#234957;padding:15px}.answer-list button.chosen{border-color:#22948d;background:#e1f7f0;color:#126054}.answer-list button:hover{border-color:#4aa99d}.result-score{font-size:57px;font-weight:850;line-height:1;color:#1f6370}.history-list{display:grid;gap:9px}.history-item{padding:13px 15px;border:1px solid var(--line);background:#fff;border-radius:14px;display:flex;justify-content:space-between;gap:13px;align-items:center}.history-item b{font-size:15px}.history-item small{color:var(--muted);display:block;font-size:12px}
+.timeline{display:grid;gap:0}.timeline-step{display:grid;grid-template-columns:42px 1fr;gap:13px;position:relative;min-height:80px}.timeline-step:before{content:"";position:absolute;left:20px;top:42px;bottom:-1px;width:2px;background:#d9e6e6}.timeline-step:last-child:before{display:none}.step-dot{width:42px;height:42px;border:2px solid #d5e2e2;border-radius:15px;display:grid;place-items:center;font-weight:800;color:#657d82;background:#f4f8f8;font-size:16px}.step-dot.ok{background:#d5f1e4;color:#1d6c52;border-color:#add9c6}.step-dot.warn{background:#fff1d4;color:#8e5f1f;border-color:#efdaaa}.step-info{padding:2px 0 22px}.step-info strong{font-size:16px}.step-info p{margin:3px 0;font-size:13px;color:var(--muted)}
+.map{height:335px;position:relative;overflow:hidden;border-radius:22px;border:1px solid #cddde3;background:linear-gradient(28deg,#e5f3ed 0,#edf5ed 65%,#e0eefa 100%)}.map svg{position:absolute;inset:0;width:100%;height:100%}.map .pin{position:absolute;transform:translate(-50%,-95%);width:44px;height:44px;border:3px solid #fff;border-radius:50% 50% 50% 6px;rotate:-45deg;background:#2c8e81;color:white;box-shadow:0 5px 13px #31555a55;display:grid;place-items:center;padding:0;font-size:20px}.map .pin span{rotate:45deg;display:block}.map .pin.selected{background:#c96c4c;z-index:2}.map .map-caption{position:absolute;bottom:12px;left:12px;background:#fffffff0;border-radius:10px;padding:7px 10px;color:#486d79;font-size:11px}.pharm-list{display:grid;gap:10px}.pharm{border:1px solid #dbe7e7;background:#fff;border-radius:16px;padding:15px}.pharm.selected{border-color:#6abab0;background:#f5fcfa}.pharm h3{font-size:16px;margin:0 0 4px}.pharm p{font-size:13px;color:var(--muted);margin:3px 0}.pharm .actions{margin-top:9px}
+.chartbox{border:1px solid #dceaea;border-radius:19px;background:#fff;padding:16px;overflow:hidden}.chartbox svg{width:100%;height:auto;max-height:240px;display:block}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#4d6970;margin-top:7px}.legend i{width:13px;height:13px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:5px}.setting-line{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #e6eeee}.setting-line:last-child{border-bottom:0}.setting-line b{display:block;font-size:15px}.setting-line small{font-size:12px;color:var(--muted);display:block}.setting-line input{width:105px;flex:none}.review-item{border:1px solid #e0e9e9;background:#fff;border-radius:18px;padding:18px}.review-item+ .review-item{margin-top:10px}.review-item h3{margin:8px 0;font-size:18px}.review-item p{font-size:14px;color:#425d68;margin:6px 0}.signal{border:1px solid #dbe7e7;background:white;border-radius:18px;padding:17px;margin:11px 0}.signal .signal-head{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.signal h3{font-size:17px;margin:8px 0 5px}.signal p{font-size:14px;color:var(--muted);margin:0 0 10px}.pill-list{display:flex;flex-wrap:wrap;gap:6px}.tag{border-radius:9px;background:#edf5f5;color:#335d66;font-size:12px;padding:6px 9px;font-weight:750}
+.care-link{display:flex;align-items:center;gap:13px;background:#f0f5ff;border:1px solid #dae2f5;border-radius:17px;padding:17px}.care-avatar{width:56px;height:56px;border-radius:17px;background:#d9def6;color:#4d5587;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
+.overlay{position:fixed;inset:0;background:#153646a3;backdrop-filter:blur(5px);z-index:30;display:grid;place-items:center;padding:12px}.modal{width:min(620px,100%);max-height:min(90vh,920px);overflow:auto;border-radius:26px;background:#fff;padding:26px;box-shadow:0 20px 90px #071c2866}.modal h2{font-size:25px;line-height:1.15;margin:0 0 9px}.modal p{color:var(--muted);margin:0 0 16px}.modal .field{margin-bottom:13px}.modal-footer{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}.modal-close{border:1px solid #d7e5e5;border-radius:12px;width:45px;height:45px;background:#fff;float:right;font-size:25px;color:#3c5a66}
+.toast{position:fixed;z-index:45;right:25px;bottom:25px;max-width:min(470px,calc(100vw - 26px));background:#204b57;color:white;border-radius:17px;box-shadow:0 14px 40px #10313c55;padding:13px 15px;display:flex;align-items:center;gap:13px;font-size:14px;font-weight:700}.toast button{background:#fff;color:#1c505b;border:0;border-radius:11px;padding:10px 12px;min-height:42px;font-weight:800;white-space:nowrap}.print-area{display:none}.no-data{border:1px dashed #c6d9db;border-radius:19px;text-align:center;background:#fcfefe;padding:36px 20px;color:#526d77}.nav-scroll-hint{display:none}
+@media(max-width:1190px){.shell{grid-template-columns:218px minmax(0,1fr)}.stage{padding:0 22px 40px}.side{padding:17px 11px}.nav button{padding:10px 10px;font-size:14px;gap:9px}.split{grid-template-columns:1fr}.hero{padding:22px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.med-events{grid-template-columns:1fr}.topbar{align-items:start}}
+@media(max-width:820px){.shell{display:block}.side{display:none}.stage{padding:0 16px 115px}.topbar{margin:0 -16px 17px;padding:12px 16px;position:sticky;top:0}.top-title{font-size:16px}.role-switch{order:3;width:100%;justify-content:space-around}.role-switch button{flex:1}.mobile-nav{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:10;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fffffff5;backdrop-filter:blur(15px);border-top:1px solid #d3e5e5;box-shadow:0 -8px 30px #28586914}.mobile-nav button{min-width:0;min-height:60px;border:0;background:transparent;color:#6d828a;font-size:10px;font-weight:780;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px}.mobile-nav button.active{color:#156b68;background:#e4f5f1;border-radius:16px}.mobile-nav svg{width:24px;height:24px}.nav-scroll-hint{display:block;margin:0 0 11px}.mobile-more{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 9px;margin-bottom:8px}.mobile-more .btn{white-space:nowrap;flex:none}.toast{bottom:calc(92px + env(safe-area-inset-bottom));right:12px}.test-select{grid-template-columns:1fr}}
+@media(max-width:580px){.hero{grid-template-columns:1fr;border-radius:24px;padding:21px}.hero .big-ring{position:absolute;right:12px;top:14px;width:106px;height:106px;opacity:.97}.hero .big-ring .inside{width:82px;height:82px}.hero .big-ring b{font-size:29px}.hero .big-ring span{font-size:8px;max-width:65px}.hero h1{font-size:30px;max-width:calc(100% - 105px)}.hero p{font-size:14px;max-width:calc(100% - 78px);min-height:40px}.hero .actions{margin-top:13px}.hero .actions .btn{width:100%}.stage{padding-left:12px;padding-right:12px}.topbar{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.top-left{gap:8px}.eyebrow{font-size:10px}.top-title{font-size:14px}.mock-pill{font-size:10px;padding:4px 7px}.utility{margin-left:auto}.card{padding:16px;border-radius:19px}.grid2,.grid3,.grid4,.answer-list{grid-template-columns:1fr}.med-events{grid-template-columns:1fr}.event-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.event-actions .btn{font-size:13px;min-width:0}.event-actions .btn:last-child{grid-column:1/-1}.page-head h1{font-size:30px}.page-head p{font-size:15px}.modal{padding:18px;border-radius:21px}.cal14{grid-template-columns:repeat(7,1fr)}.chartbox svg{max-height:200px}.stat strong{font-size:24px}.big-ring{margin:auto}.mobile-nav button{font-size:9px}.btn{font-size:14px}.care-link{align-items:flex-start}}
+@media(max-width:370px){.hero h1{font-size:28px}.event-top{gap:7px}.time-tile{min-width:60px}.event-title{font-size:16px}.role-switch button{font-size:12px;padding:8px 5px}.mobile-nav svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{ @page{size:A4;margin:13mm}body{font-size:10pt;background:white!important;color:#111}.shell,.mobile-nav,.overlay,.toast{display:none!important}.print-area{display:block!important}.print-area h1{font-size:22pt;color:#184d58}.print-area h2{font-size:13pt;color:#184d58;border-bottom:1px solid #ccc;padding-bottom:5px}.print-area p{margin:5px 0}.print-area table{width:100%;border-collapse:collapse;font-size:8.5pt}.print-area th,.print-area td{border:1px solid #bbb;padding:5px;text-align:left}.print-area .report-section{break-inside:avoid}.print-area .report-kpi{display:flex;justify-content:space-between;padding:8px;background:#f4f7f7;border:1px solid #aaa}.print-area .report-foot{font-size:8pt;border-top:1px solid #aaa;margin-top:15px;padding-top:7px} }
+
+/* ========================================================================
+   ЕМИАС-ориентированный интерфейс. Самостоятельный продукт, НЕ фирменный
+   интерфейс и не официальный клиент ЕМИАС. Образец для обсуждения интеграции.
+   Светлые поверхности, насыщенный синий акцент, простая структура ЭМК.
+   ======================================================================== */
+:root{
+  --bg:#f4f7fc;--bg2:#edf4ff;--paper:#fff;
+  --ink:#142b49;--ink2:#253f60;--muted:#526781;--line:#dfe7f2;
+  --mint:#e5f6f0;--mint2:#f2fbf7;--green:#237257;
+  --aqua:#e6f2ff;--blue:#086ce5;--lilac:#eceaff;--purple:#514da6;
+  --peach:#fff1e7;--orange:#a05a23;--amber:#fff0cb;--amberInk:#765018;
+  --red:#983b4d;--coral:#ffe8e9;
+  --shadow:0 8px 26px rgba(26,65,120,.045);--radius:18px;
+  --emias:#0875f7;--emias-deep:#004fae;--emias-tint:#eaf3ff;
+}
+html{scroll-behavior:smooth}
+body{background:#f4f7fc;color:var(--ink)}
+.shell{max-width:1680px;grid-template-columns:264px minmax(0,1fr)}
+.side{background:#fff;border-right:1px solid #e3ebf5;padding:24px 14px}
+.logo{gap:11px;padding:3px 10px 25px;align-items:center}
+.logo-mark{height:46px;width:46px;flex:none;border-radius:13px;background:linear-gradient(160deg,#0b7cf7,#0756ce);box-shadow:0 6px 17px #086ce52c;color:#fff}
+.logo-mark svg{width:26px;height:26px;stroke:white}
+.logo b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.17;color:#112e57}
+.logo small{font-size:10px;color:#597394;line-height:1.25;font-weight:650;margin-top:4px}
+.nav-label{color:#778ba3;padding:8px 13px 10px;letter-spacing:.07em}
+.nav{gap:3px}
+.nav button{border-radius:11px;min-height:51px;font-size:14px;font-weight:650;color:#405b7b;gap:12px;padding:12px 12px}
+.nav button.active{background:#e8f2ff;color:#065fc8;box-shadow:inset 3px 0 #117cff}
+.nav button:hover:not(.active){background:#f4f8fd}
+.nav button svg{stroke-width:2.1;width:20px;height:20px}
+.side-foot{background:#edf5ff;border:1px solid #d6e7ff;color:#40658e;border-radius:14px;font-size:11px}
+.side-foot strong{font-size:12px;color:#1159a8}
+.stage{padding:0 32px 48px}
+.topbar{background:rgba(255,255,255,.97);border-bottom:1px solid #e5edf7;padding:15px 0;margin-bottom:25px;gap:12px}
+.eyebrow{color:#3771b2;letter-spacing:.075em;font-size:10px}
+.top-title{font-size:18px;letter-spacing:-.02em;color:#143a6c}
+.mock-pill{background:#eef5ff;color:#1964bf;border-color:#d6e6ff;font-weight:750;font-size:10px}
+.role-switch{background:#eef3f9;border:1px solid #e2eafa;border-radius:12px}
+.role-switch button{border-radius:9px;color:#56708e;font-weight:650}
+.role-switch button.active{color:#075cba;box-shadow:0 2px 8px #1b5bad17}
+.icon-button{border-color:#dae6f3;border-radius:11px;color:#14558f}
+.icon-button.active{background:#e4f1ff}
+.page-head{margin-bottom:21px}
+.page-head h1{color:#152c4e;font-weight:800;font-size:clamp(29px,3vw,39px);letter-spacing:-.045em}
+.page-head p{color:#59708c;line-height:1.5;font-size:16px}
+.kicker{color:#2168ba;letter-spacing:.085em;font-weight:850}
+.h2,.h3{color:#183a68}
+.card{border:1px solid #e0e8f3;border-radius:17px;box-shadow:0 7px 26px #1c55900a;padding:22px}
+.tint-mint{background:linear-gradient(130deg,#edfaf6,#f9fdff)}
+.tint-blue{background:linear-gradient(130deg,#e8f3ff,#fafdff)}
+.tint-lilac{background:linear-gradient(130deg,#efedff,#fcfdff)}
+.tint-peach{background:linear-gradient(130deg,#fff2e7,#fffafd)}
+.hero{background:linear-gradient(118deg,#065dc5 0%,#0d78ef 64%,#4da4f3 100%);border:1px solid #197de9;color:#fff;border-radius:22px;min-height:215px;box-shadow:0 12px 32px rgba(7,95,205,.15)}
+.hero:after{border-color:rgba(255,255,255,.10)}
+.hero h1,.hero p,.hero .kicker{color:#fff}
+.hero .kicker{opacity:.92}
+.hero p{color:#e9f4ff;font-size:16px}
+.hero .chip{background:#ffffffeb;color:#164d96;border:1px solid #ffffffcc}
+.hero .chip.mid,.hero .chip.bad,.hero .chip.good{background:#fff;color:#145ba6}
+.hero .btn.soft{background:#fff;color:#0557b4;border-color:#fff}
+.hero .big-ring{box-shadow:0 7px 25px #043f8c4a;background:conic-gradient(#fff calc(var(--pct,74)*1%),#ffffff40 0)}
+.hero .big-ring .inside{box-shadow:none;background:#fff}
+.big-ring b{color:#134b8d}
+.hero .big-ring span{color:#42678f}
+.btn{border-radius:11px;font-weight:700}
+.btn.primary{background:#086ee8;border-color:#086ee8}
+.btn.primary:hover{background:#005bbf}
+.btn.soft{background:#eaf3ff;color:#0b62c5;border-color:#d4e7fd}
+.btn.blue{background:#e6f2ff;color:#0b62bc;border-color:#cce0fc}
+.btn.ghost{border-color:#dce6f2;color:#345a7f}
+.btn.warn{background:#fff0ec;color:#943e41;border-color:#f3d6d0}
+.chip{border-color:#dbe7f4;color:#40617f}
+.chip.good{background:#e7f7ef;color:#1c6c4c;border-color:#ceebda}
+.chip.mid{background:#fff3dc;color:#80571a;border-color:#f4deb1}
+.chip.bad{background:#fff0ee;color:#99414a;border-color:#f4d4d3}
+.chip.info{background:#eaf3ff;color:#1467c0;border-color:#d3e5fc}
+.info-line{background:#eef6ff;color:#285e98;border-left-color:#3792f0;border-radius:12px}
+.info-line.warning{background:#fff8eb;color:#73541d;border-left-color:#e7b05b}
+.info-line.alert{background:#fff0f1;color:#844051;border-left-color:#dd8a98}
+.event-card{border-radius:16px}
+.event-card.done{background:#f1faf6;border-color:#d2ebdf}
+.time-tile{background:#eaf3ff;color:#075aba}
+.week-day.today{background:#e7f2ff;border-color:#79b5fc}
+.week-cell.done{background:#dff4eb;color:#145e4b}
+.week-cell.future{background:#f2f6fa;color:#637d9c}
+.field{color:#365d85}
+.field input,.field select,.field textarea{border-color:#ceddee;color:#193956;border-radius:11px}
+.filter-row button{border-color:#d5e1ef;color:#45617d}
+.filter-row button.on{background:#e7f2ff;color:#065ebf;border-color:#99c7f8}
+.table-scroll{border-color:#e1e9f2;border-radius:14px}
+.med-table th{background:#f2f7fd;color:#547398}
+.med-table td{border-color:#eaf0f7}
+.med-table tbody tr:hover{background:#f7fbff}
+.med-table th,.med-table td{padding:14px 12px}
+.textlink{color:#095cbd;text-decoration-color:#c4daf5}
+.bar{background:#e4edf7}
+.bar span{background:#1686ee}
+.details{background:#f8fbff;border-color:#cfe1fa}
+.question{color:#193c69}
+.answer-list button{color:#194776;border-color:#d5e5f6}
+.answer-list button.chosen{border-color:#1478ec;background:#e6f2ff;color:#0c5bbb}
+.answer-list button:hover{border-color:#70acf1}
+.progress-track{background:#e6effa}
+.progress-track i{background:#1685ee}
+.result-score{color:#1465bd}
+.step-dot{border-radius:12px;background:#f2f7fe;border-color:#d8e5f5;color:#5a7a9f}
+.step-dot.ok{background:#e1f5ec;border-color:#aee3cf;color:#187257}
+.step-dot.warn{background:#fff3da;border-color:#f3dbaa;color:#8b5a1c}
+.timeline-step:before{background:#dce8f4}
+.map{background:#edf5ff;border-color:#d2e1f2;border-radius:17px}
+.map .pin{background:#197ce4}
+.map .pin.selected{background:#f18a54}
+.pharm.selected{border-color:#71b0f5}
+.care-link{background:#edf5ff;border-color:#d5e6f9}
+.care-avatar{background:#dcecff;color:#1c60b1}
+.modal{border-radius:20px}
+.toast{background:#194d85}
+.nav-scroll-hint{scroll-margin-top:112px}
+.integration-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:15px 0}
+.integration-node{padding:19px;border:1px solid #d8e7fa;background:#f7fbff;border-radius:15px;min-width:0}
+.integration-node strong{display:block;color:#1256a5;font-size:18px;margin:6px 0}
+.integration-node p{font-size:13px;color:#55718e;margin:0;line-height:1.55}
+.integration-node .node-step{color:#1b7ad7;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.1em}
+.integration-list{display:grid;gap:9px;margin:13px 0}
+.integration-list article{border:1px solid #dfeaf7;background:#fff;border-radius:13px;padding:15px;display:grid;grid-template-columns:minmax(150px,.7fr) 1.3fr;gap:15px}
+.integration-list strong{color:#154d8a;font-size:15px}
+.integration-list span{font-size:13px;color:#53708d}
+.integration-kpi{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.integration-kpi .chip{padding:8px 12px}
+@media(max-width:1100px){.integration-stack{grid-template-columns:1fr}.integration-node{padding:14px}}
+@media(max-width:820px){.side{display:none}.stage{padding:0 16px 112px}.topbar{margin:0 -16px 20px;padding:10px 16px;background:#fff}.mobile-nav{border-color:#dbe8f7;background:#fffffff9;box-shadow:0 -9px 20px rgba(31,84,149,.12)}.mobile-nav button.active{color:#086ee8!important}.role-switch{border-color:#e2eafa}.page-head h1{font-size:31px}.integration-stack{grid-template-columns:1fr}}
+@media(max-width:580px){.hero{background:linear-gradient(130deg,#0867d5,#2a91f5);border-radius:18px;min-height:205px}.hero h1{font-size:27px}.hero p{font-size:13.5px;max-width:calc(100% - 90px)}.hero .big-ring{width:104px;height:104px}.hero .big-ring .inside{width:83px;height:83px}.hero .big-ring b{font-size:24px!important}.hero .big-ring span{font-size:8px}.stage{padding-left:12px;padding-right:12px}.topbar{margin-left:-12px;margin-right:-12px}.card{padding:16px}.top-left{gap:7px}.top-title{font-size:14px}.integration-list article{grid-template-columns:1fr;gap:4px}.integration-node{padding:14px}}
+@media print{.hero{background:white!important;color:#123a70!important;border-color:#ddd!important}.hero h1,.hero p,.hero .kicker{color:#123a70!important}}
+/* Larger touch surfaces for older patients */
+.role-switch button{min-height:48px}
+@media(max-width:580px){.event-title{font-size:18px}.event-desc{font-size:14px}.event-state{font-size:14px}.btn.sm{font-size:14px;min-height:49px}.page-head p{font-size:16px}.topbar .eyebrow{line-height:1.3;max-width:270px}.mobile-nav button{min-height:54px}}
+
+
+/* ========================================================================
+   ЕМИАС reference-aligned visual shell · 15.11.2026
+   UI only: no clinical logic, event handlers or integration protocol changes.
+   Reference: white global navigation, cool gray canvas, blue action buttons,
+   flat white section panels, neutral UI type (not Futura / display bold).
+   ======================================================================== */
+:root {
+  --bg:#f4f5f7;--bg2:#f4f5f7;--paper:#ffffff;
+  --ink:#121923;--ink2:#263242;--muted:#657182;
+  --line:#e5e8ee;--mint:#eff8f5;--mint2:#f3faf8;
+  --green:#237858;--aqua:#eff6ff;--blue:#0666f5;
+  --lilac:#f4f3fc;--purple:#5e599a;--peach:#fff4e9;
+  --orange:#a25414;--amber:#fff4e1;--amberInk:#82540b;
+  --red:#a83c42;--coral:#fff0ee;
+  --shadow:none;--radius:14px;--base:18px;
+}
+html {scroll-behavior:smooth}
+body {background:#f4f5f7!important; color:#131821!important;
+  font:400 var(--base)/1.45 Arial,"Helvetica Neue","Segoe UI",sans-serif!important;
+  letter-spacing:0!important;-webkit-font-smoothing:antialiased}
+body.large {--base:22.5px}
+button,input,select,textarea {font-family:Arial,"Helvetica Neue","Segoe UI",sans-serif!important;letter-spacing:0!important}
+strong,b {font-weight:600!important}
+h1,h2,h3,h4 {letter-spacing:0!important}
+button:focus-visible, a:focus-visible, summary:focus-visible {outline:3px solid #0666f5;outline-offset:3px}
+/* Global header follows the desktop portal shown in supplied EMIAS screenshots. */
+.emias-sitebar {height:64px;position:sticky;top:0;z-index:50;display:flex;gap:27px;align-items:center;
+  padding:0 max(18px,calc((100vw - 1580px)/2 + 18px));background:#fff;border-bottom:1px solid #e7e9ee}
+.emias-sitebrand {display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap}
+.emias-wordmark {font-family:Arial,"Helvetica Neue",sans-serif;position:relative;color:#151b25;
+  font-size:27px;font-weight:400;letter-spacing:-1.8px;line-height:1;display:inline-block}
+.emias-logo-accent {position:absolute;width:12px;height:3px;background:#0867f4;right:4px;top:-4px;box-shadow:-16px 27px #0867f4}
+.emias-brand-caption {font-size:10px;color:#66778e;margin-left:6px;border-left:1px solid #dde4ef;padding-left:9px}
+.emias-site-links {display:flex;gap:24px;align-items:center;align-self:stretch;flex:1;min-width:0;overflow:auto hidden;scrollbar-width:none}
+.emias-site-links::-webkit-scrollbar {display:none}
+.emias-site-links button {position:relative;height:100%;white-space:nowrap;padding:0 0 2px;
+ border:0;border-radius:0;background:transparent;color:#111820;font-size:16px;font-weight:400;flex:none}
+.emias-site-links button:hover {color:#0666f5}
+.emias-site-links button.active:after {position:absolute;content:"";bottom:0;left:0;right:0;height:2px;background:#0666f5}
+.emias-profile-menu {flex:none;position:relative}
+.emias-profile-menu summary {min-width:177px;min-height:39px;display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:#f4f5f7;border-radius:9px;font-size:15px;font-weight:400;cursor:pointer;list-style:none}
+.emias-profile-menu summary::-webkit-details-marker {display:none}
+.emias-profile-menu .chevron{margin-left:auto}
+.emias-profile-drop {position:absolute;right:0;top:calc(100% + 8px);width:240px;background:#fff;
+  padding:10px;border:1px solid #e0e5ed;border-radius:11px;box-shadow:0 10px 24px #141f3426;z-index:70}
+.emias-profile-drop .profile-caption {font-size:12px;color:#647387;margin:5px 8px 7px}
+.emias-profile-drop button {display:block;width:100%;border:0;border-radius:7px;padding:12px 10px;text-align:left;
+  min-height:46px;background:#fff;font-size:15px;font-weight:400;color:#18212d}
+.emias-profile-drop button:hover,.emias-profile-drop button.active {background:#eff5ff;color:#0666f5}
+.profile-notice {margin:8px 4px 0;padding-top:10px;border-top:1px solid #e8edf3;color:#6e7781;font-size:11px;line-height:1.4}
+/* Side rail and workspace */
+.shell{max-width:1580px;grid-template-columns:259px minmax(0,1fr);gap:12px;margin:0 auto;min-height:calc(100vh - 64px)}
+.side {height:calc(100vh - 64px);top:64px;padding:32px 0 14px 12px;background:transparent;border:0;overflow-y:auto}
+.side .logo {display:none}
+.emias-aside-context {padding:0 3px 0 0;margin-bottom:15px}
+.emias-aside-info {display:flex;align-items:center;gap:9px;min-height:49px;border-radius:10px;background:#fff;
+  padding:0 14px;color:#0568fc;font-size:16px;white-space:nowrap}
+.emias-aside-info svg {flex:none}
+.side-chevron {margin-left:auto;color:#0568fc;font-size:22px}
+.emias-aside-sub{padding:9px 8px 0;color:#728097;font-size:12px}
+.nav-label{font-size:13px;font-weight:400;letter-spacing:0;color:#3c495b;text-transform:none;padding:6px 12px 11px}
+.nav {background:#fff;border-radius:14px;padding:9px 0;gap:0;border:none;overflow:hidden}
+.nav button {min-height:48px;border-radius:0;gap:9px;padding:10px 14px;background:#fff!important;
+  color:#0666f5;font-size:15px;font-weight:400;letter-spacing:0!important;box-shadow:none!important;border-left:3px solid transparent}
+.nav button svg{width:18px;height:18px;stroke-width:1.7}
+.nav button.active {background:#eaf2ff!important;border-left:3px solid #0666f5;color:#005ee7!important;font-weight:600}
+.nav button:hover:not(.active){background:#f5f8fe!important}
+.side-foot {border-radius:0;background:transparent;border:0;border-top:1px solid #e1e6eb;padding:13px 10px;
+  font-size:11px;color:#7a8594;line-height:1.5;margin:18px 0 0}
+.side-foot strong {color:#5e6978!important;font-size:11px;font-weight:500!important}
+.stage {padding:0 24px 55px 0;min-width:0}
+.topbar {position:static;background:transparent;backdrop-filter:none;border:0;padding:26px 0 17px;
+  margin:0 0 2px;flex-wrap:wrap;gap:9px}
+.eyebrow{color:#788295;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none}
+.top-title {color:#121b2a;font-size:20px;font-weight:500;letter-spacing:0}
+.mock-pill {color:#697b8f;background:#edf1f5;border:1px solid #e5e9f0;border-radius:7px;font-size:10px;font-weight:400;padding:5px 9px}
+.role-switch {background:#fff;border:1px solid #e5e8ee;border-radius:9px;padding:3px;gap:3px}
+.role-switch button {font-size:14px;font-weight:400;color:#414b5b;min-height:42px;border-radius:7px;padding:8px 13px}
+.role-switch button.active {background:#0666f5;color:#fff;box-shadow:none}
+.icon-button {border:1px solid #e4e8ee;border-radius:9px;background:#fff;color:#192c48;min-height:46px;min-width:46px;font-weight:400}
+.icon-button.active {background:#edf4ff}
+/* Typography */
+.page-head {margin:2px 0 20px}
+.page-head h1 {font-size:clamp(26px,3vw,32px);font-weight:500!important;letter-spacing:0;line-height:1.18;color:#151c27;margin:8px 0 7px}
+.page-head p {font-size:16px;line-height:1.5;color:#5a6676}
+.kicker {font-size:12px;color:#53718d;letter-spacing:0;font-weight:400;text-transform:none}
+.h2 {font-size:23px;font-weight:500;letter-spacing:0;line-height:1.25;color:#171e2b}
+.h3 {font-size:18px;font-weight:600;letter-spacing:0;line-height:1.3;color:#1b2631}
+.group-title h3{font-size:18px;font-weight:500}
+.fine,.muted {color:#657182}
+.section {margin-top:20px}
+/* Cards and content: white and quiet, as in screenshot. */
+.card {background:#fff;border:0;border-radius:14px;box-shadow:none;padding:24px}
+.tint-mint,.tint-blue,.tint-lilac,.tint-peach {background:#fff}
+.grid2,.grid3{gap:13px}
+.hero {border:0;border-radius:13px;box-shadow:none;min-height:204px;padding:27px 30px;
+  background:linear-gradient(111deg,#2d53ed 0%,#2d9ded 100%)!important;color:white}
+.hero:after {display:none}
+.hero .kicker {color:#e8f1ff;font-weight:400}
+.hero h1 {font-weight:500!important;font-size:clamp(25px,2.7vw,35px);line-height:1.15;letter-spacing:0;color:#fff;margin:7px 0 9px}
+.hero p {font-size:16px;color:#fff;line-height:1.5;font-weight:400}
+.hero .chip {background:#fff;color:#0d5ecd;border:0}
+.hero .btn.soft {background:#fff;color:#0666f5;border-color:#fff}
+.hero .btn.primary {background:#fff;color:#0666f5;border-color:#fff}
+.hero .big-ring {width:154px;height:154px;box-shadow:none;
+  background:conic-gradient(#fff calc(var(--pct,74)*1%),#ffffff55 0)}
+.hero .big-ring .inside {width:132px;height:132px;background:#fff;box-shadow:none}
+.big-ring b {font-size:42px!important;color:#151b25;font-weight:500!important;letter-spacing:0}
+.big-ring span{color:#627080;font-size:12px;font-weight:400}
+.btn {border:1px solid #e0e5ed;border-radius:9px;min-height:48px;padding:11px 16px;background:#fff;
+  box-shadow:none;color:#0666f5;font-size:15px;font-weight:500;letter-spacing:0}
+.btn.primary {background:#0666f5;color:#fff;border-color:#0666f5}
+.btn.primary:hover{background:#0058d9}
+.btn.soft,.btn.blue {background:#ecf3ff;border-color:#e0edff;color:#0065ed}
+.btn.ghost {color:#0666f5;background:#fff;border-color:#cfe0f7}
+.btn.orange {background:#fff1e3;color:#a05d18;border-color:#f3ddbf}
+.btn.warn {background:#fff0ed;color:#a0443c;border-color:#f1ceca}
+.btn.sm {font-size:14px;border-radius:9px;min-height:46px}
+.chip,.tag {border:1px solid #e2e9f4;background:#f5f7fa;color:#304867;font-size:12px;
+  font-weight:400;border-radius:7px;letter-spacing:0}
+.chip.good {background:#eaf7ef;color:#236c42;border-color:#d4eadd}
+.chip.mid {background:#fff4df;color:#835518;border-color:#f2dfb9}
+.chip.bad {background:#fff0ee;color:#934141;border-color:#f0d2ce}
+.chip.info {background:#eaf3ff;color:#075cba;border-color:#d5e7fb}
+.stat {padding:19px 16px}
+.stat strong {font-size:27px;font-weight:500!important;letter-spacing:0;color:#172432}
+.stat .stat-icon{color:#0666f5}
+.stat small{font-size:14px;color:#677386}
+.info-line {border:0;border-left:3px solid #0066f5;background:#ecf3ff;border-radius:8px;color:#284c78}
+.info-line.warning{background:#fff6e9;color:#85571d;border-left-color:#ffa52b}
+.info-line.alert{background:#fff1ee;color:#994443;border-left-color:#da6d62}
+.event-card,.signal,.compare-box,.integration-node,.integration-list article {
+  border-radius:12px;background:#fff;border:1px solid #e5e9f0;box-shadow:none}
+.event-card.done{background:#f6fcf8;border-color:#cde5d9}
+.event-card.deferred{background:#fffbf3;border-color:#f3e4cb}
+.event-card.missed{background:#fff8f7;border-color:#f2d2cd}
+.time-tile{background:#edf4ff;border-radius:8px;color:#0864cc;font-size:16px;font-weight:500}
+.event-title{font-weight:500;color:#172333}
+.event-state{font-weight:500}
+.week-day{border-radius:9px}
+.week-day.today{background:#eff5ff;border-color:#99c0f7}
+.week-cell.done{background:#e1f4e9}
+.field{font-weight:400;color:#36465a}
+.field input,.field textarea,.field select {border:1px solid #cdd8e7;border-radius:8px;padding:11px 13px;color:#1c2836;font-weight:400;background:#fff}
+.filter-row button {border-radius:8px;font-weight:400;color:#526377}
+.filter-row button.on{background:#eaf2ff;border-color:#a5c6f2;color:#0666f5}
+.table-scroll{border:1px solid #e4e7ed;border-radius:10px;box-shadow:none}
+.med-table th {background:#f5f7fa;color:#414e5b;font-weight:500}
+.med-table td{border-color:#ecedf1}
+.med-table th,.med-table td {padding:14px 12px}
+.med-table tbody tr:hover {background:#f7f9fd}
+.bar{background:#e6edf6}
+.bar span{background:#076cf4}
+.details{border-radius:10px;background:#f7faff;border-color:#dce8fb}
+.textlink{color:#0666f5}
+.answer-list button{border-radius:10px;font-weight:400}
+.answer-list button.chosen{background:#eaf2ff;color:#0666f5;border-color:#0666f5}
+.question{font-weight:500;color:#1d2835}
+.progress-track i{background:#0666f5}
+.result-score{font-weight:500;color:#0963d8}
+.timeline-step:before{background:#dae2ef}
+.step-dot{border-radius:8px;background:#edf4ff;color:#0066e5}
+.map{background:#eaf4ff;border:1px solid #c5dffa;border-radius:10px}
+.care-link{border-radius:10px;background:#f3f7fd;border:1px solid #dce8f7}
+.modal{border-radius:15px;background:#fff;box-shadow:0 12px 40px #0b2d5740}
+.toast{background:#184e8d}
+.no-data{color:#596b7e}
+.integration-node{background:#fff}
+.integration-node strong{color:#1261bd;font-size:17px;font-weight:500!important}
+.integration-list article{background:#fff}
+.integration-list strong{color:#1e4771;font-weight:500!important}
+.integration-node .node-step{letter-spacing:0;font-weight:500}
+/* avoid falsely portraying as a connected official EMIAS module */
+.emias-connector-note{font-size:12px;color:#7b8695}
+.mobile-nav{box-shadow:none;background:#fff}
+@media(max-width:1100px){
+  .emias-sitebar{gap:18px;padding:0 14px}.emias-site-links{gap:17px}.emias-site-links button{font-size:14px}
+  .shell{grid-template-columns:228px minmax(0,1fr);gap:10px}.stage{padding-right:14px}
+  .side{padding-left:8px}.nav button{font-size:14px;padding:10px 9px}
+}
+@media(max-width:820px){
+ .emias-sitebar{height:auto;min-height:64px;display:flex;flex-wrap:wrap;gap:0 12px;align-content:center;padding:10px 12px 0;z-index:40}
+ .emias-sitebrand{height:40px}.emias-wordmark{font-size:23px}.emias-brand-caption{font-size:9px}
+ .emias-profile-menu{margin-left:auto}.emias-profile-menu summary{min-width:40px;min-height:38px;padding:9px}
+ .emias-profile-menu summary span{display:none}.emias-profile-menu .chevron{width:13px}
+ .emias-site-links{height:48px;order:4;flex:0 0 100%;gap:18px;overflow-x:auto}
+ .emias-site-links button{font-size:14px}
+ .shell{display:block;min-height:calc(100vh - 109px)}.side{display:none}
+ .stage{padding:0 14px 110px}
+ .topbar{padding:13px 0 16px;margin:0 0 2px;background:transparent;position:static;gap:7px}
+ .top-left{display:flex;flex:1 1 100%;justify-content:space-between}
+ .topbar .eyebrow{display:none}.top-title{font-size:16px}
+ .mock-pill{font-size:10px}.role-switch{flex:1;order:0;width:auto;justify-content:flex-start}
+ .role-switch button{flex:1;min-height:44px;font-size:13px}
+ .utility{order:1;margin-left:0}
+ .mobile-nav{border-top:1px solid #e4e9f1;background:#fff;box-shadow:none}
+ .mobile-nav button{font-weight:400;color:#5e6e82;border-radius:0}
+ .mobile-nav button.active{background:#ecf3ff;border-radius:8px;color:#0666f5!important}
+ .nav-scroll-hint{margin-bottom:8px}
+ .mobile-more .btn{white-space:nowrap}
+}
+@media(max-width:580px){
+ .emias-sitebar{padding:7px 10px 0}
+ .emias-brand-caption{display:none}
+ .stage{padding:0 11px 110px}
+ .topbar{margin:0;padding:10px 0 12px}
+ .top-left{flex-direction:row;align-items:center;gap:5px}
+ .top-title{font-size:15px}.mock-pill{font-size:9px;padding:4px 6px}
+ .role-switch{width:calc(100% - 111px);min-width:0}
+ .role-switch button{font-size:12px;min-height:43px;padding:8px 6px}
+ .utility{flex:0 0 99px;gap:5px;margin-left:auto;justify-content:flex-end}
+ .icon-button{min-width:44px;min-height:44px;padding:6px}
+ .page-head h1{font-size:26px}.page-head p{font-size:15px}
+ .hero{padding:22px 16px;border-radius:12px;min-height:200px}
+ .hero h1{font-size:24px;max-width:calc(100% - 100px)}
+ .hero p{font-size:14px;max-width:calc(100% - 91px)}
+ .hero .big-ring{width:100px;height:100px;right:12px;top:18px}
+ .hero .big-ring .inside{width:83px;height:83px}
+ .hero .big-ring b{font-size:25px!important}
+ .hero .big-ring span{font-size:8px}
+ .card{padding:16px;border-radius:12px}
+ .grid2,.grid3,.grid4,.answer-list{grid-template-columns:1fr}
+ .event-card{border-radius:10px}.event-actions .btn{min-height:45px}
+ .btn{font-size:14px;min-height:46px}
+ .mobile-nav{padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
+ .mobile-nav button{font-size:10px;min-height:56px}
+}
+@media print{
+ .emias-sitebar{display:none!important}
+ .shell,.mobile-nav,.overlay,.toast{display:none!important}
+}
+
+
+/* ===== EMIAS.INFO-inspired adaptive mobile experience ===== */
+.emias-native-header,.mobile-landing,.mobile-med-cards{display:none}
+.mobile-med-item{display:block}
+@media(max-width:820px){
+ .mobile-inline-details{margin:0 0 13px;scroll-margin-top:128px}
+ .mobile-inline-details>.details{display:block!important}
+ .mobile-med-cards~.details{display:none!important}
+ html,body{background:#f3f4f6!important;font-family:Arial,'Helvetica Neue',sans-serif!important}
+ .emias-sitebar{display:none!important}
+ .emias-native-header{display:block;background:#087df8;color:#fff;position:sticky;top:0;z-index:65;padding:calc(9px + env(safe-area-inset-top)) 17px 14px;min-height:104px;box-shadow:0 1px 0 #0076ed}
+ .native-topline{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.06em;color:#ebf5ff;margin-bottom:13px}
+ .native-headrow{display:flex;align-items:center;gap:11px}
+ .native-policy{border:0;background:transparent;color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;gap:9px;min-height:48px;flex:1;text-align:left;padding:0}
+ .native-policy svg{height:22px;width:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+ .native-right{display:flex;gap:4px;align-items:center}
+ .native-right button{display:grid;place-items:center;width:46px;height:46px;border:0;background:transparent;color:#fff;padding:0}
+ .native-right svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+ .shell{display:block;background:#f3f4f6}
+ .stage{padding:0 13px calc(96px + env(safe-area-inset-bottom));min-height:calc(100dvh - 180px)}
+ .topbar{padding:10px 1px 12px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+ .topbar .top-left{display:none}
+ .role-switch{flex:1 1 auto;order:1;width:auto;border-radius:9px;background:#e7e9ed;border:0;padding:3px}
+ .role-switch button{color:#3a4759;background:transparent;font-size:14px;font-weight:500;min-height:41px}
+ .role-switch button.active{color:#006bf1;background:#fff;box-shadow:0 1px 4px #172c4230}
+ .utility{order:2;flex:0 0 auto;gap:5px}
+ .icon-button{background:#fff;color:#0075ed;border:0;min-width:45px;height:45px;border-radius:9px}
+ #mobileShortcuts{display:none;margin:6px 0 17px;background:#fff;border-radius:13px;padding:12px;box-shadow:none}
+ body.mobile-more-open #mobileShortcuts{display:block}
+ .mobile-more{display:flex;flex-direction:column;gap:0}
+ .mobile-more .btn{width:100%;background:#fff!important;color:#121b24!important;border:0!important;border-radius:0!important;border-bottom:1px solid #e9eaed!important;min-height:53px;text-align:left;justify-content:flex-start;padding:15px 12px;font-weight:500}
+ .mobile-more .btn:last-child{border-bottom:0!important}
+ .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:69;display:grid;grid-template-columns:repeat(3,1fr)!important;background:#fff!important;min-height:73px;padding:7px 10px calc(8px + env(safe-area-inset-bottom))!important;border-top:1px solid #e5e7eb;box-shadow:0 -3px 15px #10233f0b!important}
+ .mobile-nav button{font-size:12px!important;min-height:56px!important;display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column;color:#989da5!important;font-weight:400!important;background:transparent!important;border:none!important;border-radius:0!important;padding:5px 3px!important}
+ .mobile-nav button svg{width:25px;height:25px;stroke-width:2.0}
+ .mobile-nav button.active{color:#006af3!important;background:none!important;font-weight:500!important}
+ .page-head{margin:9px 0 18px}
+ .page-head .kicker{display:none}
+ .page-head h1{font-size:24px!important;font-weight:600!important;letter-spacing:-.2px!important}
+ .page-head p{font-size:15px;line-height:1.42}
+ .h2{font-size:21px!important;font-weight:600!important}
+ .card{border-radius:16px;background:#fff;box-shadow:none!important;padding:17px}
+ .section{margin-top:17px}
+ .btn{border-radius:10px;font-size:15px}
+ .mobile-landing{display:block}
+ .mobile-landing h2{font-size:21px;font-weight:600;margin:18px 2px 14px;color:#1a1c20}
+ .mobile-home-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:9px;margin:5px 3px 16px}
+ .mobile-home-intro strong{font-size:25px;line-height:1.12;font-weight:600;color:#11161b;display:block}
+ .mobile-home-intro small{display:block;font-size:13px;color:#687484;margin-top:6px}
+ .mobile-home-intro .native-role-tag{font-size:11px;line-height:1.2;color:#0a67df;background:#e3eeff;border-radius:8px;padding:7px 9px;max-width:135px;text-align:right}
+ .mobile-health-mini{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:15px 14px;margin-bottom:18px}
+ .mobile-health-mini .m-progress{border-radius:9px;background:#e6f0ff;color:#006bf0;font-size:24px;padding:12px 8px;text-align:center;min-width:78px;font-weight:600}
+ .mobile-health-mini b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+ .mobile-health-mini span{color:#68717f;font-size:13px;line-height:1.35;display:block;margin-top:5px}
+ .mobile-nav-group{background:#fff;border-radius:16px;overflow:hidden;margin:0 0 18px}
+ .mobile-nav-row{display:flex;align-items:center;gap:13px;width:100%;border:0;background:#fff;color:#17212c;text-align:left;min-height:70px;padding:0 16px;position:relative}
+ .mobile-nav-row::after{content:'';position:absolute;bottom:0;left:65px;right:0;height:1px;background:#e9e9ea}
+ .mobile-nav-row:last-child::after{display:none}
+ .mobile-nav-row .m-svg{flex:none;width:37px;height:37px;border-radius:10px;background:#e5f0ff;display:grid;place-items:center;color:#0073fa}
+ .mobile-nav-row .m-svg svg{width:23px;height:23px;stroke-width:1.8}
+ .mobile-nav-row .m-label{min-width:0;flex:1;font-size:17px;font-weight:500;line-height:1.2}
+ .mobile-nav-row .m-label small{display:block;color:#747c87;font-size:13px;font-weight:400;margin-top:5px}
+ .mobile-nav-row .m-end{font-size:27px;font-weight:200;color:#c1c5ca;line-height:1}
+ .mobile-nav-row:active{background:#f1f7ff}
+ .mobile-clinical-note{font-size:12px;margin:4px 2px 15px;color:#677687;line-height:1.4}
+ .mobile-landing~.hero,.mobile-landing~.metric-row{display:none!important}
+ .mobile-landing~.section .section{margin-top:12px}
+ .mobile-landing~.section:empty{display:none}
+ .mobile-med-cards{display:block;margin:13px 0 16px}
+ .mobile-med-card{background:#fff;border-radius:14px;margin-bottom:9px;padding:13px 14px;display:flex;align-items:center;gap:9px}
+ .mobile-med-card .med-icon{flex:none;background:#eaf3ff;color:#006bf0;border-radius:11px;height:43px;width:43px;display:grid;place-items:center}
+ .mobile-med-card .med-icon svg{width:23px;height:23px}
+ .mobile-med-card .med-info{flex:1;min-width:0}
+ .mobile-med-card .med-info strong{font-size:16px;font-weight:600;color:#101820;display:block;line-height:1.2}
+ .mobile-med-card .med-info small{display:block;font-size:12px;line-height:1.35;color:#67717d;margin-top:5px}
+ .mobile-med-card .med-adh{font-size:15px;color:#0571ee;font-weight:600;margin-right:4px}
+ .mobile-med-card .med-open{font-size:14px;color:#006af1;padding:9px 1px 9px 5px;border:none;background:transparent}
+ #appMain:has(.mobile-med-cards) .table-scroll{display:none!important}
+ .details{background:#fff;padding:13px}
+ .grid3.metric-row{display:none}
+ .event-card{border-radius:13px;box-shadow:none!important;padding:16px}
+ .event-title{font-size:17px;font-weight:600}
+ .event-desc{font-size:14px}
+ .event-actions{flex-wrap:wrap;gap:8px}
+ .event-actions .btn{flex:1 1 30%;min-width:96px}
+ .week-wrap{overflow-x:auto}
+ .week{min-width:0}
+ .mobile-landing~.section .between{align-items:center}
+ body.large{font-size:20px}
+}
+@media(max-width:380px){
+ .emias-native-header{padding-left:13px;padding-right:13px}
+ .stage{padding-left:10px;padding-right:10px}
+ .mobile-nav-row{padding:0 12px;gap:10px}
+ .mobile-nav-row::after{left:58px}
+ .mobile-nav-row .m-label{font-size:16px}
+ .event-actions .btn{flex-basis:45%}
+ .utility .icon-button:last-child{display:none}
+}
+@media(min-width:821px){.emias-native-header{display:none!important}}
+@media print{.emias-native-header,.mobile-landing,.mobile-med-cards{display:none!important}}
+
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="./pwa-install.css">
+</head>
+<body>
+
+<!-- Визуальная оболочка в стилистике пациентского интерфейса ЕМИАС. НЕ является официальным сайтом ЕМИАС. -->
+<header class="emias-sitebar" aria-label="Верхнее меню лекарственного кабинета">
+  <div class="emias-sitebrand" aria-label="ЕМИАС — референс интерфейса">
+    <span class="emias-wordmark">ЕМИАС<span class="emias-logo-accent"></span></span>
+    <span class="emias-brand-caption">концепт модуля</span>
+  </div>
+  <nav class="emias-site-links" aria-label="Основные разделы лекарственного кабинета">
+    <button type="button" data-page="today" data-header-page="today">Главная</button>
+    <button type="button" data-page="meds" data-header-page="meds">Лекарства</button>
+    <button type="button" data-page="rx" data-header-page="rx">Рецепты</button>
+    <button type="button" data-page="route" data-header-page="route">Приверженность</button>
+    <button type="button" data-page="trends" data-header-page="trends">Медкарта</button>
+  </nav>
+  <details class="emias-profile-menu" id="emiasProfile">
+    <summary aria-label="Выбрать роль в демо">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.1"/><path d="M5.7 21v-3.4a6.3 6.3 0 0 1 12.6 0V21"/></svg>
+      <span id="emiasProfileName">Пациент</span><svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 6 6 6-6 6"/></svg>
+    </summary>
+    <div class="emias-profile-drop">
+      <div class="profile-caption">Выбор роли в демонстрации</div>
+      <button type="button" data-role="patient">Пациент</button>
+      <button type="button" data-role="caregiver">Доверенное лицо</button>
+      <button type="button" data-role="doctor">Врач</button>
+      <div class="profile-notice">Учебные данные. Нет подключения к ЕМИАС.</div>
+    </div>
+  </details>
+</header>
+
+
+<header class="emias-native-header" aria-label="Мобильная версия лекарственного кабинета">
+  <div class="native-topline"><span>ЛЕКАРСТВЕННЫЙ КАБИНЕТ</span><span>ДЕМО · НЕ ПОДКЛЮЧЕНО</span></div>
+  <div class="native-headrow">
+    <button type="button" class="native-policy" data-page="today" aria-label="На главную">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
+      <span id="emiasNativeName">Мой полис</span> <span style="opacity:.7;font-size:24px">›</span>
+    </button>
+    <div class="native-right">
+      <button type="button" data-page="rx" aria-label="Электронные рецепты"><svg viewBox="0 0 24 24"><path d="M7 2h8l4 4v16H7zM15 2v4h4M10 11h6M10 15h6"/></svg></button>
+      <button type="button" data-action="more" aria-label="Разделы и уведомления"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <aside class="side" aria-label="Основное меню">
+<div class="emias-aside-context">
+  <div class="emias-aside-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6.5" width="19" height="12" rx="2"/><path d="M2.5 10.5h19"/></svg><span id="emiasAsideLabel">Соколова Н. П.</span><span class="side-chevron">⌄</span></div>
+  <div class="emias-aside-sub">Лекарственный кабинет · 65+</div>
+</div>
+
+    <div class="logo"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="20" height="26" rx="4"/><path d="M11 11h10M11 16h10M16 21v5M13.5 23.5h5"/></svg></div><div><b>Лекарственный<br>кабинет</b><small>Медицинский модуль · 65+</small></div></div>
+    <div class="nav-label">Лекарственный кабинет</div><nav id="sideNav" class="nav"></nav>
+    <div class="side-foot"><strong>Для интеграции с ЕМИАС</strong>Независимый движок сопровождения терапии. Сейчас работает только на синтетических данных, без связи с ЕМИАС. Оформление — авторский концепт.</div>
+  </aside>
+  <div class="stage">
+    <header class="topbar">
+      <div class="top-left"><div><div class="eyebrow">Медицинская информационная среда Москвы · проект интеграции</div><div class="top-title">Лекарственный кабинет пациента</div></div><span class="mock-pill" title="Нет доступа к данным ЕМИАС">КОНЦЕПТ · БЕЗ ПОДКЛЮЧЕНИЯ</span></div>
+      <div class="role-switch" role="group" aria-label="Переключение роли"><button type="button" data-role="patient">Пациент</button><button type="button" data-role="caregiver">Близкий</button><button type="button" data-role="doctor">Врач</button></div>
+      <div class="utility"><button class="icon-button" type="button" id="largeToggle" data-action="toggle-large" aria-label="Увеличить размер текста" title="Крупный текст">А<span class="mini">+</span></button><button class="icon-button" type="button" data-action="speak-summary" aria-label="Озвучить расписание" title="Озвучить расписание">◖))</button></div>
+    </header>
+    <div id="mobileShortcuts" class="nav-scroll-hint"></div>
+    <main id="appMain" aria-live="polite"></main>
+  </div>
+</div>
+<nav id="mobileNav" class="mobile-nav" aria-label="Мобильное меню"></nav>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<section id="printArea" class="print-area" aria-label="Отчёт для врача"></section>
+<script>
+/*
+  Medication Cabinet Engine, v1.0
+  Independent, dependency-free domain logic. This file can be embedded inline in the
+  offline HTML demo or later bundled as an independent module in an approved host.
+  It does not contain patient databases, external URLs, credentials, authentication,
+  network calls, DOM operations, localStorage or autonomous clinical decisions.
+  Demo screening thresholds and interaction flags are NOT clinical decision rules.
+*/
+(function(root, factory){
+  var engine = factory();
+  if (typeof module === 'object' && module.exports) module.exports = engine;
+  if (root) root.MedicationCabinetEngine = engine;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function(){
+  'use strict';
+  var VERSION='1.0.0';
+  function toDate(iso){ var x = new Date(String(iso)+'T12:00:00'); return Number.isNaN(+x) ? new Date() : x; }
+  function dayShift(iso, offset){ var d=toDate(iso); d.setDate(d.getDate()+offset); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); }
+  function pct(x){return Math.max(0,Math.min(100,Number(x)||0));}
+  function adherence(events, asOf, days, medId){
+    days=Math.max(1,Math.min(365,Number(days)||30));
+    var from=dayShift(asOf,-(days-1));
+    var rows=(events||[]).filter(function(e){return e && e.date>=from && e.date<=asOf && !['pending','deferred','void'].includes(e.status) && (!medId || medId===e.medId)});
+    var total=rows.reduce(function(n,e){return n+(Number(e.units)||0);},0);
+    var taken=rows.filter(function(e){return e.status==='taken'}).reduce(function(n,e){return n+(Number(e.units)||0);},0);
+    return {value:total?100*taken/total:0,taken:taken,total:total,missing:Math.max(0,total-taken),events:rows.length,hasData:total>0};
+  }
+  function criticalMissed3(events,medications,asOf){
+    return (medications||[]).some(function(m){return m.active && m.critical && [1,2,3].every(function(n){
+      var date=dayShift(asOf,-n);
+      var rows=(events||[]).filter(function(e){return e.medId===m.id && e.date===date && e.status!=='void'});
+      return rows.length>0 && rows.every(function(e){return e.status==='missed'});
+    });});
+  }
+  function routeRisk(args){
+    args=args||{}; var percent=pct(args.percent), t=args.latestScreening, green=(args.greenThreshold===undefined?85:Number(args.greenThreshold)), red=(args.redThreshold===undefined?60:Number(args.redThreshold));
+    if(args.hasData===false && !t && !args.criticalMissed3) return 'unknown';
+    if(percent<red || (t && t.band==='red') || !!args.criticalMissed3) return 'red';
+    if(percent>=green && t && t.band==='green') return 'green';
+    return 'yellow';
+  }
+  function interactionReview(medications){
+    var active=(medications||[]).filter(function(m){return m && m.active;});
+    var names=new Set(active.map(function(m){return String(m.inn||'').toLowerCase();}));
+    var out=[];
+    function has(n){return names.has(n.toLowerCase());}
+    function add(severity,title,detail,action,refs){out.push({severity:severity,title:title,detail:detail,action:action,refs:refs,source:'demo-rules-not-validated'});}
+    if(has('левотироксин натрия')&&has('омепразол'))add('medium','Левотироксин + омепразол','Ингибиторы протонной помпы могут влиять на всасывание левотироксина у некоторых пациентов. Значимость зависит от клинического контекста.','Проверить ТТГ и необходимость корректировки наблюдения при изменениях схемы. Не менять режим автоматически.','Контроль ТТГ по клиническим показаниям');
+    if(has('периндоприл')&&has('метформин'))add('info','Общий контроль функции почек','Это не утверждение о запрещённом сочетании: при обеих терапиях показатели функции почек важны для безопасности.','Уточнить актуальную СКФ, креатинин, калий и рекомендации профильного врача.','Почки / электролиты');
+    if(has('ацетилсалициловая кислота'))add('medium','Антиагрегант и риск кровотечений','У пожилого человека на антиагрегантной терапии важны показания, анамнез кровотечений и сопутствующие препараты.','Уточнить показания, симптомы, гастропротекцию и длительность по решению врача.','Контроль кровотечений');
+    if(has('омепразол'))add('info','Повторная оценка длительного ИПП','При длительном приёме ингибитора протонной помпы врачу может потребоваться оценка исходных показаний и необходимости продолжения.','Клинический фармаколог предлагает варианты оценки — врач принимает решение.','Обоснованность назначения');
+    if(active.length>=5)add('medium',active.length+' одновременно назначенных препаратов','Полипрагмазия повышает нагрузку на пациента и требует сверки всех назначений, включая безрецептурные препараты и БАД.','Запросить обзор лекарственной терапии у клинического фармаколога.','Комплексная сверка');
+    var counts={}; active.forEach(function(m){counts[m.inn]=(counts[m.inn]||0)+1;});
+    Object.keys(counts).filter(function(n){return counts[n]>1;}).forEach(function(n){add('high','Дублирование по МНН: '+n,'В активной схеме несколько записей с одинаковым действующим веществом.','Не изменять самостоятельно, срочно проверить с назначившим врачом.','Проверка дублирования');});
+    return out;
+  }
+  function summarizePatient(data, asOf){
+    var index=adherence(data.intakeEvents||[],asOf,30);
+    var latest=(data.testHistory||[]).slice().sort(function(a,b){return b.date.localeCompare(a.date);})[0];
+    var m=(data.medications||[]).filter(function(x){return x.active;});
+    return {index30:index,activeMedications:m.length,reviewFlags:interactionReview(m).length,route:routeRisk({percent:index.value,latestScreening:latest,greenThreshold:data.settings&&data.settings.green,redThreshold:data.settings&&data.settings.red,criticalMissed3:criticalMissed3(data.intakeEvents||[],m,asOf)})};
+  }
+  return Object.freeze({version:VERSION,adherence:adherence,criticalMissed3:criticalMissed3,routeRisk:routeRisk,interactionReview:interactionReview,summarizePatient:summarizePatient});
+});
+
+'use strict';
+/* Все имена и медицинские данные — синтетические; нет реального соединения с ЕМИАС, ЕСИА, mos.ru или аптеками. */
+/** @typedef {{id:string,name:string,age:number,conditions:string[],clinician:string}} Patient */
+/** @typedef {{id:string,inn:string,trade:string,dose:string,doses:{time:string,units:number}[],meal:string,notes:string,critical:boolean,stock:number,packSize:number,active:boolean,prescriber:string}} Medication */
+/** @typedef {{id:string,medId:string,issued:string,expires:string,status:'active'|'dispensed'|'expired'|'cancelled',benefit:boolean,prescriber:string}} Prescription */
+/** @typedef {{id:string,medId:string,date:string,time:string,units:number,status:'taken'|'missed'|'pending'|'deferred'|'void',actor:string,updatedAt?:string}} IntakeEvent */
+/** @typedef {{id:string,type:string,date:string,score:number,max:number,band:string,actor:string,answers:number[]}} AdherenceTest */
+/** @typedef {{patientId:string,caregiver:string,code:string,connected:boolean,rights:{view:boolean,confirm:boolean,alerts:boolean}}} CaregiverLink */
+/** @typedef {{id:string,type:string,medId?:string,priority:string,status:string,summary:string,result:string,key:string,created:string}} Signal */
+/** @typedef {{id:string,name:string,address:string,latPct:number,longPct:number,hours:string,benefit:boolean,prices:Record<string,number>,available:string[],distance:number}} Pharmacy */
+const STORAGE_KEY='adherence65_offline_demo_v6';
+const DAY_MS=86400000;
+function atMidday(d){const z=new Date(d+'T12:00:00');return Number.isNaN(+z)?new Date():z}
+function isoLocal(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function dateAdd(d,n){const z=atMidday(d);z.setDate(z.getDate()+n);return isoLocal(z)}
+function isoTime(d=Date.now()){return new Date(d).toISOString()}
+function dateRU(d){return atMidday(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
+function shortDate(d){return atMidday(d).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}
+function weekDay(d){return atMidday(d).toLocaleDateString('ru-RU',{weekday:'short'}).replace('.','')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function uid(prefix='id'){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
+function num(x){return Number.isFinite(+x)?+x:0}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function pct(v){return Math.round(v||0)}
+function fmtPercent(v){return `${Math.round((v||0)*10)/10}%`}
+const E=(s)=>esc(s);
+const icons={
+ today:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2 2 5-5"/>',
+ meds:'<rect x="4" y="4" width="16" height="16" rx="8"/><path d="M8 8l8 8M16 8l-8 8"/>',
+ tests:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 2h6M9 10h6M9 14h6M9 18h3"/>',
+ route:'<path d="M4 19h4V5H4zM10 5h4v9h-4zM16 10h4v9h-4zM6 22h12"/>',
+ rx:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ pharmacy:'<rect x="3" y="6" width="18" height="15" rx="2"/><path d="M12 2v8M8 6h8M3 12h18"/>',
+ trends:'<path d="M3 18l6-6 4 3 8-9"/><path d="M15 6h6v6"/>',
+ caregiver:'<circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0114 0v2M18 10v7M14.5 13.5h7"/>',
+ overview:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+ patients:'<circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0112 0v2M17 6a3 3 0 010 6M18 15a5 5 0 013 5"/>',
+ signals:'<path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 18h.01"/>',
+ clinical:'<path d="M9 3h6v4h4v14H5V7h4V3z"/><path d="M9 13h6M12 10v6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+function svgIcon(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]||icons.more}</svg>`}
+const PATIENT_NAV=[['today','Сегодня'],['meds','Мои лекарства'],['rx','Рецепты'],['route','Приверженность'],['tests','Оценка приверженности'],['pharmacy','Аптеки'],['trends','Показатели'],['caregiver','Близкий']];
+const CAREGIVER_NAV=[...PATIENT_NAV.slice(0,3),['signals','Сигналы'],...PATIENT_NAV.slice(3)];
+const DOCTOR_NAV=[['overview','Обзор'],['patients','Пациенты'],['signals','Сигналы'],['meds','Назначения'],['clinical','ИИ · Клинфармаколог'],['route','Приверженность'],['rx','Рецепты'],['tests','Оценка'],['trends','Показатели'],['settings','Настройки'],['integration','Интеграция ЕМИАС']];
+const slotName=t=>{const h=+String(t).slice(0,2);return h<11?'Утро':h<16?'День':h<22?'Вечер':'Ночь'};
+const medSeeds=[
+ ['левотироксин натрия','Эутирокс','50 мкг',[['07:00',1]],'натощак','Принимать так, как указано врачом; соблюдайте стабильный интервал до еды.','Эндокринолог',true,13,30],
+ ['омепразол','Омепразол','20 мг',[['07:15',1]],'до еды','Проверьте с врачом необходимость длительного приёма.','Терапевт',false,18,30],
+ ['бисопролол','Конкор','5 мг',[['08:00',1]],'по назначению врача','Контроль пульса и давления согласно плану врача.','Кардиолог',true,13,30],
+ ['периндоприл','Престариум','5 мг',[['08:00',1]],'до еды','Врач может назначать контроль креатинина и калия.','Кардиолог',true,16,30],
+ ['метформин','Глюкофаж','500 мг',[['08:30',1],['19:00',1]],'во время еды','Принимать во время еды; схему меняет только врач.','Эндокринолог',false,4,60],
+ ['ацетилсалициловая кислота','Кардиомагнил','75 мг',[['13:00',1]],'после еды','Сообщайте врачу о кровоточивости, чёрном стуле и необычных симптомах.','Кардиолог',true,20,30],
+ ['колекальциферол','Аквадетрим','1000 МЕ',[['13:30',1]],'по назначению врача','Контроль целесообразности и дозы у врача.','Терапевт',false,17,30],
+ ['аторвастатин','Липримар','20 мг',[['21:00',1]],'по назначению врача','Сообщите врачу о новых выраженных мышечных симптомах.','Кардиолог',false,23,30]
+];
+const PHARMACIES=[
+ {id:'ph1',name:'Аптека «Центральная» · демо',address:'Москва, учебный адрес: ул. Примерная, 4',hours:'08:00–22:00',benefit:true,distance:.6,x:24,y:37,prices:{m1:220,m2:110,m3:270,m4:310,m5:190,m6:90,m7:130,m8:380},available:['m1','m2','m3','m4','m5','m6','m7','m8']},
+ {id:'ph2',name:'Аптека «Северная» · демо',address:'Москва, учебный адрес: пер. Условный, 12',hours:'Круглосуточно',benefit:false,distance:1.1,x:64,y:28,prices:{m1:235,m2:115,m3:249,m4:285,m5:198,m6:101,m7:125,m8:370},available:['m1','m2','m3','m4','m5','m7','m8']},
+ {id:'ph3',name:'Аптека «Социальная» · демо',address:'Москва, учебный адрес: пр-д Демонстрационный, 8',hours:'09:00–20:00',benefit:true,distance:1.5,x:73,y:75,prices:{m1:210,m2:120,m3:310,m4:260,m5:195,m6:95,m7:120,m8:390},available:['m1','m2','m4','m5','m6','m7']},
+ {id:'ph4',name:'Аптека «У дома» · демо',address:'Москва, учебный адрес: ул. Тестовая, 25',hours:'09:00–21:00',benefit:false,distance:1.9,x:18,y:76,prices:{m1:205,m2:140,m3:305,m4:320,m5:210,m6:92,m7:131,m8:375},available:['m1','m2','m3','m5','m6','m7','m8']}
+];
+const ARMS_DEMO_Q=[
+ 'За последнее время случалось ли вам забывать о запланированной таблетке?',
+ 'Приходилось ли намеренно откладывать дозу без согласования с врачом?',
+ 'Бывало ли, что вы не принимали лекарство из-за необычных ощущений?',
+ 'Бывало ли, что вы не принимали препарат в дни хорошего самочувствия?',
+ 'Случалось ли пропустить лекарства перед посещением врача?',
+ 'Трудно ли придерживаться разных часов приёма?',
+ 'Путались ли вы в количестве таблеток?',
+ 'Бывало ли, что вы меняли дозировку по собственному решению?',
+ 'Заканчивалась ли упаковка до того, как удавалось получить новую?',
+ 'Приходилось ли откладывать получение препарата из-за трудностей с дорогой?',
+ 'Мешала ли стоимость приобрести очередную упаковку вовремя?',
+ 'Случалось ли, что вы не успевали заранее оформить следующий рецепт?'
+];
+const MORISKY_Q=[
+ 'Забываете ли вы принимать лекарства?',
+ 'Бывает ли, что вы небрежно относитесь к приёму в назначенное время?',
+ 'Прекращаете ли приём, когда чувствуете себя лучше?',
+ 'Прекращаете ли приём, когда чувствуете себя хуже?'
+];
+function seedDemo(){
+ const today=isoLocal();
+ const medications=medSeeds.map((r,i)=>({id:'m'+(i+1),inn:r[0],trade:r[1],dose:r[2],doses:r[3].map(x=>({time:x[0],units:x[1]})),meal:r[4],notes:r[5],prescriber:r[6],critical:r[7],stock:r[8],packSize:r[9],active:true,created:dateAdd(today,-85),history:[]}));
+ const prescriptions=medications.map((m,i)=>({id:'ER-26-'+String(45010+i),medId:m.id,issued:dateAdd(today,i===4?-3:-16),expires:dateAdd(today,i===4?4:(i===0?10:31+(i*3))),status:i===4?'active':'dispensed',benefit:i===4||i===0||i===2||i===3,prescriber:m.prescriber,createdBy:'Врач',period:'месяц',dispensedAt:i===4?'':dateAdd(today,-13)}));
+ const intakeEvents=[];
+ for(let back=29;back>=0;back--){
+  const date=dateAdd(today,-back);
+  medications.forEach((m,i)=>m.doses.forEach((dose,k)=>{
+   const hash=(((back+11)*37+(i+3)*29+k*19)%101+101)%101;
+   const status=back===0?'pending':hash<26?'missed':'taken';
+   intakeEvents.push({id:`e-${date}-${m.id}-${k}`,medId:m.id,date,time:dose.time,units:dose.units,status,actor:back===0?'':'Пациент',updatedAt:back===0?'':date+'T'+dose.time+':00'});
+  }));
+ }
+ const testHistory=[{id:'t-pre',type:'morisky',date:dateAdd(today,-15),score:2,max:4,band:'yellow',actor:'Пациент',answers:[1,0,1,0],phase:'Текущее наблюдение'}];
+ const measurements=[];
+ const bp=[146,141,137,142,136,132,134],gl=[8.2,7.8,7.9,7.4,7.6,7.1,7.0];
+ for(let k=6;k>=0;k--)measurements.push({id:'ms'+k,date:dateAdd(today,-k*28),sys:bp[6-k],dia:86+(k%3)*2,glucose:gl[6-k],source:'Демонстрационные показатели'});
+ const signals=[{id:'sig-lowstock',key:'lowstock-m5',type:'stock',medId:'m5',priority:'medium',status:'new',summary:'Метформин: запас на исходе. Уточнить получение новой упаковки.',result:'',created:isoTime()}];
+ return {version:6,role:'patient',page:'today',patient:{id:'demo-p-1',name:'Соколова Нина Павловна',age:72,conditions:['Артериальная гипертензия','Сахарный диабет 2 типа','Ишемическая болезнь сердца','Гипотиреоз'],clinician:'Петров Алексей Сергеевич · терапевт'},medications,prescriptions,intakeEvents,testHistory,measurements,signals,caregiver:{patientId:'demo-p-1',caregiver:'Соколова Мария Андреевна',code:'',connected:true,rights:{view:true,confirm:true,alerts:true}},requests:[],receipts:[],events:[],consultations:[],pharmacies:PHARMACIES,settings:{green:85,red:60,alerts:true},carePlan:'auto',lastOpen:today};
+}
+
+/* Integration boundary: conceptual resources, NOT public EMIAS endpoint claims. */
+const MEDCABINET_MANIFEST=Object.freeze({
+ name:'Лекарственный кабинет пациента',version:'1.0.0',protocol:'medcabinet.bridge.v1',system:'Moscow EMIAS integration candidate',
+ mode:'offline-demo',standaloneEngine:'MedicationCabinetEngine',
+ identity:{source:'ЕМИАС / mos.ru, после согласования',roles:['patient','caregiver','doctor'],frontendSecrets:false},
+ bff:{exampleBasePath:'/medical-cabinet/api/v1',authentication:'server-side only; subject-based authorization',originPolicy:'approved host only',audit:'event source, author, date, outcome'},
+ entities:[
+  {name:'Пациент и доверенное лицо',FHIR:'Patient / RelatedPerson / Consent',direction:'Чтение; доверенный доступ по разрешению'},
+  {name:'Назначения и действующая схема',FHIR:'MedicationRequest / CarePlan',direction:'Чтение; коррекция только по решению врача'},
+  {name:'Рецепты и факт отпуска',FHIR:'MedicationRequest / MedicationDispense',direction:'Чтение; запрос врачу; подтверждение отпуска аптекой'},
+  {name:'Отметки о приёмах',FHIR:'MedicationStatement (patient reported) / Provenance',direction:'Запись самоотчёта с указанием источника'},
+  {name:'Оценка приверженности',FHIR:'QuestionnaireResponse / Observation',direction:'Запись скрининга, не диагноза'},
+  {name:'Сигналы и консультации',FHIR:'Communication / Task / AuditEvent',direction:'Входящий поток задач врачу и фиксация результата'},
+  {name:'Показатели здоровья',FHIR:'Observation',direction:'Чтение/запись измерений с указанием автора'}
+ ],
+ events:['intake.reported','adherence.screened','prescription.renewalRequested','medication.dispensed','medication.cancelled','signal.opened','signal.resolved','pharmacology.reviewRequested','pharmacology.reviewCompleted'],
+ safeguards:['Никаких API-ключей ЕМИАС в HTML','Нет реальной авторизации и доступа к медданным','Врач подтверждает назначения и рецепты','Демо не является медицинским изделием','FHIR здесь — концептуальное сопоставление, не заявленный формат API ЕМИАС']
+});
+const DataAdapter=Object.freeze({
+ mode:'local-demo',
+ load:function(key,seed){try{const raw=localStorage.getItem(key);if(raw){const d=JSON.parse(raw);if(d.version===6&&Array.isArray(d.medications))return d;}}catch(e){console.warn('Демо-хранилище недоступно',e)}return seed();},
+ save:function(key,data){localStorage.setItem(key,JSON.stringify(data));},
+ getManifest:function(){return MEDCABINET_MANIFEST;},
+ getConnection:function(){return {status:'offline-demo',realEmiasConnected:false,credentialsConfigured:false,protectedDataFetched:false};}
+});
+window.MedCabinetIntegration=Object.freeze({
+ manifest:MEDCABINET_MANIFEST,
+ adapter:DataAdapter,
+ getMode:function(){return DataAdapter.getConnection();},
+ onDomainEvent:function(kind){
+   /* Only a local, non-identifying event descriptor. Nothing is sent to any host. */
+   window.__medcabinetLastEvent={type:String(kind),at:new Date().toISOString(),transport:'local'};
+ }
+});
+
+function loadData(){return DataAdapter.load(STORAGE_KEY,seedDemo)}
+let state=loadData();
+let ui={search:'',medFilter:'all',medSort:'name',openedMed:'',rxFilter:'all',pharmacyMed:'m5',pharmFilter:'all',pharmacyId:'ph1',testMode:'',testPhase:'observing',question:0,answers:[],modal:null,notice:'',showMore:false,weekDay:'',reportContext:false};
+let undoSnap=null;
+const nowDate=()=>isoLocal();
+let storageWarned=false;function save(){try{DataAdapter.save(STORAGE_KEY,state)}catch(e){if(!storageWarned){console.warn('Не удалось записать демо-изменения',e);storageWarned=true}}}
+function copyState(){return JSON.parse(JSON.stringify(state))}
+function showToast(message,undo=false){ui.notice=message;const root=document.getElementById('toastRoot');root.innerHTML=`<div class="toast" role="status"><span>${esc(message)}</span>${undo?'<button type="button" data-action="undo">Отменить действие</button>':'<button type="button" data-action="dismiss-toast">Закрыть</button>'}</div>`}
+function dismissToast(){ui.notice='';document.getElementById('toastRoot').innerHTML=''}
+function mutate(msg,fn){const prev=copyState();try{fn(state);if(state.settings.alerts)checkAutoSignals();save();undoSnap=prev;render();showToast(msg,true)}catch(e){console.error(e);state=prev;render();showToast('Изменение не выполнено: '+e.message,false)}}
+function record(kind,detail,actor){state.events.push({id:uid('audit'),kind,detail,actor:actor||(state.role==='caregiver'?'Близкий':state.role==='doctor'?'Врач':'Пациент'),at:isoTime()});window.MedCabinetIntegration.onDomainEvent(kind)}
+function getMed(id){return state.medications.find(x=>x.id===id)}
+function currentRx(medId){return state.prescriptions.filter(x=>x.medId===medId).slice().sort((a,b)=>b.issued.localeCompare(a.issued))[0]}
+function daysLeft(date){return Math.round((atMidday(date)-atMidday(isoLocal()))/DAY_MS)}
+function isRxActive(rx){return rx&&rx.status==='active'&&daysLeft(rx.expires)>=0}
+function rxStatus(rx){if(!rx)return 'Нет рецепта';if(rx.status==='cancelled')return 'Отменён';if(rx.status==='dispensed')return 'Отпущен';return daysLeft(rx.expires)<0?'Истёк':'Активен'}
+function adherenceForMed(id,days=30){const r=MedicationCabinetEngine.adherence(state.intakeEvents,isoLocal(),days,id);return r.hasData?r.value:null}
+function adherence(days=30){return MedicationCabinetEngine.adherence(state.intakeEvents,isoLocal(),days)}
+function lastTest(){return state.testHistory.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]}
+function missedCritical3(){return MedicationCabinetEngine.criticalMissed3(state.intakeEvents,state.medications,isoLocal())}
+function risk(){return MedicationCabinetEngine.routeRisk({percent:adherence().value,latestScreening:lastTest(),greenThreshold:state.settings.green,redThreshold:state.settings.red,hasData:adherence().hasData,criticalMissed3:missedCritical3()})}
+function riskLabel(b){return {green:'Самостоятельно',yellow:'Рекомендуется помощь близких',red:'Нужна помощь врача'}[b]||'Нужна оценка'}
+function carePlanText(){return {auto:'Определяется по оценке',self:'САМ',relatives:'БЛИЗКИЕ',doctor:'ВРАЧ'}[state.carePlan||'auto']}
+function riskClass(b){return {green:'good',yellow:'mid',red:'bad'}[b]||'info'}
+function activeMeds(){return state.medications.filter(m=>m.active)}
+function outstandingRequests(){return state.requests.filter(q=>q.status==='sent')}
+function eventsToday(){return state.intakeEvents.filter(e=>e.date===isoLocal()&&e.status!=='void'&&getMed(e.medId)?.active).sort((a,b)=>a.time.localeCompare(b.time)||a.medId.localeCompare(b.medId))}
+function signalCreate(key,type,medId,priority,summary){if(state.signals.some(s=>s.key===key))return false;state.signals.push({id:uid('signal'),key,type,medId,priority,status:'new',summary,result:'',created:isoTime()});return true}
+function checkAutoSignals(){const today=isoLocal();state.medications.filter(m=>m.active).forEach(m=>{
+ if(m.stock<=5)signalCreate('lowstock-'+m.id+'-'+(state.receipts.filter(r=>r.medId===m.id).slice(-1)[0]?.id||'seed'),'stock',m.id,'medium',`${m.inn}: запас ${m.stock} ед., требуется проверить получение препарата.`);
+ const rx=currentRx(m.id);if(rx&&rx.status==='active'&&daysLeft(rx.expires)<=5)signalCreate('expiry-'+rx.id,'prescription',m.id,'medium',`${m.inn}: срок действия рецепта истекает (${dateRU(rx.expires)}).`);
+ if(rx&&rx.status==='active'&&daysLeft(rx.issued)>7&&!state.receipts.some(x=>x.rxId===rx.id))signalCreate('not-dispensed-'+rx.id,'path',m.id,'medium',`${m.inn}: рецепт не обслужен более 7 дней.`);
+ if(rx&&rx.status==='dispensed'&&rx.dispensedAt&&daysLeft(rx.dispensedAt)>3&&!state.intakeEvents.some(e=>e.medId===m.id&&e.status==='taken'&&e.date>=rx.dispensedAt))signalCreate('no-first-'+rx.id,'path',m.id,'high',`${m.inn}: более 3 дней после выдачи нет отметки первого приёма.`);
+ });
+ if(missedCritical3())signalCreate('critical3-'+today,'critical',null,'high','Пропуски важного препарата три дня подряд. Требуется связаться с пациентом.');
+}
+function addStatusCount(){return state.signals.filter(s=>s.status!=='closed').length}
+/** Mock API: это предлагаемые контракты интеграции, а не реальные публичные endpoints ЕМИАС. */
+const mockApi={
+ auth:{session:()=>({role:state.role,patientId:state.patient.id,provider:'LOCAL_DEMO; в проде — ЕСИА/mos.ru'})},
+ patients:{get:(id=state.patient.id)=>id===state.patient.id?state.patient:null,list:()=>[state.patient]},
+ meds:{list:()=>state.medications,updateSchedule:(id,doses)=>{const m=getMed(id);if(m)m.doses=doses}},
+ prescriptions:{list:()=>state.prescriptions,requests:()=>state.requests},
+ intakes:{list:(id)=>state.intakeEvents.filter(e=>!id||e.medId===id)},
+ screening:{list:()=>state.testHistory},
+ caregivers:{get:()=>state.caregiver},
+ signals:{list:()=>state.signals},
+ pharmacies:{list:(medId)=>state.pharmacies.filter(p=>p.available.includes(medId))},
+ reviews:{list:()=>state.consultations},
+ contracts:[
+  ['Авторизация / делегирование','POST /auth/esia/session, POST /access/grant','ЕСИА/mos.ru: подтверждённая личность, полномочия, срок доступа.'],
+  ['Назначения и приёмы','GET /emias/patients/{id}/medications, POST /medication-intakes','Реестры назначений, электронные медицинские документы, подписанные врачом записи.'],
+  ['Электронные рецепты','GET /emias/patients/{id}/prescriptions, POST /prescription-requests','Заявка врачу; новый рецепт только после медицинского решения и подписи.'],
+  ['Сигналы и заключения','POST /clinician/inbox/alerts, POST /pharmacology/consultations','Рабочее место врача, маршрутизация и протоколирование решения.'],
+  ['Аптеки и отпуск','GET /pharmacy/inventory, POST /pharmacy/dispensations','Реальные данные сети, льготный отпуск, возврат факта выдачи.']
+ ]
+};
+function viewName(role){return role==='doctor'?'Лечащий врач':role==='caregiver'?'Доверенное лицо':'Пациент 65+'}
+function go(page){state.page=page;save();ui.openedMed='';ui.showMore=false;render();window.scrollTo({top:0,behavior:'instant'})}
+function setRole(role){if(!['patient','caregiver','doctor'].includes(role))return;state.role=role;state.page=role==='doctor'?'overview':'today';save();ui.openedMed='';render();window.scrollTo(0,0)}
+function navItems(){return state.role==='doctor'?DOCTOR_NAV:state.role==='caregiver'?CAREGIVER_NAV:PATIENT_NAV}
+function renderNav(){const items=navItems();document.querySelectorAll('[data-role]').forEach(b=>{b.classList.toggle('active',b.dataset.role===state.role);b.setAttribute('aria-pressed',b.dataset.role===state.role?'true':'false')});document.getElementById('largeToggle').classList.toggle('active',document.body.classList.contains('large'));
+ document.getElementById('sideNav').innerHTML=items.map(([id,name])=>`<button type="button" data-page="${id}" class="${state.page===id?'active':''}" aria-current="${state.page===id?'page':'false'}">${svgIcon(id)}<span>${E(name)}</span>${id==='signals'&&addStatusCount()?`<span class="chip bad" style="padding:3px 7px">${addStatusCount()}</span>`:''}</button>`).join('');
+ const primary=state.role==='doctor'?['overview','patients','signals','clinical']:['today','meds','rx','route'];
+ const primaryNav=items.filter(it=>primary.includes(it[0]));
+ document.getElementById('mobileNav').innerHTML=primaryNav.map(([id,name])=>`<button type="button" class="${state.page===id?'active':''}" data-page="${id}">${svgIcon(id)}<span>${E(name)}</span></button>`).join('')+`<button type="button" class="${!primary.includes(state.page)?'active':''}" data-action="more">${svgIcon('more')}<span>Ещё</span></button>`;
+ const extra=items.filter(x=>!primary.includes(x[0]));
+ document.getElementById('mobileShortcuts').innerHTML=`<div class="mobile-more">${extra.map(([id,name])=>`<button type="button" class="btn ${state.page===id?'soft':'ghost'} sm" data-page="${id}">${E(name)}</button>`).join('')}</div>`;
+}
+function pageIntro(k,title,subtitle){return `<div class="page-head"><div class="kicker">${E(k)}</div><h1>${E(title)}</h1>${subtitle?`<p>${E(subtitle)}</p>`:''}</div>`}
+function chip(label,band){return `<span class="chip ${riskClass(band)}">${E(label)}</span>`}
+function labelStatus(status){return {taken:'Принято',missed:'Пропущено',pending:'Ожидает',deferred:'Отложено',void:'Не требуется'}[status]||status}
+function priorityChip(priority){return `<span class="chip ${priority==='high'?'bad':'mid'}">${priority==='high'?'Высокий':'Плановый'} приоритет</span>`}
+
+function renderNativeMobileHome(){
+ const a=adherence();const today=isoLocal();const intakePending=eventsToday().filter(e=>['pending','deferred'].includes(e.status)).length;
+ const row=(page,label,sub,ico)=>`<button type="button" class="mobile-nav-row" data-page="${page}"><span class="m-svg">${svgIcon(ico||page)}</span><span class="m-label">${E(label)}${sub?`<small>${E(sub)}</small>`:''}</span><span class="m-end">›</span></button>`;
+ return `<section class="mobile-landing" aria-label="Разделы лекарственного кабинета">
+ <div class="mobile-home-intro"><div><strong>${state.role==='caregiver'?'Кабинет близкого':'Лекарственный кабинет'}</strong><small>${E(state.role==='caregiver'?'Нина Павловна · под вашим наблюдением':'Нина Павловна · 72 года')}</small></div><span class="native-role-tag">Учебный профиль · без подключения</span></div>
+ <div class="mobile-health-mini"><span class="m-progress">${fmtPercent(a.value)}</span><div><b>Приверженность лечению</b><span>Отмечено за последние 30 дней · ${intakePending} приёмов сегодня ждут отметки</span></div></div>
+ <h2>Лекарства</h2><div class="mobile-nav-group">
+ <button type="button" class="mobile-nav-row" data-mobile-scroll="mobile-intake-schedule"><span class="m-svg">${svgIcon('today')}</span><span class="m-label">Таблетница<small>Приёмы на сегодня</small></span><span class="m-end">›</span></button>
+ ${row('meds','Мои препараты',`${activeMeds().length} назначений · дозировки и остатки`,'meds')}
+ ${row('rx','Рецепты','Действующие и история продления','rx')}
+ ${row('pharmacy','Заказы из аптек','Наличие и получение препаратов','pharmacy')}
+ </div><h2>Сервисы для вас</h2><div class="mobile-nav-group">
+ ${row('route','Приверженность','Маршрут от назначения до результата','route')}
+ ${row('tests','Оценка приверженности','Краткий скрининг · не диагноз','tests')}
+ ${row('trends','Медкарта и показатели','Динамика и отчёт для врача','trends')}
+ ${row('caregiver','Доверенное лицо','Помощь близких и журнал доступа','caregiver')}
+ </div><div class="mobile-clinical-note">Это автономная демонстрация отдельного медицинского модуля. Не является официальным приложением ЕМИАС и не меняет назначения врача.</div>
+ </section>`
+}
+function renderNativeMobileMed(m){
+ const v=adherenceForMed(m.id);const rx=currentRx(m.id);
+ return `<div class="mobile-med-card"><span class="med-icon">${svgIcon('meds')}</span><span class="med-info"><strong>${E(m.inn)} · ${E(m.dose)}</strong><small>${E(m.trade)} · ${E(m.doses.map(d=>d.time).join(', '))}<br>Остаток: ${m.stock} ед. · ${E(rxStatus(rx))}</small></span><b class="med-adh">${v==null?'—':pct(v)+'%'}</b><button type="button" class="med-open" data-action="open-med" data-id="${m.id}" aria-label="Подробнее о ${E(m.inn)}">›</button></div>${ui.openedMed===m.id?`<div class="mobile-inline-details">${renderMedDetails(m.id)}</div>`:''}`;
+}
+
+function renderToday(){const a=adherence();const b=risk(),today=isoLocal();const group=eventsToday();const pending=group.filter(e=>e.status==='pending'||e.status==='deferred').length;const low=activeMeds().filter(m=>m.stock<=5);const approaching=activeMeds().filter(m=>{const rx=currentRx(m.id);return rx?.status==='active'&&daysLeft(rx.expires)<=7});
+ const hero=`<div class="hero"><div><div class="kicker">${state.role==='caregiver'?'Профиль близкого · '+E(state.caregiver.caregiver):'Лекарственный кабинет'} · ${shortDate(today)}</div><h1>${state.role==='caregiver'?'Нина Павловна под вашей заботой':'Ваш лекарственный кабинет'}</h1><p>${state.role==='caregiver'?'Можно отметить приём за близкого человека; все действия сохраняются в журнале.':'Здравствуйте, Нина Павловна! Ваши назначения, приёмы, рецепты и сопровождение врача — в одном месте.'}</p><div class="actions"><span class="chip ${riskClass(b)}">${E(riskLabel(b))}</span>${state.carePlan!=='auto'?`<span class="chip info">Назначено врачом: ${E(carePlanText())}</span>`:''}<button type="button" class="btn soft sm" data-page="tests">Пройти оценку</button></div></div><div class="big-ring" role="img" aria-label="Приверженность ${pct(a.value)} процентов" style="--pct:${clamp(a.value,0,100)};--ringColor:${b==='red'?'#b9645e':b==='yellow'?'#d7a34b':'#329b7a'}"><div class="inside"><b style="font-size:44px">${fmtPercent(a.value)}</b><span>выполнено за 30 дней</span></div></div></div>`;
+ let recommendations='';if(low.length)recommendations+=`<div class="info-line warning"><strong>Скоро закончится:</strong> ${low.map(m=>E(m.inn)).join(', ')}. Проверьте остаток и при необходимости запросите новый рецепт. <button type="button" class="textlink" data-page="rx">К рецептам</button></div>`;
+ if(approaching.length)recommendations+=`<div class="info-line" style="margin-top:9px"><strong>Проверить рецепт:</strong> ${approaching.map(m=>E(m.inn)).join(', ')}. Решение о повторном рецепте принимает врач.</div>`;
+ if(b==='red')recommendations+=`<div class="info-line alert" style="margin-top:9px"><strong>Рекомендуется связаться с врачом.</strong> Не меняйте назначенную терапию самостоятельно.</div>`;
+ const stats=`<div class="grid3 metric-row"><div class="card stat tint-mint"><div class="stat-icon">◷</div><strong>${pending}</strong><small>Приёмов осталось отметить сегодня</small></div><div class="card stat tint-blue"><div class="stat-icon">✚</div><strong>${activeMeds().length}</strong><small>Препаратов в активной схеме</small></div><div class="card stat tint-lilac"><div class="stat-icon">↗</div><strong>${state.testHistory.length}</strong><small>Пройдено оценок приверженности</small></div></div>`;
+ const slots=['Утро','День','Вечер','Ночь'];
+ const sections=slots.map(s=>{const es=group.filter(e=>slotName(e.time)===s);if(!es.length)return '';return `<div class="section"><div class="group-title"><h3>${s}</h3><span class="chip">${es.length} ${es.length===1?'приём':'приёмов'}</span></div><div class="med-events">${es.map(renderEventCard).join('')}</div></div>`}).join('');
+ const care=state.role==='caregiver'?`<div class="section card tint-lilac"><h3 class="h3">Вы помогаете близкому человеку</h3><p class="muted" style="margin:0 0 12px;font-size:14px">Подтверждённые вами приёмы помечаются вашим именем, врач видит источник отметки. При необходимости пациент может отозвать доступ.</p><button class="btn blue" type="button" data-page="caregiver">Управление доступом и журнал</button></div>`:'';
+ return renderNativeMobileHome()+hero+stats+`<div class="section">${recommendations}</div>`+care+`<section class="section" id="mobile-intake-schedule"><div class="between"><h2 class="h2">Расписание на сегодня</h2><button class="btn ghost sm" type="button" data-action="speak-summary">Озвучить</button></div>${sections||'<div class="no-data">Все назначения выполнены или отменены.</div>'}</section><section class="section"><h2 class="h2">Недельная таблетница</h2><p class="fine" style="margin-top:-7px">Нажмите на день, чтобы посмотреть отметки. Зелёный — выполнено, янтарный — частично, коралловый — есть пропуски.</p>${renderWeekly()}</section>`;
+}
+function renderEventCard(e){const med=getMed(e.medId);if(!med)return '';let actions='';if(e.status==='pending'||e.status==='deferred')actions=`<div class="event-actions"><button type="button" class="btn primary sm" data-action="mark-intake" data-id="${e.id}" data-value="taken">Принял</button><button type="button" class="btn ghost sm" data-action="mark-intake" data-id="${e.id}" data-value="missed">Пропустил</button><button type="button" class="btn orange sm" data-action="defer-intake" data-id="${e.id}">+30 минут</button></div>`;
+ else actions=`<div class="event-state">${e.status==='taken'?'✓ ':'! '}${labelStatus(e.status)}${e.actor?` · ${E(e.actor)}`:''}</div>`;
+ return `<article class="event-card ${e.status==='taken'?'done':e.status==='missed'?'missed':e.status==='deferred'?'deferred':''}"><div class="event-top"><div class="time-tile">${E(e.time)}</div><div style="min-width:0"><div class="event-title">${E(med.inn)}</div><div class="event-desc">${E(med.trade)} · ${E(med.dose)} · ${E(med.meal)}</div>${med.critical?'<div style="margin-top:7px"><span class="chip info">Особое наблюдение</span></div>':''}</div></div>${actions}${e.status==='deferred'?'<div class="fine" style="margin-top:6px">Приём отложен; новое время показано слева.</div>':''}</article>`;
+}
+function renderWeekly(){const today=isoLocal(),slots=['У','Д','В','Н'];return `<div class="week-wrap"><div class="week">${Array.from({length:7},(_,i)=>{const d=dateAdd(today,i-6);const es=state.intakeEvents.filter(e=>e.date===d&&e.status!=='void');return `<div class="week-day ${d===today?'today':''}"><b>${weekDay(d)}</b><small>${shortDate(d)}</small><div class="week-slots">${slots.map((abbr,k)=>{const matches=es.filter(e=>['Утро','День','Вечер','Ночь'].indexOf(slotName(e.time))===k);const done=matches.filter(e=>e.status==='taken').length,miss=matches.filter(e=>e.status==='missed').length;const cls=!matches.length?'future':miss&&!done?'miss':miss||done&&done<matches.length?'partial':done?'done':'future';return `<button type="button" class="week-cell ${cls}" data-action="week-detail" data-date="${d}" aria-label="${dateRU(d)}, ${['утро','день','вечер','ночь'][k]}, принято ${done}, пропущено ${miss}" title="${['Утро','День','Вечер','Ночь'][k]}: ${done} принято, ${miss} пропущено">${abbr} ${done||'·'}</button>`}).join('')}</div></div>`}).join('')}</div></div>`}
+function medFiltered(){let x=state.medications.slice();const q=ui.search.toLowerCase().trim();if(q)x=x.filter(m=>[m.inn,m.trade,m.dose,m.prescriber].join(' ').toLowerCase().includes(q));if(ui.medFilter==='low')x=x.filter(m=>(adherenceForMed(m.id)??100)<85);if(ui.medFilter==='critical')x=x.filter(m=>m.critical);if(ui.medFilter==='active')x=x.filter(m=>m.active);if(ui.medFilter==='cancelled')x=x.filter(m=>!m.active);const comp=ui.medSort==='stock'?(a,b)=>a.stock-b.stock:ui.medSort==='adh'?(a,b)=>(adherenceForMed(a.id)??100)-(adherenceForMed(b.id)??100):(a,b)=>a.inn.localeCompare(b.inn,'ru');return x.sort(comp)}
+function renderMeds(){const isDoc=state.role==='doctor';const list=medFiltered();return pageIntro(isDoc?'Врачебное рабочее место':'Схема лечения',isDoc?'Назначения и совместимость':'Все мои лекарства',isDoc?'Здесь врач видит нагрузку, назначения и сигналы. Алгоритм не изменяет терапию без решения специалиста.':'Международное непатентованное название, режим, остаток, рецепты и история приёма.')+`<div class="info-line">Сейчас в активной схеме <b>${activeMeds().length} препаратов</b>. ${isDoc?'Для проверки взаимодействий откройте раздел клинического фармаколога.':'Сверяйте расписание с назначением врача; не отменяйте препараты по показателям приложения.'}</div><div class="toolbar"><div class="field-inline"><label class="field">Поиск по лекарству<input id="medSearch" data-ui="med-search" type="search" value="${E(ui.search)}" placeholder="Название или врач" autocomplete="off"></label><label class="field">Сортировка<select data-ui="med-sort"><option value="name" ${ui.medSort==='name'?'selected':''}>По названию</option><option value="stock" ${ui.medSort==='stock'?'selected':''}>По остаткам</option><option value="adh" ${ui.medSort==='adh'?'selected':''}>По приверженности</option></select></label></div>${isDoc?'<button class="btn primary" type="button" data-action="add-prescription">+ Новое назначение</button>':''}</div><div class="filter-row">${[['all','Все'],['active','Активные'],['low','Ниже 85%'],['critical','Особое внимание'],['cancelled','Отменённые']].map(([k,t])=>`<button type="button" class="${ui.medFilter===k?'on':''}" data-filter="${k}">${t}</button>`).join('')}</div><div class="section" style="margin-top:13px"><div class="mobile-med-cards">${list.map(renderNativeMobileMed).join('')}</div><div class="table-scroll"><table class="med-table"><thead><tr><th>Препарат</th><th>Режим</th><th>30 дней</th><th>Остаток</th><th>Рецепт</th><th>Врач</th><th></th></tr></thead><tbody>${list.map(m=>{const v=adherenceForMed(m.id);const rx=currentRx(m.id);return `<tr><td><strong>${E(m.inn)}</strong><small>${E(m.trade)} · ${E(m.dose)} ${m.active?'':'· отменён'}</small></td><td>${m.doses.map(x=>E(x.time)).join(', ')}<small>${E(m.meal)}</small></td><td><b>${v===null?'—':pct(v)+'%'}</b><div class="bar ${v===null?'':v<60?'red':v<85?'yellow':''}"><span style="width:${v??0}%"></span></div></td><td><strong>${m.stock} ед.</strong><small>${m.stock<=5?'Нужна упаковка':'Оценочный остаток'}</small></td><td>${chip(rxStatus(rx),rxStatus(rx)==='Активен'?'green':rxStatus(rx)==='Отпущен'?'yellow':'red')}</td><td>${E(m.prescriber)}</td><td><button type="button" class="textlink" data-action="open-med" data-id="${m.id}" aria-expanded="${ui.openedMed===m.id?'true':'false'}">${ui.openedMed===m.id?'Скрыть':'Подробно'}</button></td></tr>`}).join('')}</tbody></table></div>${!list.length?'<div class="no-data">По выбранным параметрам препараты не найдены.</div>':''}${ui.openedMed?renderMedDetails(ui.openedMed):''}</div>`}
+function renderMedDetails(id){const m=getMed(id);if(!m)return '';const ev=state.intakeEvents.filter(e=>e.medId===id&&e.date>=dateAdd(isoLocal(),-13)&&e.date<=isoLocal()&&e.status!=='void');const dates=Array.from({length:14},(_,i)=>dateAdd(isoLocal(),i-13));const rx=currentRx(id);return `<div class="details"><div class="between"><h3 class="h3">${E(m.inn)} · ${E(m.dose)}</h3>${chip(m.active?'Действующее назначение':'Отменённое назначение',m.active?'green':'red')}</div><p class="muted" style="margin:0 0 10px;font-size:14px">${E(m.notes)}</p><div class="grid3"><div><span class="kicker">Режим</span><p style="margin:5px 0;font-size:14px">${m.doses.map(d=>E(d.time)).join(', ')} · ${E(m.meal)}</p></div><div><span class="kicker">Документ</span><p style="margin:5px 0;font-size:14px">${rx?E(rx.id):'Не сформирован'} · ${E(rxStatus(rx))}</p></div><div><span class="kicker">Назначил</span><p style="margin:5px 0;font-size:14px">${E(m.prescriber)}</p></div></div><h4 style="margin:15px 0 8px">Календарь за 14 дней</h4><div class="cal14">${dates.map(d=>{const ed=ev.filter(x=>x.date===d),t=ed.some(x=>x.status==='missed')?'no':ed.some(x=>x.status==='taken')?'ok':'pending';return `<div class="cal-cell ${t}" title="${dateRU(d)}: ${ed.map(x=>labelStatus(x.status)).join(', ')||'без данных'}">${atMidday(d).getDate()}</div>`}).join('')}</div><div class="actions" style="margin-top:17px"><button type="button" class="btn warn sm" data-action="side-effect" data-id="${m.id}">Сообщить о побочном эффекте</button><button type="button" class="btn blue sm" data-action="pharmacy-for" data-id="${m.id}">Где купить</button>${state.role==='doctor'&&m.active?`<button type="button" class="btn soft sm" data-action="edit-schedule" data-id="${m.id}">Коррекция режима врачом</button><button type="button" class="btn warn sm" data-action="cancel-med" data-id="${m.id}">Отменить назначение</button>`:''}${state.role==='doctor'?`<button type="button" class="btn ghost sm" data-page="clinical">Проверка сочетаний</button>`:''}</div>${m.history?.length?`<div class="section"><h4>История изменения</h4>${m.history.map(h=>`<div class="fine">${E(h.date)} · ${E(h.action)} · ${E(h.actor)}</div>`).join('')}</div>`:''}</div>`}
+function renderRx(){const isDoctor=state.role==='doctor';const requests=state.requests.slice().reverse();const pending=outstandingRequests();return pageIntro('Электронные документы','Рецепты и продление',isDoctor?'Врач принимает решение по каждой заявке. Одобрение создаёт новый демонстрационный рецепт.':'Сведения о рецепте и заявка на повторную выписку; автоматической выдачи рецепта нет.')+
+ `<div class="info-line">В московской системе электронный рецепт подписывает медицинский работник. Льготный отпуск по QR-коду или полису ОМС предусмотрен существующими сервисами. Здесь показан сценарий возможной интеграции с ЕМИАС.</div>`+
+ `<div class="section"><div class="grid2">${activeMeds().map(m=>{const rx=currentRx(m.id),r=state.requests.find(q=>q.medId===m.id&&q.status==='sent');if(!rx)return '';return `<article class="card"><div class="between"><div><div class="kicker">${E(rx.id)}</div><h3 class="h3" style="margin:6px 0 4px">${E(m.inn)}</h3><div class="fine">${E(m.dose)} · ${E(rx.prescriber)}</div></div>${chip(rxStatus(rx),rxStatus(rx)==='Активен'?'green':rxStatus(rx)==='Отпущен'?'yellow':'red')}</div><div class="divline"></div><div class="grid2" style="gap:8px"><div><div class="kicker">Выписан</div><strong style="font-size:14px">${shortDate(rx.issued)}</strong></div><div><div class="kicker">Действует до</div><strong style="font-size:14px">${shortDate(rx.expires)}</strong></div></div><div class="between" style="margin-top:11px"><span class="chip ${rx.benefit?'info':'mid'}">${rx.benefit?'Льготный':'За полную стоимость'}</span><span class="fine">Остаток: ${m.stock} ед.</span></div><div class="actions" style="margin-top:14px">${r?'<span class="chip mid">Заявка отправлена врачу</span>':!isDoctor?`<button type="button" data-action="request-rx" data-id="${m.id}" class="btn primary sm">Запросить повторный рецепт</button>`:''}<button type="button" class="btn soft sm" data-action="pharmacy-for" data-id="${m.id}">Получение</button></div></article>`}).join('')}</div></div>`+
+ `<section class="section"><div class="between"><h2 class="h2">Заявки на повторный рецепт</h2><span class="chip">${requests.length}</span></div>${requests.length?`<div class="history-list">${requests.map(q=>{const m=getMed(q.medId);return `<div class="history-item"><div><b>${E(m?.inn||'Препарат')} · ${E({sent:'Отправлена',approved:'Одобрена',rejected:'Отклонена'}[q.status])}</b><small>${dateRU(q.date)} · ${E(q.requestedBy)}${q.reason?' · '+E(q.reason):''}</small>${q.newRxId?`<small>Новый рецепт: ${E(q.newRxId)}</small>`:''}</div>${q.status==='sent'&&isDoctor?`<div class="actions"><button type="button" class="btn soft sm" data-action="approve-rx" data-id="${q.id}">Одобрить</button><button type="button" class="btn warn sm" data-action="reject-rx" data-id="${q.id}">Отклонить</button></div>`:chip(({sent:'Ожидает врача',approved:'Завершена',rejected:'С объяснением'})[q.status],q.status==='approved'?'green':q.status==='sent'?'yellow':'red')}</div>`}).join('')}</div>`:'<div class="no-data">Заявок пока нет.</div>'}</section>`;
+}
+function getPath(m){const rx=currentRx(m.id),events=state.intakeEvents.filter(e=>e.medId===m.id&&e.status==='taken'),disp=rx?.dispensedAt||'';const after=events.filter(e=>disp&&e.date>=disp);const recentDays=new Set(after.map(e=>e.date));const hasMonitor=state.measurements.some(x=>disp&&x.date>=disp);const hasRenewal=state.requests.some(q=>q.medId===m.id&&q.status==='approved');const steps=[
+ ['Назначение','Оформлено врачом',m.created,true],
+ ['Рецепт выписан',rx?'Номер '+rx.id:'Ожидается',rx?.issued||'',!!rx],
+ ['Получено в аптеке',rx?.status==='dispensed'?'Выдача отражена в контуре':'Ожидается подтверждение отпуска',disp,rx?.status==='dispensed'],
+ ['Первый приём',after.length?'Первый приём отмечен':'Отмечается пациентом или близким',after.length?after[0].date:'',after.length>0],
+ ['Регулярный приём',recentDays.size>=3?'Есть отметки не менее трёх дней':'Фиксируем выполнение назначения',recentDays.size>=3?Array.from(recentDays).sort().slice(-1)[0]:'',recentDays.size>=3],
+ ['Контроль эффекта',hasMonitor?'Показатели зафиксированы':'Оценивает врач, не алгоритм',hasMonitor?state.measurements.filter(x=>x.date>=disp).slice(-1)[0].date:'',hasMonitor],
+ ['Продление',hasRenewal?'Новый рецепт оформлен':'По решению врача',hasRenewal?state.requests.filter(q=>q.medId===m.id&&q.status==='approved').slice(-1)[0].date:'',hasRenewal]
+ ];return steps}
+function renderRoute(){
+ const target=state.medications.find(x=>x.id===ui.routeMed&&x.active)||activeMeds().find(m=>m.id==='m5')||activeMeds()[0];
+ const a=adherence(),b=risk(),last=lastTest();
+ const head=pageIntro('Лекарственный кабинет · сопровождение','Приверженность лечению','Выполнение назначений, участие близких и весь путь терапии — от рецепта до оценки результата. Решение о лечении всегда принимает врач.');
+ const overview=`<div class="grid3 metric-row"><div class="card tint-blue"><div class="kicker">За последние 30 дней</div><div class="result-score">${fmtPercent(a.value)}</div><p class="fine">Отмечено «принято» / доз с известным статусом: ${a.taken} из ${a.total}. Неотмеченные приёмы не считаются автоматически пропущенными.</p></div><div class="card tint-mint"><div class="kicker">Контур сопровождения</div><h2 class="h2" style="margin-top:13px">${E(riskLabel(b))}</h2><p class="muted" style="font-size:14px">${state.carePlan==='auto'?'Предложение алгоритма по демонстрационным порогам.':'Врачебное решение: '+E(carePlanText())}</p><button type="button" class="btn soft sm" data-page="caregiver">Доверенное лицо</button></div><div class="card tint-lilac"><div class="kicker">Последний скрининг</div><h2 class="h2" style="margin-top:13px">${last?E(last.type==='morisky'?'Мориски–Грин':'Расширенная анкета'):'Не проходили'}</h2><p class="muted" style="font-size:14px">${last?shortDate(last.date)+' · '+last.score+' баллов':'Оценка самостоятельности перед назначением и во время терапии.'}</p><button type="button" class="btn primary sm" data-page="tests">Пройти оценку</button></div></div>`;
+ if(!target)return head+overview+'<div class="no-data section">Активные назначения отсутствуют.</div>';
+ const steps=getPath(target),pending=steps.filter(x=>!x[3]).length;
+ return head+overview+`<section class="section"><div class="between"><div><div class="kicker">Маршрут одного назначения</div><h2 class="h2" style="margin-top:5px">От назначения до результата</h2></div><span class="chip ${pending?'mid':'good'}">${7-pending} из 7 этапов</span></div><div class="card tint-blue"><label class="field">Выберите препарат<select data-ui="route-med" style="min-width:240px">${activeMeds().map(m=>`<option value="${m.id}" ${target.id===m.id?'selected':''}>${E(m.inn)} · ${E(m.dose)}</option>`).join('')}</select></label><div class="progress-track" style="margin-top:15px"><i style="width:${(7-pending)/7*100}%"></i></div></div></section>`+
+ `<div class="split section"><div class="card"><h2 class="h2">Цифровой путь терапии</h2><div class="timeline">${steps.map((x,i)=>`<div class="timeline-step"><div class="step-dot ${x[3]?'ok':i===steps.findIndex(s=>!s[3])?'warn':''}">${x[3]?'✓':i+1}</div><div class="step-info"><strong>${E(x[0])}</strong>${x[3]&&x[2]?`<span class="chip good" style="margin-left:8px">${shortDate(x[2])}</span>`:''}<p>${E(x[1])}</p></div></div>`).join('')}</div></div><div><div class="card tint-blue"><h3 class="h3">Следующее действие</h3><p class="muted" style="font-size:14px">${steps.find(x=>!x[3])?E(steps.find(x=>!x[3])[0])+'. '+E(steps.find(x=>!x[3])[1]):'Все этапы по этому назначению отмечены.'}</p><div class="actions"><button type="button" data-action="pharmacy-for" data-id="${target.id}" class="btn primary sm">Аптека и получение</button><button type="button" data-page="rx" class="btn soft sm">Рецепт</button></div></div><div class="card section"><h3 class="h3">Как учитывается результат</h3><p class="muted" style="font-size:14px">Пациент отмечает факт приёма, аптека подтверждает отпуск, врач оценивает показатели и корректирует назначения. Близкий помогает только с разрешения пациента. В демо все события учебные.</p><button type="button" class="btn ghost sm" data-page="trends">Динамика здоровья</button></div></div></div>`;
+}
+function renderPharmacy(){const med=activeMeds().find(m=>m.id===ui.pharmacyMed)||activeMeds()[0];if(!med)return pageIntro('Аптеки','Получение препаратов','Нет активной терапии.');const arr=state.pharmacies.filter(p=>p.available.includes(med.id)).filter(p=>ui.pharmFilter==='benefit'?p.benefit:ui.pharmFilter==='closest'?p.distance<=1.2:true).sort((a,b)=>ui.pharmFilter==='price'?(a.prices[med.id]||99999)-(b.prices[med.id]||99999):a.distance-b.distance);const ph=state.pharmacies.find(p=>p.id===ui.pharmacyId)||arr[0];const rx=currentRx(med.id);const got=rx?.status==='dispensed'||state.receipts.some(x=>x.rxId===rx?.id);const rxCanReceive=rx?.status==='active'&&daysLeft(rx.expires)>=0;return pageIntro('Подбор аптеки · офлайн-макет','Где получить лекарство','Карта и остатки учебные. В реальной системе необходима актуальная интеграция с аптечными сетями и льготным отпуском.')+
+ `<div class="card"><div class="field-inline"><label class="field" style="flex:2">Препарат<select data-ui="pharmacy-med">${activeMeds().map(m=>`<option value="${m.id}" ${med.id===m.id?'selected':''}>${E(m.inn)} · ${E(m.dose)}</option>`).join('')}</select></label><div class="field" style="flex:2"><span>Фильтр</span><div class="filter-row">${[['all','В наличии'],['benefit','Льготный отпуск'],['closest','Ближайшие'],['price','По цене']].map(([id,t])=>`<button type="button" data-pharm-filter="${id}" class="${ui.pharmFilter===id?'on':''}">${t}</button>`).join('')}</div></div></div></div>`+
+ `<div class="split section"><div class="map" role="img" aria-label="Схематичная карта района с аптеками"><svg viewBox="0 0 640 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="gridMap" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="#cbded8" stroke-width="1"/></pattern></defs><rect width="640" height="350" fill="url(#gridMap)"/><path d="M0 65L640 275 M-10 270L645 90 M220 -10L270 360 M430 -20L450 370" fill="none" stroke="#fff" stroke-width="32"/><path d="M0 65L640 275 M-10 270L645 90 M220 -10L270 360 M430 -20L450 370" fill="none" stroke="#c2d8d9" stroke-width="2" stroke-dasharray="7 7"/><rect x="35" y="30" width="118" height="54" rx="9" fill="#d1e4d2"/><rect x="370" y="22" width="105" height="67" rx="9" fill="#d1e4d2"/><rect x="67" y="245" width="130" height="70" rx="10" fill="#d0e6d6"/><rect x="485" y="230" width="104" height="58" rx="10" fill="#d1e4d2"/><circle cx="330" cy="173" r="40" fill="#e3eef6" stroke="#c4dfe8" stroke-width="4"/><text x="330" y="177" text-anchor="middle" font-size="13" fill="#477387" font-weight="bold">Поликлиника</text></svg>${state.pharmacies.map(p=>`<button type="button" class="pin ${ui.pharmacyId===p.id?'selected':''}" style="left:${p.x}%;top:${p.y}%" data-action="select-pharm" data-id="${p.id}" aria-label="${E(p.name)}"><span>+</span></button>`).join('')}<div class="map-caption">Схема условного района · без внешних карт</div></div><div><div class="card tint-blue"><h3 class="h3">Рецепт и выдача</h3><div class="fine">${E(rx?.id||'Рецепт не оформлен')}</div><div class="between" style="margin:10px 0">${chip(rxStatus(rx),rxStatus(rx)==='Активен'?'green':'yellow')}<span class="chip">${med.stock} ед. осталось</span></div><p class="muted" style="font-size:14px">Выдача по QR-коду электронного рецепта или по полису ОМС для соответствующего льготного рецепта. В демо сканирование не требуется.</p><div class="actions"><button type="button" class="btn ghost sm" data-page="rx">Мои рецепты</button></div></div><div class="card section"><h3 class="h3">Как получить</h3><div class="timeline">${[['1','Найдите аптеку','Проверьте наличие и часы работы'],['2','Подтвердите рецепт','Предъявите QR или полис ОМС, когда применимо'],['3','Получите препарат','В демо нажмите «Получено» — закроется этап']].map(x=>`<div class="timeline-step" style="min-height:66px"><div class="step-dot">${x[0]}</div><div class="step-info"><strong>${x[1]}</strong><p>${x[2]}</p></div></div>`).join('')}</div></div></div></div>`+
+ `<section class="section"><h2 class="h2">Аптеки на схеме</h2><div class="grid2">${arr.map(p=>{const reserved=state.reservations?.some(x=>x.rxId===rx?.id&&x.pharmacyId===p.id);return `<article class="pharm ${ui.pharmacyId===p.id?'selected':''}"><div class="between"><h3>${E(p.name)}</h3><span class="chip">${p.distance} км</span></div><p>${E(p.address)}</p><p>Открыто: ${E(p.hours)}</p><div class="between"><b>${p.prices[med.id]||'—'} ₽ <span class="fine">условная цена</span></b><span class="chip ${p.benefit?'good':'info'}">${p.benefit?'Поддержка льготного отпуска':'Обычная аптека'}</span></div><div class="actions"><button type="button" class="btn ghost sm" data-action="select-pharm" data-id="${p.id}">На карте</button><button type="button" class="btn blue sm" data-action="reserve" data-id="${p.id}" ${reserved||got||!rxCanReceive?'disabled':''}>${reserved?'Забронировано':'Забронировать'}</button><button type="button" class="btn primary sm" data-action="received" data-id="${p.id}" ${got||!rxCanReceive?'disabled':''}>${got?'Уже отпущен':!rxCanReceive?'Требуется рецепт':'Получено'}</button><button type="button" class="btn ghost sm" data-action="route-map" data-id="${p.id}">Маршрут ↗</button></div></article>`}).join('')}</div>${arr.length?'':'<div class="no-data">По фильтру аптеки не найдены. Измените условия поиска.</div>'}</section>`;
+}
+function renderTests(){const t=lastTest(),doc=state.role==='doctor';if(ui.testMode){const isM=ui.testMode==='morisky',questions=isM?MORISKY_Q:ARMS_DEMO_Q,answers=ui.answers,idx=ui.question;const done=idx>=questions.length;let result='';if(done){const score=isM?answers.reduce((s,x)=>s+x,0):answers.reduce((s,x)=>s+x,0),band=isM?score===0?'green':score<=2?'yellow':'red':score<=16?'green':score<=22?'yellow':'red';const msg={green:'Высокая приверженность по ответам',yellow:'Есть поводы усилить сопровождение',red:'Рекомендуется участие врача'}[band];result=`<div class="card tint-${band==='red'?'peach':band==='yellow'?'lilac':'mint'}"><div class="kicker">Оценка завершена · сохранение по кнопке</div><h2 style="font-size:27px;margin:8px 0">${E(msg)}</h2><div class="between"><div class="result-score">${score} <span class="fine">${isM?'из 4':'из 48'}</span></div>${chip(riskLabel(band),band)}</div><p class="muted" style="font-size:15px">${isM?'0 — высокая, 1–2 — средняя, 3–4 — низкая приверженность согласно выбранной демонстрационной интерпретации.':'Авторская анкета по доменам ARMS-12, не официальный валидированный опросник. Пороговая зона демонстрационная; для реального ARMS-12 нужны разрешение и проверенная адаптация.'}</p><div class="actions"><button type="button" data-action="finish-test" class="btn primary">Сохранить результат и маршрут</button><button type="button" data-action="cancel-test" class="btn ghost">Вернуться</button></div></div>`}
+ return pageIntro('Скрининг · не диагноз',isM?'Экспресс-оценка Мориски–Грина':'Расширенная анкета о лечении',`Режим: ${ui.testPhase==='pre'?'до назначения':'текущее сопровождение'}. Проводится по одному вопросу, без ограничения времени.`)+`<div class="card"><div class="between"><b>${done?'Результат':`Вопрос ${idx+1} из ${questions.length}`}</b><span class="chip">${Math.round(idx/questions.length*100)}%</span></div><div class="progress-track" style="margin:13px 0"><i style="width:${idx/questions.length*100}%"></i></div>${done?result:`<div class="question">${E(questions[idx])}</div><div class="actions" style="margin-bottom:13px"><button type="button" class="btn blue sm" data-action="speak-question">◖)) Озвучить вопрос</button></div><div class="answer-list">${(isM?[['1','Да'],['0','Нет']]:[['1','Никогда'],['2','Редко'],['3','Часто'],['4','Почти всегда']]).map(([val,label])=>`<button type="button" data-action="answer" data-value="${val}" class="${String(answers[idx])===val?'chosen':''}">${label}</button>`).join('')}</div><div class="between section"><button type="button" class="btn ghost" data-action="prev-question" ${idx===0?'disabled':''}>Назад</button><div class="actions"><button type="button" class="btn ghost" data-action="cancel-test">Отменить</button><button type="button" class="btn primary" data-action="next-question" ${answers[idx]===undefined?'disabled':''}>${idx===questions.length-1?'К результату':'Следующий вопрос'}</button></div></div>`}</div>`;
+ }
+ return pageIntro(doc?'Оценка перед назначением':'Самооценка без диагноза','Оценка приверженности',doc?'Врач может провести экспресс-оценку до назначения или начать расширенный опрос.':'Ответы помогают понять, справляетесь ли вы с режимом и нужна ли поддержка близких или врача.')+
+ `<div class="test-select">${[['morisky','Экспресс-опрос','4 вопроса · 2–3 минуты · ответ Да/Нет','Доступен полный сценарий'],['arms','Расширенный опрос','12 авторских вопросов о приёме и получении рецептов','Демо, не лицензированный ARMS-12'],['kop','КОП-25 / MMAS-8','Только справка о возможном подключении','Требуется проверка методики и прав']].map(([id,name,desc,label])=>`<button type="button" class="test-choice" data-action="${id==='kop'?'scale-info':'start-test'}" data-value="${id}"><span class="chip info" style="align-self:flex-start">${label}</span><strong>${name}</strong><span>${desc}</span><span class="textlink">${id==='kop'?'Подробнее':'Начать оценку'} →</span></button>`).join('')}</div>`+
+ `<div class="split section"><div class="card"><h2 class="h2">История прохождений</h2><div class="history-list">${state.testHistory.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<div class="history-item"><div><b>${t.type==='morisky'?'Мориски–Грин':'Авторская расширенная анкета'}</b><small>${dateRU(t.date)} · ${E(t.actor)} · ${E(t.phase||'Наблюдение')}</small></div><div>${chip(`${t.score} баллов`,t.band)}</div></div>`).join('')}</div></div><div class="card tint-lilac"><h3 class="h3">Как определяется сопровождение</h3><p class="muted" style="font-size:14px">Система сопоставляет отметки о приёме и результат скрининга. Зелёная зона — самостоятельное ведение, янтарная — помощь близкого человека, коралловая — участие лечащего врача.</p><p class="fine">Скрининг основан на самоотчёте и не заменяет обследование, оценку когнитивных функций и индивидуальное клиническое решение. Оригинальный ARMS-12 и MMAS-8 требуют правового согласования для применения.</p><button type="button" class="btn soft" data-page="caregiver">Подключить близкого человека</button></div></div>`;
+}
+function renderCaregiver(){const c=state.caregiver,role=state.role;return pageIntro('Доверенный доступ','Близкий человек рядом','Ведение отметок за пожилого человека — по подтверждённому приглашению, с ограниченными правами и журналом действий.')+
+ `<div class="card"><div class="care-link"><div class="care-avatar">МС</div><div style="flex:1"><h3 class="h3">${E(c.caregiver)}</h3><span class="chip ${c.connected?'good':'mid'}">${c.connected?'Доступ подключён':'Ожидается подключение'}</span><p class="fine" style="margin:7px 0">Права: просмотр, отметки приёма, уведомления — только с согласия пациента.</p></div></div><div class="actions" style="margin-top:14px">${role==='patient'?`<button type="button" class="btn primary" data-action="make-invite">Создать код-приглашение</button><button type="button" class="btn warn" data-action="revoke-caregiver" ${!c.connected?'disabled':''}>Отозвать доступ</button>`:''}${role==='caregiver'&&!c.connected?`<button type="button" class="btn primary" data-action="enter-invite">Подключиться по коду</button>`:''}</div>${c.code&&!c.connected?`<div class="info-line warning" style="margin-top:13px">Код-приглашение: <strong style="letter-spacing:.13em">${E(c.code)}</strong>. Передайте лично близкому. Учебный код не является реальной авторизацией.</div>`:''}</div>`+
+ `<div class="grid2 section"><div class="card"><h3 class="h3">Права и действия</h3><div class="pill-list"><span class="tag">Просмотр расписания</span><span class="tag">Подтверждение приёма</span><span class="tag">Просмотр сигналов</span><span class="tag">Запросы на рецепт</span></div>${role==='patient'?`<div style="margin-top:14px">${[['view','Просмотр расписания и дневника'],['confirm','Подтверждение приёмов'],['alerts','Просмотр уведомлений']].map(([k,t])=>`<label style="display:flex;gap:12px;align-items:center;min-height:48px;font-size:14px"><input type="checkbox" data-right="${k}" ${c.rights[k]?'checked':''} style="width:22px;height:22px">${t}</label>`).join('')}</div>`:''}<div class="divline"></div><div class="info-line">В рабочей системе доступ должен проверяться через подтверждённую идентификацию и отзываться пациентом в любой момент.</div></div><div class="card"><h3 class="h3">Недавние действия</h3>${state.events.filter(e=>e.actor==='Близкий').slice(-6).reverse().map(e=>`<div class="history-item" style="margin-bottom:7px"><div><b>${E(e.kind)}</b><small>${E(e.detail)}</small></div><small>${new Date(e.at).toLocaleDateString('ru-RU')}</small></div>`).join('')||'<p class="muted">Действий доверенного лица пока нет.</p>'}</div></div>`;
+}
+function renderTrends(){const a=adherence(),riskZone=risk();const weeks=Array.from({length:6},(_,k)=>{const end=dateAdd(isoLocal(),-((5-k)*7)),start=dateAdd(end,-6);const es=state.intakeEvents.filter(e=>e.date>=start&&e.date<=end&&!['void','pending','deferred'].includes(e.status));const all=es.reduce((s,e)=>s+e.units,0);const taken=es.filter(e=>e.status==='taken').reduce((s,e)=>s+e.units,0);return {key:shortDate(end),value:all?100*taken/all:0}});const months=state.measurements.slice().sort((a,b)=>a.date.localeCompare(b.date));return pageIntro('Долгосрочное наблюдение','Динамика лечения','Отмеченные приёмы и клинические показатели рассматриваются вместе, но причинная связь не устанавливается автоматически.')+
+ `<div class="grid3"><div class="card tint-mint stat"><strong>${fmtPercent(a.value)}</strong><small>Отметки приёма за 30 дней</small></div><div class="card tint-blue stat"><strong>${a.taken}/${a.total}</strong><small>Принятых / назначенных доз (срок отметки наступил)</small></div><div class="card tint-lilac stat"><strong>${months.length}</strong><small>Контрольных измерений в дневнике</small></div></div>`+
+ `<div class="grid2 section"><div class="card"><h2 class="h2">Приверженность · 6 недель</h2><div class="chartbox">${barChart(weeks)}</div><p class="fine">ИП = число подтверждённых доз / число назначенных доз с наступившим временем. Отсутствующие отметки не приравниваются к пропуску автоматически.</p></div><div class="card"><h2 class="h2">АД систолическое · месяцы</h2><div class="chartbox">${lineChart(months,'sys','#388fa1',90,170,'мм рт. ст.')}</div><p class="fine">Синтетические наблюдения, не диагноз и не эффект препарата.</p></div></div>`+
+ `<div class="grid2 section"><div class="card"><h2 class="h2">Глюкоза · месяцы</h2><div class="chartbox">${lineChart(months,'glucose','#8069ba',4,11,'ммоль/л')}</div><p class="fine">Значения демонстрационные, разовые измерения не оценивают контроль диабета в целом.</p></div><div class="card tint-blue"><h2 class="h2">Передать динамику врачу</h2><p style="color:var(--muted);font-size:15px">Отчёт содержит назначения, отметки за 30 дней, оценки, сигналы, клинические показатели и историю обращений. Печатается на A4 или сохраняется в PDF через браузер.</p><div class="actions"><button type="button" data-action="print-report" class="btn primary">Печатать / PDF</button>${state.role==='doctor'?'<button type="button" data-action="add-measurement" class="btn soft">Добавить показатель</button>':'<button type="button" data-action="add-measurement" class="btn soft">Внести измерение</button>'}</div></div></div>`+
+ `<section class="section card"><div class="between"><h2 class="h2">История показателей</h2><button type="button" class="btn soft sm" data-action="add-measurement">+ Измерение</button></div><div class="table-scroll"><table class="med-table" style="min-width:460px"><thead><tr><th>Дата</th><th>АД, мм рт. ст.</th><th>Глюкоза, ммоль/л</th><th>Источник</th></tr></thead><tbody>${months.slice().reverse().map(x=>`<tr><td>${shortDate(x.date)}</td><td>${E(x.sys)}/${E(x.dia)}</td><td>${E(x.glucose)}</td><td>${E(x.source)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function barChart(rows){const w=550,h=218,py=168,left=29,col=(w-left-15)/rows.length;return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Приверженность по шести неделям">${[0,25,50,75,100].map(v=>`<line x1="${left}" x2="${w-10}" y1="${py-v/100*py+13}" y2="${py-v/100*py+13}" stroke="#e5eeee"/><text x="${left-7}" y="${py-v/100*py+17}" font-size="10" text-anchor="end" fill="#657d85">${v}</text>`).join('')}${rows.map((r,i)=>{const x=left+i*col+11,bh=(r.value/100)*(py-8),c=r.value>=85?'#52a58b':r.value>=60?'#ddb36d':'#ce8b7c';return `<rect x="${x}" y="${py+13-bh}" width="${col-22}" height="${bh}" rx="7" fill="${c}"/><text x="${x+(col-22)/2}" y="${py+33}" text-anchor="middle" font-size="10" fill="#486873">${E(r.key)}</text><text x="${x+(col-22)/2}" y="${Math.max(13,py+4-bh)}" font-weight="700" text-anchor="middle" font-size="11" fill="#335762">${pct(r.value)}%</text>`}).join('')}</svg>`}
+function lineChart(arr,key,color,low,high,unit){if(!arr.length)return '<div class="no-data">Нет данных</div>';const w=550,h=218,px=45,py=171,pw=490,ph=140;const pos=(v,i)=>({x:px+i*(pw/Math.max(1,arr.length-1)),y:py-(v-low)/(high-low)*ph});const points=arr.map((x,i)=>pos(x[key],i));return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Динамика ${E(key)} (${E(unit)})">${Array.from({length:5},(_,k)=>{const v=low+k*(high-low)/4,y=py-k*ph/4;return `<line x1="${px}" x2="${w-8}" y1="${y}" y2="${y}" stroke="#e6eeee"/><text x="${px-8}" y="${y+4}" text-anchor="end" fill="#5c7680" font-size="10">${Math.round(v*10)/10}</text>`}).join('')}<polyline fill="none" stroke="${color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="${points.map(p=>p.x+','+p.y).join(' ')}"/>${points.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="white" stroke="${color}" stroke-width="3"/><text x="${p.x}" y="${p.y-13}" text-anchor="middle" font-size="11" font-weight="800" fill="#34535e">${E(arr[i][key])}</text><text x="${p.x}" y="${py+26}" text-anchor="middle" font-size="10" fill="#657e86">${shortDate(arr[i].date)}</text>`).join('')}</svg>`}
+function renderOverview(){const a=adherence(),b=risk(),newSignals=state.signals.filter(s=>s.status==='new'),open=state.signals.filter(s=>s.status!=='closed');return pageIntro('Рабочее место врача','Контроль приверженности 65+',`Активное наблюдение: ${state.patient.name}. Врач принимает решения, алгоритм формирует только сигналы и предложения к проверке.`)+
+ `<div class="hero" style="background:linear-gradient(115deg,#e2f4f4,#ecedff)"><div><div class="kicker">Контур наблюдения · пилот</div><h1 style="font-size:clamp(28px,2.5vw,37px)">Пациент — врач — клинический фармаколог</h1><p>Сведения о лекарствах, факте получения и приёма, нежелательных явлениях и клинических показателях — в едином управляемом маршруте.</p><div class="actions"><button type="button" class="btn primary sm" data-page="patients">Карточка пациента</button><button type="button" class="btn soft sm" data-page="clinical">Проверить назначения</button></div></div><div class="big-ring" role="img" aria-label="ИП ${pct(a.value)} процентов" style="--pct:${a.value};--ringColor:${b==='red'?'#bb6966':'#d7a34b'}"><div class="inside"><b style="font-size:44px">${fmtPercent(a.value)}</b><span>индекс за 30 дней</span></div></div></div>`+
+ `<div class="grid4 metric-row"><div class="card stat tint-mint"><strong>1</strong><small>Пациент на сопровождении</small></div><div class="card stat tint-blue"><strong>${open.length}</strong><small>Сигналов требуют результата</small></div><div class="card stat tint-peach"><strong>${outstandingRequests().length}</strong><small>Заявок на рецепт</small></div><div class="card stat tint-lilac"><strong>${state.consultations.filter(c=>c.status==='sent').length}</strong><small>Консультаций фармаколога ожидается</small></div></div>`+
+ `<div class="split section"><section class="card"><div class="between"><h2 class="h2">На контроле</h2><button type="button" class="btn ghost sm" data-page="signals">Все сигналы</button></div>${open.slice().reverse().slice(0,4).map(s=>`<div class="signal"><div class="between">${priorityChip(s.priority)}${chip({new:'Новый',in_progress:'В работе'}[s.status]||'Закрыт',s.status==='new'?'red':'yellow')}</div><h3>${E(s.summary)}</h3><div class="actions"><button type="button" class="btn primary sm" data-action="work-signal" data-id="${s.id}">${s.status==='new'?'Взять в работу':'Открыть сигнал'}</button></div></div>`).join('')||'<div class="no-data">Нет активных сигналов.</div>'}</section><section><div class="card tint-blue"><h2 class="h2">Контур решений</h2><div class="timeline">${[['1','Скрининг до назначения','Проверка самостоятельности пациента'],['2','Медикаментозный анализ','ИИ-подсказка и клинический фармаколог'],['3','Контроль терапии','Отметки, рецепты, симптомы и показатели'],['4','Исход врачу','Коррекция, план или закрытие сигнала']].map((x,i)=>`<div class="timeline-step" style="min-height:66px"><div class="step-dot ${i===0?'ok':''}">${x[0]}</div><div class="step-info"><strong>${x[1]}</strong><p>${x[2]}</p></div></div>`).join('')}</div></div><div class="card section"><h3 class="h3">Следующий медицинский шаг</h3><p style="color:var(--muted);font-size:14px">Проверить запас метформина, план повторной выписки и риск нарушения режима. При необходимости подключить клинического фармаколога.</p><div class="actions"><button type="button" class="btn primary sm" data-page="rx">Рецепты</button><button type="button" class="btn soft sm" data-page="clinical">Фармаколог</button></div></div></section></div>`;
+}
+function renderPatients(){const a=adherence(),b=risk(),m=state.patient;return pageIntro('Список наблюдения','Пациенты','Выбор пациента открывает цифровую карту терапии. Здесь один полностью интерактивный синтетический пациент.')+
+ `<div class="card"><div class="between"><div class="row" style="display:flex;align-items:center;gap:14px"><div class="care-avatar" style="background:#dceff2;color:#1b6673">НС</div><div><h2 class="h3" style="margin:0">${E(m.name)}</h2><div class="fine">${m.age} года · ${E(m.clinician)}</div></div></div>${chip(riskLabel(b),b)}</div><div class="divline"></div><div class="grid3"><div class="stat"><strong>${fmtPercent(a.value)}</strong><small>Индекс приверженности</small></div><div class="stat"><strong>${activeMeds().length}</strong><small>Действующих лекарств</small></div><div class="stat"><strong>${state.signals.filter(s=>s.status!=='closed').length}</strong><small>Открытых сигналов</small></div></div><div class="pill-list" style="margin:14px 0">${m.conditions.map(x=>`<span class="tag">${E(x)}</span>`).join('')}</div><div class="card tint-lilac" style="box-shadow:none;margin-bottom:14px"><div class="between"><div><h3 class="h3">Контур сопровождения</h3><p class="fine" style="margin:0">Алгоритм предлагает: ${E(riskLabel(b))}. Врач может назначить фактический контур.</p></div><div class="actions"><label class="field">Решение врача<select id="carePlanSelect"><option value="auto" ${(!state.carePlan||state.carePlan==='auto')?'selected':''}>По оценке</option><option value="self" ${state.carePlan==='self'?'selected':''}>САМ</option><option value="relatives" ${state.carePlan==='relatives'?'selected':''}>БЛИЗКИЕ</option><option value="doctor" ${state.carePlan==='doctor'?'selected':''}>ВРАЧ</option></select></label><button type="button" class="btn primary sm" data-action="assign-care-plan">Назначить контур</button></div></div></div><div class="actions"><button type="button" class="btn primary" data-page="meds">Схема лечения</button><button type="button" class="btn soft" data-page="signals">Сигналы</button><button type="button" class="btn blue" data-action="start-pre-test">Экспресс-оценка до назначения</button><button type="button" class="btn ghost" data-page="trends">Результаты и отчёт</button></div></div>`;
+}
+function renderSignals(){let sigs=state.signals.slice().sort((a,b)=>({'high':0,'medium':1}[a.priority]-{'high':0,'medium':1}[b.priority])||b.created.localeCompare(a.created));if(ui.signalFilter&&ui.signalFilter!=='all')sigs=sigs.filter(x=>x.status===ui.signalFilter);const isDoc=state.role==='doctor';return pageIntro('Без потерянных обращений','Сигналы лечащему врачу','Каждый сигнал имеет приоритет, статус, ответственного и результат. Врач видит как отклонение, так и последующее улучшение.')+
+ `<div class="filter-row">${[['all','Все'],['new','Новые'],['in_progress','В работе'],['closed','Завершённые']].map(([k,l])=>`<button type="button" data-signal-filter="${k}" class="${(ui.signalFilter||'all')===k?'on':''}">${l}</button>`).join('')}</div><div class="section">${sigs.map(s=>`<article class="signal"><div class="signal-head"><div class="actions">${priorityChip(s.priority)}${chip({new:'Новый',in_progress:'В работе',closed:'Закрыт'}[s.status],s.status==='closed'?'green':s.status==='new'?'red':'yellow')}</div><span class="fine">${new Date(s.created).toLocaleDateString('ru-RU')}</span></div><h3>${E(s.summary)}</h3><p>${s.result?`<strong>Исход:</strong> ${E(s.result)}`:'Ожидается решение лечащего врача. Данные не направляются в реальную ЕМИАС.'}</p>${isDoc&&s.status!=='closed'?`<div class="actions"><button type="button" class="btn soft sm" data-action="work-signal" data-id="${s.id}">${s.status==='new'?'Взять в работу':'Продолжить'}</button><button type="button" class="btn primary sm" data-action="close-signal" data-id="${s.id}">Закрыть с результатом</button></div>`:''}</article>`).join('')||'<div class="no-data">В этой категории сигналов нет.</div>'}</div>`;
+}
+function clinicalChecks(){return MedicationCabinetEngine.interactionReview(state.medications)}
+function renderClinical(){const checks=clinicalChecks(),reqs=state.consultations.slice().reverse();const doc=state.role==='doctor';return pageIntro('Лекарственная безопасность · врач','ИИ-подсказки и клинический фармаколог','ИИ-подсказки для врача — это проверяемый список факторов риска. Решения о назначении, замене и отмене принимает медицинский специалист.')+
+ `<div class="info-line alert"><b>Важное ограничение.</b> Это демонстрационная экспертная система по нескольким заложенным правилам, а не медицинский ИИ, не полная база лекарственных взаимодействий и не инструмент клинического назначения. Отсутствие флага не означает безопасность сочетания.</div>`+
+ `<div class="grid3 metric-row"><div class="card stat tint-mint"><strong>${activeMeds().length}</strong><small>Активных препаратов</small></div><div class="card stat tint-peach"><strong>${checks.length}</strong><small>Пунктов для клинической проверки</small></div><div class="card stat tint-lilac"><strong>${reqs.length}</strong><small>Консультаций в истории</small></div></div>`+
+ `<div class="split section"><section class="card"><div class="between"><h2 class="h2">Подсказки врачу</h2><span class="chip info">Правила · демо</span></div>${checks.map((q,i)=>`<div class="review-item"><div class="between"><span class="chip ${q.severity==='high'?'bad':q.severity==='medium'?'mid':'info'}">${q.severity==='high'?'Требует приоритетной проверки':q.severity==='medium'?'Оценить на консультации':'Мониторинг'}</span><span class="fine">${i+1}/${checks.length}</span></div><h3>${E(q.title)}</h3><p>${E(q.detail)}</p><div class="info-line">${E(q.action)}</div><span class="fine">Контекст: ${E(q.refs)}</span></div>`).join('')||'<div class="no-data">Нет правил, сработавших на этой схеме. Полная проверка требует сертифицированной базы.</div>'}</section><div><div class="card tint-lilac"><h2 class="h2">Консультация клинического фармаколога</h2><p class="muted" style="font-size:15px">Врач передаёт актуальные назначения и сработавшие правила. Клинический фармаколог оценивает обоснованность, дозы, взаимодействия, функцию почек, возможную депрескрайбинг-стратегию и пишет заключение.</p>${doc?`<button class="btn primary block" data-action="request-pharm-review" type="button">Направить на консультацию</button>`:'<div class="chip info">Назначает лечащий врач</div>'}<p class="fine">Результат демонстрационный и не является медицинской рекомендацией.</p></div><div class="card section"><h3 class="h3">Чего система не делает</h3><div class="history-list"><div class="history-item">Не отменяет лекарства автоматически</div><div class="history-item">Не заменяет мнение клинического фармаколога</div><div class="history-item">Не выдаёт новый рецепт вместо врача</div></div></div></div></div>`+
+ `<section class="section"><h2 class="h2">Заключения фармаколога и решения врача</h2>${reqs.length?reqs.map(c=>`<div class="card" style="margin-bottom:12px"><div class="between"><div><h3 class="h3">Консультация № ${E(c.id.split('-').slice(-1)[0])}</h3><span class="fine">${dateRU(c.date)} · ${E(c.requestedBy)}</span></div>${chip({sent:'Передана специалисту',returned:'Заключение получено',accepted:'Включено в план'}[c.status],c.status==='accepted'?'green':c.status==='sent'?'yellow':'green')}</div>${c.response?`<p style="font-size:14px;color:#345665">${E(c.response)}</p>`:''}<div class="actions">${doc&&c.status==='sent'?`<button type="button" class="btn blue sm" data-action="simulate-consult" data-id="${c.id}">Получить заключение (демо)</button>`:''}${doc&&c.status==='returned'?`<button type="button" class="btn primary sm" data-action="accept-consult" data-id="${c.id}">Принять в план наблюдения</button><button type="button" class="btn soft sm" data-page="meds">Корректировать назначение врачом</button>`:''}</div></div>`).join(''):'<div class="no-data">Заключений пока нет. Врач может направить запрос на консультацию.</div>'}</section>`;
+}
+function renderIntegration(){const manifest=MEDCABINET_MANIFEST;
+ return pageIntro('Техническая архитектура · рабочий макет','Интеграция с ЕМИАС','Самостоятельный движок лекарственного сопровождения + защищённый шлюз обмена с медицинской информационной системой. Это проект подключения, а не действующее соединение.')+
+ `<div class="info-line warning"><b>Статус: автономный прототип.</b> Сейчас не подключены ЕМИАС, ЕСИА, mos.ru и аптеки. Нет официальных API-ключей, доступа к персональным медицинским данным и медицинских действий в реальной системе.</div>`+
+ `<section class="section card"><div class="between"><h2 class="h2">Разделение ответственности</h2><span class="chip info">Движок 1.0 · API-контракт v1</span></div><div class="integration-stack"><div class="integration-node"><span class="node-step">01 · Медицинский контур</span><strong>ЕМИАС / медкарта</strong><p>Источник подтверждённых назначений, рецептов, фактов отпуска и врачебных решений. Доступ организует владелец системы.</p></div><div class="integration-node"><span class="node-step">02 · Защищённый обмен</span><strong>Серверный шлюз (BFF)</strong><p>Идентификация, права доверенного лица, согласия, аудит, преобразование медицинских данных. Ключи остаются на сервере.</p></div><div class="integration-node"><span class="node-step">03 · Независимый модуль</span><strong>Лекарственный кабинет</strong><p>Приверженность, дневник, оценки, сигналы и клиническая сверка. Движок можно встроить, не смешивая его с кодом ЕМИАС.</p></div></div><div class="info-line">Подключение предполагает согласованную архитектуру с оператором ЕМИАС. FHIR R4 в манифесте — модель сопоставления данных, а не подтверждение, что ЕМИАС предоставляет именно эти публичные API.</div></section>`+
+ `<section class="section card"><h2 class="h2">Что понадобится подключить</h2><div class="integration-list">${manifest.entities.map(x=>`<article><strong>${E(x.name)}</strong><span>${E(x.FHIR)} · ${E(x.direction)}</span></article>`).join('')}</div></section>`+
+ `<section class="section grid2"><div class="card tint-blue"><h2 class="h2">Безопасность</h2><div class="history-list">${manifest.safeguards.map(x=>`<div class="history-item">${E(x)}</div>`).join('')}</div></div><div class="card"><h2 class="h2">Артефакты для разработчиков</h2><p class="muted" style="font-size:14px">Манифест интеграции доступен в JSON; доменный движок вынесен в независимый JavaScript-модуль и также встроен в автономную HTML-версию.</p><button type="button" data-action="download-contract" class="btn primary block">Сохранить JSON-контракт</button><button type="button" data-action="integration-check" class="btn soft block" style="margin-top:10px">Проверить текущий режим</button><p class="fine" style="margin-top:15px">Демо можно запускать без интернета. Для промышленной эксплуатации нужны утверждённый порядок взаимодействия, защищённый сервер и клиническая валидация.</p></div></section>`;
+}
+function renderSettings(){return pageIntro('Только врач · прототип','Правила мониторинга и подключения','Пороги используются для демонстрационной маршрутизации. Для медицинского применения требуются локальная валидация, регламент и клиническая оценка.')+
+ `<div class="split"><section class="card"><h2 class="h2">Настройка маршрутизации</h2><div class="setting-line"><div><b>Самостоятельное сопровождение</b><small>ИП от значения, высокий тест</small></div><label class="field"><input id="thresholdGreen" type="number" value="${state.settings.green}" min="60" max="100">%</label></div><div class="setting-line"><div><b>Сигнал врачу</b><small>ИП ниже порога, низкий тест или критический пропуск</small></div><label class="field"><input id="thresholdRed" type="number" value="${state.settings.red}" min="20" max="84">%</label></div><div class="actions" style="margin-top:14px"><button type="button" class="btn primary" data-action="save-thresholds">Сохранить пороги</button><button type="button" class="btn soft" data-action="simulate-critical">Смоделировать 3 пропуска</button></div></section><section class="card tint-blue"><h2 class="h2">Автономный макет</h2><p class="muted" style="font-size:14px">Все данные хранятся только в браузере на этом устройстве. Нет серверной отправки, реальной авторизации, push/SMS или подключения к ЕМИАС.</p><div class="actions"><button class="btn ghost sm" type="button" data-action="reset-demo">Вернуть исходные данные</button><button class="btn primary sm" type="button" data-action="print-report">Отчёт A4 / PDF</button></div></section></div>`+
+ `<section class="section card"><h2 class="h2">Контракты будущей интеграции</h2><p class="fine">Предлагаемые названия методов, не официальные и не подтверждённые публичные API ЕМИАС.</p><div class="table-scroll"><table class="med-table" style="min-width:660px"><thead><tr><th>Система</th><th>Предлагаемый endpoint</th><th>Назначение</th></tr></thead><tbody>${mockApi.contracts.map(r=>`<tr><td>${E(r[0])}</td><td><code>${E(r[1])}</code></td><td>${E(r[2])}</td></tr>`).join('')}</tbody></table></div></section>`+
+ `<section class="section card"><h2 class="h2">Правовые и методические ограничения</h2><p class="muted" style="font-size:14px">Оригинальная шкала ARMS-12 содержит 12 вопросов и оценку 12–48; её использование требует проверки лицензии и прав на перевод (Emory University). Здесь используется авторская учебная анкета; пороги 16/22 применены исключительно в интерфейсе демо. MMAS-8 также не включена без лицензии. Перед реальным внедрением необходимо валидировать русскоязычные шкалы, оценить статус программного обеспечения как медизделия, защиту медицинских данных и юридическую ответственность.</p><div class="history-list"><a href="https://www.phenxtoolkit.org/protocols/view/331001" target="_blank" rel="noopener noreferrer">ARMS: описание, условия лицензирования и шкала</a><a href="https://gp214.mos.ru/news/VMoskvenachnutoformlyatlgotnyeelektronnyeretseptysrokomdogoda/" target="_blank" rel="noopener noreferrer">Москва: электронные льготные рецепты</a><a href="https://www.chitazdrav.ru/node/12018" target="_blank" rel="noopener noreferrer">«Моё здоровье» на Госуслугах: медицинские документы</a><a href="https://play.google.com/store/apps/details?id=com.platfomni.gorzdrav" target="_blank" rel="noopener noreferrer">Горздрав: поиск, бронирование и сеть аптек</a></div></section>`;
+}
+function renderPage(){let page=state.page;if(state.role==='doctor'&&!DOCTOR_NAV.some(x=>x[0]===page))page='overview';if(state.role!=='doctor'&&!navItems().some(x=>x[0]===page))page='today';if(state.role==='caregiver'&&(!state.caregiver.connected||!state.caregiver.rights.view)&&page!=='caregiver')return renderCaregiver();if(state.role==='caregiver'&&!state.caregiver.rights.alerts&&page==='signals')return pageIntro('Доверенный доступ','Уведомления не разрешены','Пациент не предоставил право просматривать сигналы лечащему врачу.');switch(page){case 'today':return renderToday();case 'meds':return renderMeds();case 'tests':return renderTests();case 'route':return renderRoute();case 'rx':return renderRx();case 'pharmacy':return renderPharmacy();case 'trends':return renderTrends();case 'caregiver':return renderCaregiver();case 'overview':return renderOverview();case 'patients':return renderPatients();case 'signals':return renderSignals();case 'clinical':return renderClinical();case 'settings':return renderSettings();case 'integration':return renderIntegration();default:return renderToday()}}
+function render(){renderNav();document.getElementById('appMain').innerHTML=renderPage();renderModal()}
+function modalOpen(type,id){ui.modal={type,id};renderModal()}
+function modalClose(){ui.modal=null;document.getElementById('modalRoot').innerHTML=''}
+function modalTpl(title,content,actions='',subtitle=''){return `<div class="overlay" role="presentation" data-action="overlay-close"><div class="modal" role="dialog" aria-modal="true" aria-label="${E(title)}"><button type="button" data-action="close-modal" class="modal-close" aria-label="Закрыть окно">×</button><h2>${E(title)}</h2>${subtitle?`<p>${E(subtitle)}</p>`:''}${content}${actions}</div></div>`}
+function renderModal(){const root=document.getElementById('modalRoot');if(!ui.modal){root.innerHTML='';return}const {type,id}=ui.modal;let content='',title='',actions='',subtitle='';const m=getMed(id);const sig=state.signals.find(s=>s.id===id),rq=state.requests.find(q=>q.id===id);
+ const formActions=(submit='Сохранить',color='primary')=>`<div class="modal-footer"><button class="btn ghost" type="button" data-action="close-modal">Отмена</button><button class="btn ${color}" type="submit">${E(submit)}</button></div>`;
+ switch(type){
+ case 'week':{title='Отметки за '+dateRU(id);const es=state.intakeEvents.filter(e=>e.date===id&&e.status!=='void');content=`<div class="history-list">${es.map(e=>`<div class="history-item"><div><b>${E(e.time)} · ${E(getMed(e.medId)?.inn||'Препарат')}</b><small>${E(getMed(e.medId)?.dose||'')} · ${E(e.actor||'Нет отметки')}</small></div>${chip(labelStatus(e.status),e.status==='taken'?'green':e.status==='missed'?'red':'yellow')}</div>`).join('')}</div>`;if(!es.length)content='<div class="no-data">Нет запланированных отметок в этот день.</div>';break}
+ case 'side-effect':{title='Сообщить врачу о симптоме';subtitle='Информация попадёт только в демонстрационную ленту врача. При выраженных или угрожающих симптомах не ждите ответа приложения — обратитесь за неотложной помощью.';content=`<form data-form="side-effect"><div class="chip info" style="margin-bottom:15px">${E(m?.inn||'Лекарство')}</div><label class="field">Что вы заметили?<textarea name="detail" maxlength="600" required placeholder="Например: появилась сыпь после приёма..."></textarea></label><label class="field">Когда началось?<select name="time"><option>Сегодня</option><option>Вчера</option><option>Несколько дней назад</option></select></label>${formActions('Отправить сообщение')}</form>`;break}
+ case 'reject-rx':{title='Причина отказа в повторном рецепте';content=`<form data-form="reject-rx"><p class="fine">${E(getMed(rq?.medId)?.inn||'Препарат')}</p><label class="field">Объяснение пациенту<textarea name="reason" required maxlength="450" placeholder="Нужна консультация или контроль показателей перед повторной выпиской."></textarea></label>${formActions('Отклонить с причиной','warn')}</form>`;break}
+ case 'close-signal':{title='Закрыть сигнал с исходом';content=`<form data-form="close-signal"><div class="info-line" style="margin-bottom:13px">${E(sig?.summary||'')}</div><label class="field">Результат врача<textarea name="result" required maxlength="550" placeholder="Например: пациенту позвонили, рецепт оформлен, повторный контроль назначен."></textarea></label>${formActions('Зафиксировать результат')}</form>`;break}
+ case 'add-measurement':{title='Внести контрольные показатели';subtitle='Данные учебные; выводы о лечении по одной цифре приложение не делает.';content=`<form data-form="measurement"><div class="grid2"><label class="field">Систолическое АД<input name="sys" type="number" min="60" max="250" value="134" required></label><label class="field">Диастолическое АД<input name="dia" type="number" min="30" max="160" value="82" required></label></div><label class="field">Глюкоза, ммоль/л<input name="glucose" type="number" step="0.1" min="1" max="35" value="7.0" required></label>${formActions('Добавить в динамику')}</form>`;break}
+ case 'edit-schedule':{title='Коррекция режима · только врач';subtitle='Учебное редактирование времён приёма; не является медицинским назначением.';content=`<form data-form="edit-schedule"><div class="info-line" style="margin-bottom:12px">${E(m?.inn||'')} · ${E(m?.dose||'')}. Проверьте правильность изменения.</div>${(m?.doses||[]).map((dose,i)=>`<label class="field">Приём ${i+1}<input type="time" name="slot${i}" value="${E(dose.time)}" required></label>`).join('')}<label class="field">Причина изменения<textarea name="reason" required maxlength="350" placeholder="Обоснование изменения режима"></textarea></label><label style="display:flex;align-items:start;gap:10px;margin-top:9px;font-size:13px"><input type="checkbox" name="confirm" required style="width:20px;height:20px;flex:none">Подтверждаю, что решение принимает врач в рамках учебного сценария</label>${formActions('Сохранить решение врача')}</form>`;break}
+ case 'cancel-med':{title='Отменить назначение · только врач';subtitle='Действие уберёт препарат из текущего расписания, но сохранит историю и запись об отмене.';content=`<form data-form="cancel-med"><div class="info-line warning" style="margin-bottom:13px">${E(m?.inn||'Препарат')} · ${E(m?.dose||'')}</div><label class="field">Причина отмены<textarea name="reason" required maxlength="350" placeholder="Указать решение и основание врача"></textarea></label><label style="display:flex;gap:9px;align-items:start;font-size:13px"><input type="checkbox" name="confirm" required style="width:20px;height:20px">Подтверждаю решение врача (демо)</label>${formActions('Отменить назначение','warn')}</form>`;break}
+ case 'add-prescription':{title='Новое назначение · только врач';subtitle='Поля демонстрационные. В реальной медицинской системе требуется подтверждение назначения врачом и проверка взаимодействий.';content=`<form data-form="add-prescription"><div class="grid2"><label class="field">МНН<input name="inn" maxlength="80" required placeholder="Название вещества"></label><label class="field">Торговое название<input name="trade" maxlength="80" required placeholder="Торговое название"></label><label class="field">Дозировка<input name="dose" maxlength="30" required placeholder="например 10 мг"></label><label class="field">Время<input type="time" name="time" required value="14:00"></label></div><label class="field">Относительно еды<select name="meal"><option>по назначению врача</option><option>до еды</option><option>во время еды</option><option>после еды</option><option>натощак</option></select></label><label class="field">Особые указания<input name="notes" maxlength="250" placeholder="Проверить у лечащего врача"></label><label style="display:flex;gap:9px;align-items:start;font-size:13px"><input type="checkbox" name="confirm" required style="width:20px;height:20px">Подтверждаю решение врача в учебном прототипе</label>${formActions('Создать учебное назначение')}</form>`;break}
+ case 'invite':{title='Создать приглашение близкому';subtitle='Если доступ уже есть, новый код заменит текущую связь. Близкий должен будет ввести код снова.';content=`<div class="info-line">Приглашение даст доступ к расписанию, отметкам и сигналам. Все действия будут записываться в журнал.</div><div class="modal-footer"><button class="btn ghost" data-action="close-modal" type="button">Отмена</button><button class="btn primary" data-action="confirm-invite" type="button">Выдать код</button></div>`;break}
+ case 'join':{title='Подключение по приглашению';content=`<form data-form="join"><label class="field">Шестизначный код<input type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" name="code" placeholder="000000" required></label><p class="fine">В реальном продукте дополнительно потребуется проверка личности и согласие пациента.</p>${formActions('Подключиться')}</form>`;break}
+ case 'revoke':{title='Отозвать доступ близкого';content=`<div class="info-line warning">После подтверждения близкий не сможет отмечать приёмы. Записанные ранее события останутся в журнале.</div><div class="modal-footer"><button class="btn ghost" type="button" data-action="close-modal">Оставить</button><button class="btn warn" type="button" data-action="confirm-revoke">Отозвать</button></div>`;break}
+ case 'received':{const p=state.pharmacies.find(x=>x.id===id),med=getMed(ui.pharmacyMed);title='Подтвердить получение препарата';content=`<div class="info-line warning">${E(med?.inn||'Препарат')} · ${E(p?.name||'Аптека')}. Нажатие изменит статус учебного рецепта, увеличит остаток упаковки и закроет этап «Получено».</div><div class="modal-footer"><button type="button" class="btn ghost" data-action="close-modal">Отмена</button><button type="button" class="btn primary" data-action="confirm-received" data-id="${E(id)}">Получено</button></div>`;break}
+ case 'scale-info':{title='Шкалы и лицензии';content=`<p><strong>КОП-25:</strong> русскоязычная методика требует выбора конкретной опубликованной версии, правил применения и проверки прав. Без этого прототип не называет авторский тест КОП-25.</p><p><strong>MMAS-8:</strong> шкала Мориски из восьми вопросов не встроена без лицензии.</p><p><strong>ARMS-12:</strong> 12–48 баллов, меньше — лучше. Опубликованные пороги в исследованиях различаются; оригинальная форма требует разрешения на использование и перевод. В демо приведена авторская анкета по двум доменам, но её балл не заменяет валидированный ARMS-12.</p><a target="_blank" rel="noopener noreferrer" href="https://www.phenxtoolkit.org/protocols/view/331001">Официальные сведения об ARMS-12</a>`;break}
+ case 'reset':{title='Вернуть исходное состояние';content=`<div class="info-line alert">Все учебные отметки, заявки, сигналы и результаты, сохранённые в этом браузере, будут заменены исходными.</div><div class="modal-footer"><button class="btn ghost" type="button" data-action="close-modal">Отмена</button><button class="btn warn" type="button" data-action="confirm-reset">Сбросить демо</button></div>`;break}
+ default:{title='Информация';content='<p>Нет дополнительных параметров.</p>'}
+ }
+ root.innerHTML=modalTpl(title,content,actions,subtitle);
+}
+function generateReport(){const a=adherence(),test=lastTest(),open=state.signals.filter(s=>s.status!=='closed'),rows=state.medications;const report=`<h1>Лекарственный кабинет пациента · приверженность 65+</h1><p><strong>Демонстрационный отчёт для врача</strong> · ${dateRU(isoLocal())}</p><p>Пациент: ${E(state.patient.name)}, ${state.patient.age} года · лечащий врач: ${E(state.patient.clinician)}</p><p>Заболевания: ${state.patient.conditions.map(E).join('; ')}</p><div class="report-kpi"><div><b>Индекс 30 дней</b><br>${fmtPercent(a.value)}</div><div><b>Принято / назначено</b><br>${a.taken} / ${a.total}</div><div><b>Маршрут</b><br>${E(riskLabel(risk()))}</div></div><div class="report-section"><h2>1. Текущая терапия</h2><table><thead><tr><th>МНН / торговое</th><th>Доза</th><th>Схема</th><th>ИП</th><th>Остаток</th><th>Статус</th></tr></thead><tbody>${rows.map(m=>`<tr><td>${E(m.inn)} / ${E(m.trade)}</td><td>${E(m.dose)}</td><td>${m.doses.map(x=>E(x.time)).join(', ')}</td><td>${adherenceForMed(m.id)===null?'—':fmtPercent(adherenceForMed(m.id))}</td><td>${m.stock} ед.</td><td>${m.active?'Назначен':'Отменён'}</td></tr>`).join('')}</tbody></table></div><div class="report-section"><h2>2. Оценка приверженности</h2><p>Последняя оценка: ${test?E(test.type==='morisky'?'Мориски–Грин':'Авторская расширенная')+', '+test.score+' баллов, '+dateRU(test.date):'нет данных'}. Это скрининг, не диагноз.</p></div><div class="report-section"><h2>3. Клиническая динамика</h2><table><thead><tr><th>Дата</th><th>АД, мм рт. ст.</th><th>Глюкоза, ммоль/л</th></tr></thead><tbody>${state.measurements.slice(-7).map(x=>`<tr><td>${shortDate(x.date)}</td><td>${x.sys}/${x.dia}</td><td>${x.glucose}</td></tr>`).join('')}</tbody></table></div><div class="report-section"><h2>4. Сигналы и исходы</h2><table><thead><tr><th>Дата</th><th>Сигнал</th><th>Статус</th><th>Результат</th></tr></thead><tbody>${state.signals.slice(-12).map(s=>`<tr><td>${new Date(s.created).toLocaleDateString('ru-RU')}</td><td>${E(s.summary)}</td><td>${E(s.status)}</td><td>${E(s.result||'В работе')}</td></tr>`).join('')}</tbody></table></div><div class="report-section"><h2>5. Консультации клинического фармаколога</h2><p>${state.consultations.length?state.consultations.map(c=>dateRU(c.date)+': '+E(c.status)+' — '+E(c.response||'ожидание')).join(' / '):'Консультации ещё не проводились в демо.'}</p></div><div class="report-foot">Проект интеграционного модуля для ЕМИАС. Только синтетические данные. Прототип не является медицинским изделием, не подключён к ЕМИАС и не выдаёт лечебных рекомендаций. Врач отвечает за медицинское решение; ИП описывает только факты отметок в этом демо.</div>`;document.getElementById('printArea').innerHTML=report}
+function speak(text){if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){showToast('Озвучивание недоступно в этом браузере.',false);return}try{window.speechSynthesis.cancel();const msg=new SpeechSynthesisUtterance(text);msg.lang='ru-RU';msg.rate=.87;window.speechSynthesis.speak(msg);showToast('Озвучивание запущено. Доступность русского голоса зависит от браузера.',false)}catch(e){showToast('Не удалось включить озвучивание: '+e.message,false)}}
+function speakSchedule(){const es=eventsToday();const a=['Расписание на сегодня.'];es.forEach(e=>{const m=getMed(e.medId);a.push(`В ${e.time}, ${m?.inn}, ${m?.dose}, ${m?.meal}. Статус: ${labelStatus(e.status)}.`)});speak(a.join(' '))}
+function todayMedicationMark(id,status){const ev=state.intakeEvents.find(e=>e.id===id);if(!ev||!['pending','deferred'].includes(ev.status)){showToast('Этот приём уже отмечен.',false);return}const med=getMed(ev.medId);if(!med||!med.active){showToast('Назначение уже отменено.',false);return}if(state.role==='caregiver'&&(!state.caregiver.connected||!state.caregiver.rights.confirm)){showToast('Пациент не предоставил право подтверждать приёмы.',false);return}const actor=state.role==='caregiver'?'Близкий':'Пациент';mutate(`${med.inn}: ${status==='taken'?'приём подтверждён':'зафиксирован пропуск'}.`,()=>{ev.status=status;ev.actor=actor;ev.updatedAt=isoTime();if(status==='taken')med.stock=Math.max(0,med.stock-ev.units);record('Отметка приёма',`${med.inn} · ${status==='taken'?'принято':'пропущено'} · ${ev.time}`,actor);if(status==='missed'&&med.critical)signalCreate('miss-'+ev.id,'intake',med.id,'medium',`Пропущен значимый препарат: ${med.inn} (${dateRU(ev.date)}).`)})}
+function shiftTime30(time){const t=String(time).split(':').map(Number);const x=(t[0]*60+t[1]+30)%(24*60);return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function getActor(){return state.role==='doctor'?'Врач':state.role==='caregiver'?'Близкий':'Пациент'}
+function act(action,el){const id=el.dataset.id||'',value=el.dataset.value||'';switch(action){
+ case 'dismiss-toast':dismissToast();break;
+ case 'integration-check':showToast('Режим: автономное демо. Подключение к ЕМИАС отсутствует; медицинские данные не передаются.',false);break;
+ case 'download-contract':{const blob=new Blob([JSON.stringify(MEDCABINET_MANIFEST,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='medcabinet_integration_manifest_v1.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);showToast('JSON-контракт сохранён на ваше устройство.',false);break;}
+
+ case 'undo':if(undoSnap){state=undoSnap;undoSnap=null;save();render();showToast('Последнее действие отменено.',false)}else dismissToast();break;
+ case 'toggle-large':document.body.classList.toggle('large');try{localStorage.setItem(STORAGE_KEY+'-large',document.body.classList.contains('large')?'1':'0')}catch(e){}renderNav();break;
+ case 'speak-summary':speakSchedule();break;
+ case 'mark-intake':todayMedicationMark(id,value);break;
+ case 'defer-intake':{const ev=state.intakeEvents.find(x=>x.id===id);if(!ev||!['pending','deferred'].includes(ev.status))return;mutate('Приём отложен на 30 минут.',()=>{ev.time=shiftTime30(ev.time);ev.status='deferred';ev.actor=getActor();ev.updatedAt=isoTime();record('Отложен приём',`${getMed(ev.medId)?.inn}: ${ev.time}`) });break}
+ case 'week-detail':modalOpen('week',el.dataset.date);break;
+ case 'open-med':ui.openedMed=ui.openedMed===id?'':id;render();if(ui.openedMed&&window.innerWidth<=820){requestAnimationFrame(()=>{const detail=document.querySelector('.mobile-inline-details');if(detail)detail.scrollIntoView({behavior:'smooth',block:'start'});});}break;
+ case 'side-effect':modalOpen('side-effect',id);break;
+ case 'pharmacy-for':ui.pharmacyMed=id;go('pharmacy');break;
+ case 'request-rx':{const med=getMed(id);if(!med||!med.active)return;if(state.role==='caregiver'&&(!state.caregiver.connected||!state.caregiver.rights.view)){showToast('Недостаточно прав для подачи заявки.',false);return}if(state.requests.some(q=>q.medId===id&&q.status==='sent')){showToast('Заявка уже ожидает решения врача.',false);return}mutate('Заявка на повторный рецепт отправлена лечащему врачу (демо).',()=>{const q={id:uid('request'),medId:id,date:isoLocal(),status:'sent',requestedBy:getActor(),reason:'',newRxId:''};state.requests.push(q);record('Запрос рецепта',med.inn);signalCreate('request-'+q.id,'prescription_request',med.id,'medium',`Заявка на повторный рецепт: ${med.inn}.`) });break}
+ case 'approve-rx':{if(state.role!=='doctor')return;const q=state.requests.find(x=>x.id===id&&x.status==='sent');if(!q)return;const m=getMed(q.medId);mutate('Врач одобрил заявку. Новый учебный рецепт создан.',()=>{q.status='approved';q.date=isoLocal();const rx={id:'ER-26-'+Math.floor(50000+Math.random()*40000),medId:m.id,issued:isoLocal(),expires:dateAdd(isoLocal(),60),status:'active',benefit:currentRx(m.id)?.benefit||false,prescriber:m.prescriber,createdBy:'Врач',period:'месяц',dispensedAt:''};state.prescriptions.push(rx);q.newRxId=rx.id;record('Решение врача',`Новый рецепт ${rx.id} на ${m.inn}`,'Врач');state.signals.filter(s=>s.key==='request-'+q.id).forEach(s=>{s.status='closed';s.result=`Повторный рецепт ${rx.id} оформлен врачом (демо).`}) });break}
+ case 'reject-rx':if(state.role==='doctor')modalOpen('reject-rx',id);break;
+ case 'select-pharm':ui.pharmacyId=id;render();break;
+ case 'reserve':{const med=getMed(ui.pharmacyMed),rx=currentRx(med?.id);if(!med||!rx)return;if(!state.pharmacies.find(p=>p.id===id)?.available.includes(med.id)){showToast('Этого препарата нет в выбранной учебной аптеке.',false);return}if(state.receipts.some(x=>x.rxId===rx.id)){showToast('Рецепт уже обслужен в этом цикле.',false);return}mutate('Учебное бронирование создано. Это не бронь в реальной аптеке.',()=>{state.reservations??=[];if(!state.reservations.some(r=>r.rxId===rx.id&&r.pharmacyId===id))state.reservations.push({id:uid('reserve'),pharmacyId:id,medId:med.id,rxId:rx.id,created:isoTime()});record('Бронь',`${med.inn} · ${state.pharmacies.find(p=>p.id===id)?.name}`)});break}
+ case 'received':modalOpen('received',id);break;
+ case 'confirm-received':{const p=state.pharmacies.find(x=>x.id===id),med=getMed(ui.pharmacyMed),rx=currentRx(med?.id);if(!med||!p||!rx){showToast('Не найдено действующее назначение.',false);return}if(!p.available.includes(med.id)){showToast('Препарат недоступен в этой аптеке.',false);return}if(state.receipts.some(r=>r.rxId===rx.id)){showToast('Выдача по этому рецепту уже отмечена.',false);return}if(rx.status!=='active'||daysLeft(rx.expires)<0){showToast('Учебный рецепт не активен. Запросите повторную выписку.',false);return}modalClose();mutate('Получение подтверждено: запас пополнен, этап пути закрыт.',()=>{rx.status='dispensed';rx.dispensedAt=isoLocal();med.stock+=med.packSize;state.receipts.push({id:uid('receipt'),rxId:rx.id,medId:med.id,pharmacyId:p.id,date:isoLocal(),units:med.packSize});state.reservations=(state.reservations||[]).filter(r=>r.rxId!==rx.id);record('Получен препарат',`${med.inn}, ${med.packSize} ед., ${p.name}`);state.signals.filter(s=>s.status!=='closed'&&(s.medId===med.id)&&(s.type==='stock'||s.type==='prescription'||s.type==='path')).forEach(s=>{s.status='closed';s.result=`Получение препарата подтверждено ${dateRU(isoLocal())}, запас пополнен. Учебная запись.`})});break}
+ case 'route-map':{const p=state.pharmacies.find(x=>x.id===id);if(!p)return;const url='https://yandex.ru/maps/?text='+encodeURIComponent(p.address.replace('учебный адрес:',''));try{const w=window.open(url,'_blank','noopener,noreferrer');showToast('Открыта внешняя карта. Для построения маршрута требуется интернет; адрес учебный.',false)}catch(e){showToast('Браузер не разрешил открыть внешнюю карту.',false)}break}
+ case 'answer':ui.answers[ui.question]=Number(value);render();break;
+ case 'start-test':ui.testMode=value;ui.question=0;ui.answers=[];ui.testPhase='observing';render();break;
+ case 'start-pre-test':ui.testMode='morisky';ui.testPhase='pre';ui.question=0;ui.answers=[];go('tests');break;
+ case 'next-question':{const count=ui.testMode==='morisky'?MORISKY_Q.length:ARMS_DEMO_Q.length;if(ui.answers[ui.question]===undefined)return;ui.question=Math.min(count,ui.question+1);render();break}
+ case 'prev-question':ui.question=Math.max(0,ui.question-1);render();break;
+ case 'cancel-test':ui.testMode='';ui.question=0;ui.answers=[];render();break;
+ case 'speak-question':{const q=(ui.testMode==='morisky'?MORISKY_Q:ARMS_DEMO_Q)[ui.question];if(q)speak(q);break}
+ case 'finish-test':{if(!ui.testMode)return;const isM=ui.testMode==='morisky',answers=ui.answers.slice(),count=isM?4:12;if(answers.length!==count||answers.some(x=>x===undefined)){showToast('Ответьте на все вопросы.',false);return}const score=answers.reduce((s,x)=>s+x,0),band=isM?score===0?'green':score<=2?'yellow':'red':score<=16?'green':score<=22?'yellow':'red';const newTest={id:uid('test'),type:ui.testMode,date:isoLocal(),score,max:isM?4:48,band,actor:getActor(),answers,phase:ui.testPhase==='pre'?'До назначения':'Текущее наблюдение'};ui.testMode='';ui.question=0;ui.answers=[];mutate('Оценка сохранена. Маршрут сопровождения обновлён.',()=>{state.testHistory.push(newTest);record('Скрининг',`${isM?'Мориски–Грин':'Авторский расширенный опрос'}: ${score} баллов (${band})`);if(band==='red')signalCreate('test-'+newTest.id,'screening',null,'high',`Низкая приверженность по скринингу, ${score} баллов. Нужна оценка лечащего врача.`)});break}
+ case 'scale-info':modalOpen('scale-info','');break;
+ case 'make-invite':modalOpen('invite','');break;
+ case 'confirm-invite':modalClose();mutate('Новый код приглашения создан.',()=>{state.caregiver.code=String(100000+Math.floor(Math.random()*900000));state.caregiver.connected=false;record('Приглашение близкого','Создан шестизначный учебный код','Пациент')});break;
+ case 'enter-invite':modalOpen('join','');break;
+ case 'revoke-caregiver':modalOpen('revoke','');break;
+ case 'confirm-revoke':modalClose();mutate('Доступ близкого человека отозван.',()=>{state.caregiver.connected=false;state.caregiver.code='';record('Доступ близкого','Отозван пациентом','Пациент')});break;
+ case 'work-signal':{if(state.role!=='doctor')return;const sig=state.signals.find(x=>x.id===id);if(!sig)return;if(sig.status==='new')mutate('Сигнал передан в работу врачу.',()=>{sig.status='in_progress';record('Работа с сигналом',sig.summary,'Врач')});else modalOpen('close-signal',id);break}
+ case 'close-signal':if(state.role==='doctor')modalOpen('close-signal',id);break;
+ case 'request-pharm-review':{if(state.role!=='doctor')return;if(state.consultations.some(c=>c.status==='sent')){showToast('Уже есть запрос, ожидающий заключения.',false);return}mutate('Консультация клинического фармаколога запрошена (демо).',()=>{state.consultations.push({id:uid('consult'),date:isoLocal(),requestedBy:'Врач',status:'sent',response:'',checks:clinicalChecks().map(q=>q.title)});record('Клинический фармаколог','Направлены назначения и перечень флагов','Врач')});break}
+ case 'simulate-consult':{if(state.role!=='doctor')return;const c=state.consultations.find(x=>x.id===id&&x.status==='sent');if(!c)return;mutate('Учебное заключение клинического фармаколога получено.',()=>{c.status='returned';c.response='Рекомендуется сверить все назначения и безрецептурные препараты; оценить актуальные ТТГ, СКФ и калий, показания к антиагреганту и длительному ИПП; рассмотреть упрощение режима при сохранении клинической безопасности. Конкретные дозы и отмены определяет лечащий врач после очной оценки. (Синтетическое заключение.)';record('Заключение фармаколога','Получено учебное экспертное заключение','Клинический фармаколог')});break}
+ case 'accept-consult':{if(state.role!=='doctor')return;const c=state.consultations.find(x=>x.id===id&&x.status==='returned');if(!c)return;mutate('Заключение фармаколога добавлено в план врача.',()=>{c.status='accepted';record('План врача','Заключение клинического фармаколога принято к рассмотрению','Врач');signalCreate('pharm-plan-'+c.id,'pharmacology',null,'medium','Оценить реализацию рекомендаций фармаколога на следующем приёме.')});break}
+ case 'add-prescription':if(state.role==='doctor')modalOpen('add-prescription','');break;
+ case 'edit-schedule':if(state.role==='doctor')modalOpen('edit-schedule',id);break;
+ case 'cancel-med':if(state.role==='doctor')modalOpen('cancel-med',id);break;
+ case 'add-measurement':modalOpen('add-measurement','');break;
+ case 'print-report':generateReport();window.print();showToast('Откройте «Печать» → «Сохранить как PDF» для PDF-файла.',false);break;
+ case 'assign-care-plan':{if(state.role!=='doctor')return;const selected=document.getElementById('carePlanSelect')?.value||'auto';if(!['auto','self','relatives','doctor'].includes(selected))return;mutate('Врач назначил контур сопровождения: '+({auto:'по оценке',self:'САМ',relatives:'БЛИЗКИЕ',doctor:'ВРАЧ'}[selected])+'.',()=>{state.carePlan=selected;record('Контур сопровождения',carePlanText(),'Врач')});break}
+ case 'save-thresholds':{if(state.role!=='doctor')return;const hi=num(document.getElementById('thresholdGreen').value),lo=num(document.getElementById('thresholdRed').value);if(!Number.isInteger(hi)||!Number.isInteger(lo)||hi>100||hi<60||lo<20||lo>=hi){showToast('Проверьте пороги: нижний 20–84 и строго меньше верхнего 60–100.',false);return}mutate('Пороги сохранены; все риски пересчитаны.',()=>{state.settings.green=hi;state.settings.red=lo;record('Настройки врача',`Пороги ИП: зелёная от ${hi}%, красная ниже ${lo}%`,'Врач')});break}
+ case 'simulate-critical':{if(state.role!=='doctor')return;const m=activeMeds().find(x=>x.critical);if(!m)return;mutate('Три критичных пропуска смоделированы; сформирован сигнал врачу.',()=>{for(let back=1;back<=3;back++){const d=dateAdd(isoLocal(),-back);state.intakeEvents.filter(e=>e.medId===m.id&&e.date===d).forEach(e=>{e.status='missed';e.actor='Симуляция';e.updatedAt=isoTime()})}record('Учебный сценарий','Три пропуска важного лекарства — '+m.inn,'Демо')});break}
+ case 'reset-demo':modalOpen('reset','');break;
+ case 'confirm-reset':modalClose();state=seedDemo();undoSnap=null;ui={search:'',medFilter:'all',medSort:'name',openedMed:'',rxFilter:'all',pharmacyMed:'m5',pharmFilter:'all',pharmacyId:'ph1',testMode:'',testPhase:'observing',question:0,answers:[],modal:null,notice:'',showMore:false,weekDay:'',reportContext:false};save();render();showToast('Демо возвращено к исходным данным.',false);break;
+ case 'close-modal':modalClose();break;
+ case 'more':ui.showMore=!ui.showMore;document.body.classList.toggle('mobile-more-open',ui.showMore);if(ui.showMore)document.getElementById('mobileShortcuts').scrollIntoView({behavior:'smooth',block:'start'});break;
+ default:console.warn('Неизвестное действие',action);showToast('Для этого действия не найден обработчик.',false)
+ }}
+function submitForm(type,form){const vals=Object.fromEntries(new FormData(form).entries());const id=ui.modal?.id||'';
+ switch(type){
+ case 'side-effect':{const m=getMed(id);const details=String(vals.detail||'').trim();if(!m||details.length<5){showToast('Опишите симптом подробнее.',false);return}modalClose();mutate('Сообщение о симптоме передано лечащему врачу (демо).',()=>{signalCreate(uid('effect'),'side_effect',m.id,'high',`Сообщение о симптоме при лечении «${m.inn}»: ${details} (${vals.time}).`);record('Сообщение о симптоме',`${m.inn}: ${details}`)});break}
+ case 'reject-rx':{const q=state.requests.find(x=>x.id===id&&x.status==='sent');const reason=String(vals.reason||'').trim();if(!q||reason.length<6){showToast('Укажите понятную причину.',false);return}modalClose();mutate('Заявка отклонена с объяснением пациента.',()=>{q.status='rejected';q.reason=reason;q.date=isoLocal();state.signals.filter(s=>s.key==='request-'+q.id).forEach(s=>{s.status='closed';s.result='Отклонено врачом: '+reason});record('Рецепт — отказ',reason,'Врач')});break}
+ case 'close-signal':{const s=state.signals.find(x=>x.id===id),result=String(vals.result||'').trim();if(!s||result.length<6){showToast('Заполните результат обращения.',false);return}modalClose();mutate('Сигнал закрыт с исходом.',()=>{s.status='closed';s.result=result;record('Результат сигнала',result,'Врач')});break}
+ case 'measurement':{const sys=num(vals.sys),dia=num(vals.dia),glucose=num(vals.glucose);if(sys<60||sys>250||dia<30||dia>160||glucose<1||glucose>35){showToast('Проверьте значения измерения.',false);return}modalClose();mutate('Новые показатели отражены на графиках.',()=>{state.measurements.push({id:uid('measure'),date:isoLocal(),sys,dia,glucose,source:state.role==='doctor'?'Добавлено врачом (демо)':getActor()+' (демо)'});record('Контрольные показатели',`АД ${sys}/${dia}, глюкоза ${glucose}`)});break}
+ case 'join':{const code=String(vals.code||'').trim();if(!/^\d{6}$/.test(code)||code!==state.caregiver.code){showToast('Код неверен. Проверьте шесть цифр у пациента.',false);return}modalClose();mutate('Доверенное лицо подключено по учебному коду.',()=>{state.caregiver.connected=true;state.caregiver.code='';record('Доверенный доступ','Подключение по коду','Близкий')});break}
+ case 'edit-schedule':{const m=getMed(id);if(!m||state.role!=='doctor')return;const times=m.doses.map((d,i)=>String(vals['slot'+i]||d.time));const reason=String(vals.reason||'').trim();if(new Set(times).size!==times.length||reason.length<5){showToast('Времена не должны дублироваться; поясните причину.',false);return}modalClose();mutate('Режим приёма обновлён решением врача (демо).',()=>{const prev=m.doses.map(x=>x.time);m.doses=m.doses.map((d,i)=>({...d,time:times[i]}));state.intakeEvents.filter(e=>e.medId===m.id&&e.date===isoLocal()&&['pending','deferred'].includes(e.status)).forEach(e=>{const ix=Number(e.id.split('-').slice(-1)[0]);if(Number.isInteger(ix)&&times[ix])e.time=times[ix]});m.history.push({date:isoLocal(),action:`Изменён режим ${prev.join(', ')} → ${times.join(', ')}. ${reason}`,actor:'Врач'});record('Коррекция режима',`${m.inn}: ${reason}`,'Врач')});break}
+ case 'cancel-med':{const m=getMed(id),reason=String(vals.reason||'').trim();if(!m||state.role!=='doctor'||reason.length<6){showToast('Поясните причину отмены.',false);return}modalClose();mutate('Препарат убран из актуального расписания. История сохранена.',()=>{m.active=false;m.history.push({date:isoLocal(),action:'Отмена назначения: '+reason,actor:'Врач'});state.intakeEvents.filter(e=>e.medId===id&&e.date>=isoLocal()&&['pending','deferred'].includes(e.status)).forEach(e=>e.status='void');state.prescriptions.filter(x=>x.medId===id&&x.status==='active').forEach(x=>x.status='cancelled');state.signals.filter(s=>s.medId===id&&s.status!=='closed').forEach(s=>{s.status='closed';s.result='Врач отменил назначение: '+reason});record('Отмена препарата',`${m.inn}: ${reason}`,'Врач')});break}
+ case 'add-prescription':{if(state.role!=='doctor')return;const inn=String(vals.inn||'').trim(),trade=String(vals.trade||'').trim(),dose=String(vals.dose||'').trim(),time=String(vals.time||'').trim(),meal=String(vals.meal||''),notes=String(vals.notes||'');if(inn.length<3||!trade||!dose||!/^\d\d:\d\d$/.test(time)){showToast('Заполните МНН, торговое название, дозу и время.',false);return}modalClose();mutate('Учебное назначение оформлено; проверка взаимодействий обновлена.',()=>{let i=state.medications.length+1;while(getMed('m'+i))i++;const medId='m'+i;const newMed={id:medId,inn,trade,dose,doses:[{time,units:1}],meal,notes,critical:false,stock:0,packSize:30,active:true,prescriber:'Лечащий врач',created:isoLocal(),history:[]};state.medications.push(newMed);state.prescriptions.push({id:'ER-26-'+Math.floor(65000+Math.random()*30000),medId,issued:isoLocal(),expires:dateAdd(isoLocal(),30),status:'active',benefit:false,prescriber:'Лечащий врач',createdBy:'Врач',period:'месяц',dispensedAt:''});state.intakeEvents.push({id:`e-${isoLocal()}-${medId}-0`,medId,date:isoLocal(),time,units:1,status:'pending',actor:''});record('Новое назначение',inn+' '+dose,'Врач')});break}
+ default:showToast('Форма не найдена.',false)
+}}
+document.addEventListener('click',function(e){const role=e.target.closest('[data-role]');if(role){setRole(role.dataset.role);return}const pg=e.target.closest('[data-page]');if(pg){go(pg.dataset.page);return}const fil=e.target.closest('[data-filter]');if(fil){ui.medFilter=fil.dataset.filter;ui.openedMed='';render();return}const pf=e.target.closest('[data-pharm-filter]');if(pf){ui.pharmFilter=pf.dataset.pharmFilter;render();return}const sf=e.target.closest('[data-signal-filter]');if(sf){ui.signalFilter=sf.dataset.signalFilter;render();return}const btn=e.target.closest('[data-action]');if(btn){if(btn.dataset.action==='overlay-close'){if(btn===e.target)modalClose();return}act(btn.dataset.action,btn)} });
+document.addEventListener('submit',function(e){const form=e.target.closest('form[data-form]');if(!form)return;e.preventDefault();if(!form.reportValidity())return;submitForm(form.dataset.form,form)});
+document.addEventListener('change',function(e){const el=e.target;if(el?.dataset.right){if(state.role!=='patient')return;const right=el.dataset.right,checked=el.checked;mutate('Права близкого человека обновлены.',()=>{state.caregiver.rights[right]=checked;record('Права доверенного лица',`${right}: ${checked?'разрешено':'запрещено'}`,'Пациент')});return}if(!el?.dataset.ui)return;const a=el.dataset.ui;if(a==='med-sort')ui.medSort=el.value;if(a==='route-med')ui.routeMed=el.value;if(a==='pharmacy-med')ui.pharmacyMed=el.value;render()});
+document.addEventListener('input',function(e){if(e.target?.dataset.ui!=='med-search')return;const input=e.target;ui.search=input.value;const start=input.selectionStart,end=input.selectionEnd;document.getElementById('appMain').innerHTML=renderMeds();const restore=document.getElementById('medSearch');if(restore){restore.focus({preventScroll:true});restore.setSelectionRange(start,end)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ui.modal)modalClose()});
+try{if(localStorage.getItem(STORAGE_KEY+'-large')==='1')document.body.classList.add('large')}catch(e){}
+if(state.lastOpen!==isoLocal()){
+ const prev=state.lastOpen;state.lastOpen=isoLocal();
+ /* Новые дни: события создаются по назначенному расписанию, прошлые pending остаются без отметки, но не превращаются автоматически в пропуск. */
+ for(let d=dateAdd(prev||isoLocal(),1),limit=0;d<=isoLocal()&&limit<60;d=dateAdd(d,1),limit++){
+  state.medications.filter(m=>m.active).forEach(m=>m.doses.forEach((dose,k)=>{const id=`e-${d}-${m.id}-${k}`;if(!state.intakeEvents.some(e=>e.id===id))state.intakeEvents.push({id,medId:m.id,date:d,time:dose.time,units:dose.units,status:'pending',actor:''})}));
+ }
+ save();
+}
+checkAutoSignals();save();
+/* Refined EMIAS-like shell synchronization; presentation only. */
+(function () {
+  var oldRenderNav = renderNav;
+  renderNav = function () {
+    oldRenderNav();
+    var labels={patient:'Соколова Н. П.', caregiver:'Близкий · Соколова М.', doctor:'Врач · терапевт'};
+    var aside=document.getElementById('emiasAsideLabel');
+    if(aside)aside.textContent=labels[state.role]||'Демо';
+    var prof=document.getElementById('emiasProfileName');
+    if(prof)prof.textContent={patient:'Соколова Н.',caregiver:'Доверенное лицо',doctor:'Лечащий врач'}[state.role]||'Демо-профиль';
+    document.querySelectorAll('[data-header-page]').forEach(function(b){
+      var page=b.getAttribute('data-header-page');
+      var active=page===state.page || state.role==='doctor'&&page==='today'&&state.page==='overview';
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-current',active?'page':'false');
+    });
+    var profile=document.getElementById('emiasProfile');
+    if(profile) profile.querySelectorAll('[data-role]').forEach(function(b){b.classList.toggle('active',b.dataset.role===state.role)});
+  };
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#emiasProfile [data-role]')){
+      var menu=document.getElementById('emiasProfile');if(menu)menu.open=false;
+    }
+    var menu=document.getElementById('emiasProfile');
+    if(menu&&menu.open&&!e.target.closest('#emiasProfile'))menu.open=false;
+  });
+})();
+
+
+/* EMIAS.INFO reference-aligned native mobile navigation: presentation only, data engine unchanged. */
+(function(){
+ const prev=renderNav;
+ renderNav=function(){
+   prev();
+   document.body.classList.toggle('mobile-more-open',Boolean(ui.showMore));
+   const role=state.role, doc=role==='doctor';
+   const name=document.getElementById('emiasNativeName');
+   if(name)name.textContent=doc?'Рабочее место врача':role==='caregiver'?'Полис близкого':'Мой полис';
+   const homeBtn=document.querySelector('.native-policy'); if(homeBtn)homeBtn.dataset.page=doc?'overview':'today';
+   const paths=doc?[['overview','Главный'],['patients','Пациенты']]:[['today','Главный'],['trends','Медкарта']];
+   const mainNav=document.getElementById('mobileNav');
+   if(mainNav)mainNav.innerHTML=paths.map(([page,label])=>`<button type="button" data-page="${page}" class="${state.page===page?'active':''}">${svgIcon(page==='trends'?'trends':page==='overview'?'today':page)}<span>${label}</span></button>`).join('')+`<button type="button" data-action="more" class="${ui.showMore||!paths.some(p=>p[0]===state.page)?'active':''}">${svgIcon('more')}<span>Ещё</span></button>`;
+   const extra=navItems().filter(x=>!paths.some(y=>y[0]===x[0]));
+   const shortcuts=document.getElementById('mobileShortcuts');
+   if(shortcuts)shortcuts.innerHTML=`<div class="mobile-more"><div style="padding:6px 12px 10px;color:#5d6d80;font-size:13px">РАЗДЕЛЫ КАБИНЕТА</div>${extra.map(([id,label])=>`<button class="btn" type="button" data-page="${id}">${E(label)}</button>`).join('')}</div>`;
+ };
+ document.addEventListener('click',function(event){
+   const btn=event.target.closest('[data-mobile-scroll]');
+   if(btn){const target=document.getElementById(btn.dataset.mobileScroll);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
+ });
+})();
+
+render();
+</script>
+<script src="./pwa-install.js" defer></script>
+</body>
+</html>

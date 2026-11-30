@@ -1,0 +1,25 @@
+/* Screen presentation control: scoped, separate from EMIAS-inspired patient UI */
+.mc-screen-trigger{position:fixed;right:16px;bottom:20px;z-index:150;width:48px;height:48px;border:1px solid #c7d9f5;border-radius:14px;background:#086cf1;color:white;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 18px #103c7a40;font:500 15px/1 Arial,sans-serif}
+.mc-screen-trigger svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mc-screen-trigger:hover{background:#005bd4}
+.mc-screen-trigger:focus-visible,.mc-screen-dialog button:focus-visible{outline:3px solid #103b8d;outline-offset:3px}
+.mc-screen-backdrop{position:fixed;inset:0;z-index:2000;background:#0a1a34a8;display:flex;align-items:center;justify-content:center;padding:15px;font:400 16px/1.47 Arial,sans-serif;color:#17263b}
+.mc-screen-dialog{width:min(535px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 20px 70px #05182e66;padding:21px}
+.mc-screen-dialog h2{font:600 23px/1.18 Arial,sans-serif;margin:0 0 8px;color:#131e2d}
+.mc-screen-dialog p{margin:0 0 14px;color:#47566c;font-size:14px}
+.mc-screen-dialog .mc-screen-tag{font-weight:600;color:#006dec;font-size:12px;letter-spacing:.04em;margin-bottom:6px}
+.mc-screen-dialog .mc-screen-actions{display:grid;gap:9px;margin-top:14px}
+.mc-screen-dialog button{cursor:pointer;font:500 15px/1.3 Arial,sans-serif;border-radius:11px;border:1px solid #ccd9eb;min-height:49px;padding:11px 13px;background:#fff;color:#15263c;text-align:left}
+.mc-screen-dialog button.mc-screen-primary{background:#086ff3;border-color:#086ff3;color:#fff;text-align:center;font-weight:600}
+.mc-screen-dialog button.mc-screen-secondary{background:#f1f6ff;color:#0b57b9;border-color:#d5e6ff;text-align:center}
+.mc-screen-dialog button.mc-screen-close{background:#eff1f5;text-align:center;border-color:transparent}
+.mc-screen-dialog ol{margin:11px 0 12px;padding-left:22px;font-size:14px;color:#27394d}
+.mc-screen-dialog li{margin:6px 0}
+.mc-screen-dialog .mc-screen-note{font-size:12px;color:#6c788a;margin:12px 0 0}
+.mc-screen-dialog .mc-screen-help{padding:12px;border:1px solid #e0e8f4;border-radius:11px;margin:12px 0;background:#fbfcff}
+.mc-screen-dialog .mc-screen-help h3{margin:0 0 6px;font-size:15px;font-weight:600}
+.mc-screen-toast{position:fixed;right:14px;bottom:78px;z-index:2100;background:#132f62;color:white;padding:10px 14px;border-radius:11px;font:500 14px/1.3 Arial,sans-serif;max-width:min(340px,90vw)}
+@media(max-width:820px){.mc-screen-trigger{right:12px;bottom:calc(89px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:12px;box-shadow:0 4px 14px #003e8c48}.mc-screen-backdrop{align-items:flex-end;padding:0}.mc-screen-dialog{border-radius:19px 19px 0 0;width:100%;padding:19px 17px calc(20px + env(safe-area-inset-bottom));max-height:93dvh}.mc-screen-toast{bottom:calc(145px + env(safe-area-inset-bottom))}}
+@media(max-width:820px){body:has(#pwaInstallBanner:not([hidden])) .mc-screen-trigger{bottom:calc(178px + env(safe-area-inset-bottom))}}
+.mc-embedded .mc-screen-trigger,.mc-embedded #pwaInstallBanner,.mc-embedded .pwa-install-desktop{display:none!important}
+@media print{.mc-screen-trigger,.mc-screen-backdrop,.mc-screen-toast{display:none!important}}

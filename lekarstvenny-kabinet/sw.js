@@ -1,8 +1,8 @@
 /* Medication Cabinet: own scope; does not intercept the VashDoctor root PWA. */
-const CACHE_NAME = 'lekarstvenny-kabinet-pwa-v1-2026-11-30';
+const CACHE_NAME = 'lekarstvenny-kabinet-pwa-v2-present-2026-11-30';
 const BASE = new URL('./', self.location.href);
 const SHELL = [
-  './', './index.html', './manifest.webmanifest', './pwa-install.js', './pwa-install.css',
+  './', './index.html', './manifest.webmanifest', './pwa-install.js', './pwa-install.css', './screen-share.js', './screen-share.css', './present.html',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ].map(path=>new URL(path,BASE).href);

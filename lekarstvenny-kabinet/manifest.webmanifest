@@ -9,7 +9,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#0865F4",
+  "theme_color": "#0878F5",
   "background_color": "#F3F4F6",
   "categories": [
     "medical",

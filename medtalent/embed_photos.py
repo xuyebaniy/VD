@@ -15,6 +15,12 @@ db=json.loads(m.group(2))
 rows=[d for d in db['doctors'] if d.get('type')=='doctor']
 def get(d):
     urls=list(dict.fromkeys([d.get('photoUrl','')]+(d.get('photoAlternates') or [])))
+    original_urls=[u for u in urls if isinstance(u,str) and u.startswith('https://')]
+    # Image CDN fallback serves publicly accessible photos when the host rejects hotlinking.
+    for original in original_urls:
+        if 'prodoctorov.ru/media/photo/' in original:
+            clean=original.split('?')[0]
+            urls.extend(['https://wsrv.nl/?url='+urllib.parse.quote(clean,safe=''), 'https://images.weserv.nl/?url='+urllib.parse.quote(clean,safe='')])
     for u in urls:
         if not isinstance(u,str) or not u.startswith('https://'): continue
         try:

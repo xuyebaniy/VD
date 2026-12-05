@@ -26,6 +26,12 @@ if not (medcab / "index.html").is_file() or not (medcab / "sw.js").is_file():
     raise SystemExit("Medication PWA files missing")
 shutil.copytree(medcab, OUT / "lekarstvenny-kabinet", ignore=shutil.ignore_patterns("README.md", ".nojekyll"))
 
+# Public recruitment catalog: single-file standalone HTML, isolated from the clinic app.
+medtalent = ROOT / "medtalent" / "index.html"
+if medtalent.is_file():
+    (OUT / "medtalent").mkdir(exist_ok=True)
+    shutil.copy2(medtalent, OUT / "medtalent" / "index.html")
+
 for relative in ("icons", "assets/doctors"):
     source = ROOT / relative
     if not source.is_dir():

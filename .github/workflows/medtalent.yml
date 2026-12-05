@@ -1,0 +1,52 @@
+name: MEDTALENT offline HTML (actual doctor portraits)
+on:
+  push:
+    branches: [medtalent-standalone]
+    paths:
+      - "medtalent/source.html"
+      - "medtalent/embed_photos.py"
+      - ".github/workflows/medtalent.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: medtalent-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: medtalent-standalone
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check pillow
+      - name: Download exact physician portraits and embed in one HTML
+        run: python medtalent/embed_photos.py
+      - name: Export build metrics
+        run: |
+          python - <<'PY'
+          import re,json
+          s=open('medtalent/index.html').read()
+          data=json.loads(re.search(r'<script type="application/json" id="baseData">(.*?)</script>',s,re.S).group(1))
+          print('Doctor portraits embedded:',data['metadata'].get('offlinePhotosEmbedded'))
+          PY
+      - name: Upload the stand-alone HTML file
+        uses: actions/upload-artifact@v4
+        with:
+          name: MEDTALENT-standalone-offline-HTML
+          path: medtalent/index.html
+          retention-days: 30
+      - name: Keep the offline HTML in the dedicated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs
+          cp medtalent/index.html docs/index.html
+          touch docs/.nojekyll
+          git add docs/index.html docs/.nojekyll medtalent/index.html
+          git diff --cached --quiet || (git commit -m "Build offline MedTalent HTML with real portrait photos" && git push origin HEAD:medtalent-standalone)

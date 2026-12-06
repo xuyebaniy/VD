@@ -1,0 +1,72 @@
+name: Build portable MEDTALENT Windows EXE
+on:
+  push:
+    branches: [medtalent-standalone]
+    paths:
+      - "medtalent/launcher.go"
+      - "medtalent/index.html"
+      - ".github/workflows/medtalent-windows.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: medtalent-standalone
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Validate offline HTML contents
+        shell: pwsh
+        run: |
+          $html = Get-Content "medtalent/index.html" -Raw -Encoding UTF8
+          if (-not $html.Contains('"offlinePhotosEmbedded":39')) {
+            throw "The source must contain the verified 39 embedded physician portraits"
+          }
+          if (-not $html.Contains('data:image/jpeg;base64,')) {
+            throw "Embedded portrait images are missing"
+          }
+      - name: Build native EXE with embedded HTML
+        shell: pwsh
+        run: |
+          Set-Location medtalent
+          go build -trimpath -ldflags="-s -w -H=windowsgui" -o MEDTALENT_PRO.exe launcher.go
+      - name: Verify EXE extracts embedded HTML on Windows
+        shell: pwsh
+        run: |
+          & .\medtalent\MEDTALENT_PRO.exe --self-test
+          if ($LASTEXITCODE -ne 0) { throw "The native EXE self-test failed" }
+          $html = Join-Path $env:APPDATA "MEDTALENT_PRO\MEDTALENT_PRO_OFFLINE.html"
+          if (-not (Test-Path $html)) { throw "The embedded HTML was not extracted" }
+          $text = Get-Content $html -Raw -Encoding UTF8
+          if (-not $text.Contains('"offlinePhotosEmbedded":39')) { throw "Wrong HTML extracted" }
+      - name: Bundle portable EXE and backup HTML
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "release" | Out-Null
+          Copy-Item "medtalent/MEDTALENT_PRO.exe" "release/MEDTALENT_PRO.exe"
+          Copy-Item "medtalent/index.html" "release/MEDTALENT_PRO_OFFLINE.html"
+          @'
+          MEDTALENT PRO - portable offline Windows edition
+          
+          1. Extract the ZIP.
+          2. Double-click MEDTALENT_PRO.exe.
+          3. The catalog opens automatically in the default browser.
+          4. No installation, internet, Python, or extra files are required.
+          
+          The EXE includes the catalog and physician photos internally.
+          Do not run the EXE from an unknown/untrusted source.
+          Windows SmartScreen may warn about an unsigned program;
+          the alternative is MEDTALENT_PRO_OFFLINE.html (open in a browser).
+          
+          Includes 138 doctor profiles and 39 real embedded portraits.
+          '@ | Set-Content -Path "release/README.txt" -Encoding UTF8
+          Compress-Archive -Path "release/*" -DestinationPath "MEDTALENT_PRO_Windows_Offline.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MEDTALENT_PRO_Windows_Offline_EXE
+          path: MEDTALENT_PRO_Windows_Offline.zip
+          retention-days: 30

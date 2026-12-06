@@ -33,11 +33,12 @@ jobs:
         shell: pwsh
         run: |
           Set-Location medtalent
+          go build -trimpath -ldflags="-s -w" -o MEDTALENT_TEST.exe launcher.go
           go build -trimpath -ldflags="-s -w -H=windowsgui" -o MEDTALENT_PRO.exe launcher.go
       - name: Verify EXE extracts embedded HTML on Windows
         shell: pwsh
         run: |
-          & .\medtalent\MEDTALENT_PRO.exe --self-test
+          & .\medtalent\MEDTALENT_TEST.exe --self-test
           if ($LASTEXITCODE -ne 0) { throw "The native EXE self-test failed" }
           $html = Join-Path $env:APPDATA "MEDTALENT_PRO\MEDTALENT_PRO_OFFLINE.html"
           if (-not (Test-Path $html)) { throw "The embedded HTML was not extracted" }

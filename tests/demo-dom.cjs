@@ -42,7 +42,7 @@ async function open(options = {}) {
   console.on('jsdomError', error => {
     if (/unhandled|Uncaught/.test(error.type + ' ' + error.message)) state.errors.push(error.cause?.stack || error.detail?.stack || error.message);
   });
-  const dom = new JSDOM(await fs.readFile(path.join(ROOT, 'index.html'), 'utf8'), {
+  const dom = new JSDOM(await fs.readFile(path.join(ROOT, process.env.VD_SITE_ROOT ? 'cabinet.html' : 'index.html'), 'utf8'), {
     url: T.BASE + '/' + (options.hash || ''), runScripts: 'dangerously',
     resources: new LocalResources(), pretendToBeVisual: true, virtualConsole: console,
     beforeParse(window) {
@@ -314,4 +314,28 @@ async function run() {
     console.log(JSON.stringify({ passed, verification: 'DOM behavior only; no visual layout claims', realNetwork: 0, clinicalAPIRequests: 0, realSMS: 0 }, null, 2));
   } finally { for (const env of [...instances]) await close(env); }
 }
-run().catch(error => { console.error(error.stack || error); process.exitCode = 1; });
+
+// Exercise the published home and booking hand-off without a network connection.
+async function verifyPublicHome() {
+  const html = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
+  const problems = [];
+  const log = new VirtualConsole();
+  log.on('jsdomError', e => { if(e.type !== 'css parsing' && !/parse CSS/i.test(e.message)) problems.push(e.message) });
+  const env = new JSDOM(html, { url:'https://xuyebaniy.github.io/VD/#home', runScripts:'dangerously', virtualConsole:log,
+    beforeParse(w){w.scrollTo=()=>{};Object.defineProperty(w,'innerWidth',{value:390});} });
+  try {
+    const w=env.window, doc=w.document;
+    assert.deepEqual(problems,[]);
+    assert.match(doc.querySelector('h1').textContent,/Здесь/);
+    assert.equal(doc.querySelector('header .call17').getAttribute('href'),'tel:+74842200540');
+    assert.equal(doc.querySelector('.heroAct a.live17').getAttribute('href'),'#131');
+    w.location.hash='41/48';w.dispatchEvent(new w.HashChangeEvent('hashchange'));
+    assert.equal(doc.querySelector('#spec').options.length,20);
+    assert.ok(doc.querySelector('#collection .medic'));
+    w.location.hash='booking';w.dispatchEvent(new w.HashChangeEvent('hashchange'));
+    assert.equal(doc.querySelector('#schedule18').getAttribute('src'),'./booking-widget.html');
+    assert.equal(doc.querySelector('.links18 a').href,'https://vash-doc.ru/record.php');
+    assert.deepEqual(problems,[]);
+  } finally {env.window.close();}
+}
+(process.env.VD_SITE_ROOT ? verifyPublicHome() : Promise.resolve()).then(run).catch(error => { console.error(error.stack || error); process.exitCode = 1; });

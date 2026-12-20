@@ -2,13 +2,13 @@
   "id": "./",
   "name": "Ваш Доктор — клиника",
   "short_name": "Ваш Доктор",
-  "description": "Врачи, онлайн-запись, демокабинет родителя и врача, отдельный сад здоровья для каждого ребёнка.",
+  "description": "Клиника в Обнинске. Врачи, услуги, цены, запись и демонстрационный кабинет семьи.",
   "lang": "ru",
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fffaf3",
-  "theme_color": "#fcfaf5",
+  "background_color": "#ffffff",
+  "theme_color": "#714eaa",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -21,12 +21,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "icons/app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "shortcuts": [
@@ -37,6 +31,10 @@
     {
       "name": "Записаться",
       "url": "./#booking"
+    },
+    {
+      "name": "Услуги",
+      "url": "./#49"
     }
   ]
 }

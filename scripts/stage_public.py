@@ -37,6 +37,29 @@ for relative in ("icons", "assets/doctors"):
     if not source.is_dir():
         raise SystemExit(f"Required public assets missing: {relative}")
     shutil.copytree(source, OUT / relative)
+# The original template remains available to the separate clinic build.
+# Retain the public demo at a distinct URL, including its local browser data.
+import re
+import subprocess
+from PIL import Image
+(OUT / "index.html").rename(OUT / "cabinet.html")
+v = ROOT / "vd18"
+shutil.copy2(v / "home.html", OUT / "index.html")
+shutil.copy2(v / "worker.js", OUT / "sw.js")
+subprocess.run(["node", "--check", str(OUT / "sw.js")], check=True)
+html = (OUT / "index.html").read_text(encoding="utf-8")
+assets = set(re.findall(r"vd18/[a-f0-9]{20}\.(?:webp|woff)", html))
+if len(assets) != 75 or "vd18/mark.png" not in html:
+    raise SystemExit("Unexpected public asset manifest")
+(OUT / "vd18").mkdir()
+for relative in sorted(assets | {"vd18/mark.png"}):
+    src = ROOT / relative
+    if src.is_symlink() or not src.is_file():
+        raise SystemExit("Missing public asset " + relative)
+    shutil.copy2(src, OUT / relative)
+with Image.open(v / "mark.png") as logo:
+    for size, name in ((180, "apple-touch-icon"), (192, "icon-192"), (512, "icon-512")):
+        logo.resize((size, size), Image.Resampling.LANCZOS).save(OUT / "icons" / (name + ".png"))
 if any(OUT.rglob("*.php")):
     raise SystemExit("Server source must never be deployed to Pages")
 print("Public Pages artifact prepared:", OUT)

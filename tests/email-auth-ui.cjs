@@ -61,7 +61,7 @@ async function open(options = {}) {
   virtualConsole.on('jsdomError', error => {
     if (/unhandled|Uncaught/.test(error.type + ' ' + error.message)) state.errors.push(error.cause?.stack || error.detail?.stack || error.message);
   });
-  const dom = new JSDOM(await fs.readFile(path.join(ROOT, 'index.html'), 'utf8'), {
+  const dom = new JSDOM(await fs.readFile(path.join(ROOT, process.env.VD_SITE_ROOT ? 'cabinet.html' : 'index.html'), 'utf8'), {
     url: T.BASE + '/', runScripts: 'dangerously', resources: new Resources(), pretendToBeVisual: true, virtualConsole,
     beforeParse(window) {
       window.AbortController = AbortController; window.Headers = Headers; window.Response = Response; window.Request = Request;

@@ -1293,6 +1293,7 @@ body.n6 .age17 button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #3
 
 .head{padding-top:max(10px,env(safe-area-inset-top))!important}.bottom13{padding-bottom:max(24px,env(safe-area-inset-bottom))!important}
 .live18{padding:26px;background:linear-gradient(110deg,#f3edff,#f7fced);border-radius:26px;margin-bottom:16px}.live18 h1{font-size:32px;margin-bottom:12px}.live18 p{max-width:760px;margin:10px 0;font-size:16px}.doctor18{display:flex;gap:15px;align-items:center;margin:12px 0}.doctor18>[data-portrait]{display:block;width:92px;flex-shrink:0}.doctor18 b{font-size:19px}.doctor18 p{margin:3px 0}.links18,.share18{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.links18 a,.share18 button,.doctor18 button{font-size:16px;font-weight:650;color:#624091;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.links18 a:first-child,.share18 button:first-child{background:#724daa;color:white;padding:12px 16px;border-radius:19px;text-decoration:none}.frame18{max-width:100%;overflow:auto}.frame18 iframe{display:block;width:100%;border:0;min-height:130px;height:180px;background:white}.share18{margin:20px 0}.bottom13 .share18{max-width:1256px;margin:0 auto 22px}.popup18{max-width:min(90vw,490px);border:0;padding:26px;border-radius:28px;color:#3b2b51}.popup18 p{margin:18px 0}.popup18::backdrop{background:#281b4566}.small .live18{padding:18px}.small .live18 h1{font-size:26px}.small .doctor18>[data-portrait]{width:64px}.small .links18,.small .share18{gap:4px}.small .links18 a,.small .share18 button{width:100%;font-size:15px}.small .frame18{margin-inline:-16px;max-width:none}.small .live18 .textbtn{font-size:14px}.small .head{padding-top:max(9px,env(safe-area-inset-top))!important}
+#retry18[hidden],#status18[hidden]{display:none!important}.frame18{position:relative}.frame18 #status18{padding:18px 20px;border-radius:20px;background:#f6f3fc;color:#452f65;font-weight:650}.frame18 #retry18{margin:8px 0;min-height:44px}.pending19{height:1px;overflow:hidden;opacity:0;pointer-events:none}.frame18 iframe{display:block}.live18 .links18 a:first-child svg{margin-right:8px}.live18 .links18 a{line-height:1.3}
 </style>
 <div hidden><button id="size"></button><select id="picker"></select></div>
 <div class="stage"><main></main></div>
@@ -1442,15 +1443,15 @@ const ic=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke=
 const toy=k=>'<i class="obj '+k+'" aria-hidden="true"></i>'
 const logo='<button class="logo" data-id="0"><img alt="Ваш Доктор" src="'+brand[1]+'"></button>'
 const bookingUrl17='https://vash-doc.ru/record.php'
-function open17(s,c='cta',n){return '<a class="'+c+' live17" href="#131'+(n?'/'+n:'')+'" title="Расписание клиники">'+s+'</a>'}
-const book=(i,label='Записаться')=>open17(ic('date')+label,'cta',i)
+function open17(s,c='cta',n){return '<a class="'+c+' live17" href="#131'+(n?'/'+n:'')+'" title="'+(n&&data[n]?.spec?safe(data[n].title):'Расписание клиники')+'">'+s+'</a>'}
+const book=(i,label='Записаться')=>open17(ic('date')+(i&&data[i]?.spec&&!direct19[i]?'Как записаться':label),'cta',i)
 const chevron17='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 const options17=[42,48,47,36,33,44,45,46,43,34,35,40,25,38,26,27,37,28,39]
 const labels17={42:'Педиатр',48:'Кардиолог',47:'Уролог',36:'Гинеколог',33:'Хирург',44:'Терапевт',45:'ЛОР',46:'Врач УЗИ',43:'Аллерголог-иммунолог',34:'Гастроэнтеролог',35:'Дерматолог',40:'Логопед',25:'Массажист',38:'Невролог',26:'Психолог',27:'Стоматолог',37:'Травматолог-ортопед',28:'Фтизиатр',39:'Эндокринолог'}
 topics[78][0]='Взрослые с 18 лет'
 topics[103][0]='Дети и взрослые'
 let age17='all'
-const note17='<div class="notice17">В расписании выберите врача ещё раз. Если его нет в списке, <a href="tel:+74842200540">позвоните в клинику</a>.</div>'
+const note17='<div class="notice17">Если у врача нет онлайн-расписания, <a href="tel:+74842200540">позвоните в клинику</a>.</div>'
 function who17(j,kind){
  if(j===84&&kind===42)return 'child'
  const t=topics[j][0]
@@ -1498,20 +1499,135 @@ function consult17(){
  return '<section class="special17" id="special17"><div class="title17"><h2>Приём специалистов</h2><button data-id="41">Все врачи</button></div><div class="specialGrid17">'+options17.slice(0,6).map(k=>specLink17(k)).join('')+'</div><details><summary>Ещё 13 специальностей'+chevron17+'</summary><div class="rest17">'+options17.slice(6).map(k=>specLink17(k,true)).join('')+'</div></details></section>'
 }
 const routeNames18={home:0,doctors:41,services:49,contacts:64,booking:131,bookings:147,profile:149,'doctor-cabinet':157,'patient-cabinet':149,auth:149,garden:154,family:152,'garden-day':155,documents:72,doctor:41,chat:64}
+// Directory id: Medihost group and public profile. Resolve the live row on every visit.
+const groups19={9:'Педиатрия',5:'Терапия',2:'Гинекология',46:'Урология',35:'Гастроэнтерология',31:'Кардиология',28:'Неврология',40:'Дерматология',38:'Эндокринология детская',24:'Отоларингология',19:'Хирургия детская',4:'Ультразвуковая диагностика',22:'Травматология детская',49:'Психология',52:'Логопедия',54:'Массаж'}
+const direct19={
+ 73:[4,3924570],76:[22,3876624],77:[4,3924571],78:[31,3876594],79:[9],80:[9,3929557],
+ 81:[31,3876601],82:[22,3876623],83:[9],84:[9],85:[2,3876434],86:[5,3876652],
+ 87:[40,3924299],88:[40,3894353],89:[40,3876644],90:[9,3876669],91:[9,3876672],
+ 92:[9,3876733,'Султанян Наталия Николаевна'],93:[9,3876778],94:[9,3876775],95:[9,3876784],
+ 97:[31,3876600],98:[52,3876656],99:[54,3876659],100:[28,3876629],101:[24,3876612],
+ 102:[24,3876609],103:[46,3876620],104:[19,3876622],105:[19,3876621],107:[38,3907952],
+ 108:[9,3907951],112:[24,3894352],117:[49,3876661],120:[4],121:[4],122:[4,3876590]
+}
+function doctor19(){
+ const n=Number(location.hash.split('/')[1])
+ return data[n]?.spec?n:null
+}
+let stop19=()=>{}
+function focus19(frame,n){
+ const host=frame.parentElement,status=$('#status18'),retry=$('#retry18')
+ const [group,profile,alias]=direct19[n]
+ const norm=t=>String(t).trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ')
+ const matchName=t=>norm(t)===norm(data[n].title)||(alias&&norm(t)===norm(alias))
+ const unavailable='В расписании Медихоста этого врача сейчас нет. Уточните время приёма по телефону.'
+ const failed='Не удалось открыть личное расписание. Попробуйте ещё раз или позвоните в клинику.'
+ let phase=0,observer,deadline,stopped=false,queued=false
+ host.classList.add('pending19');host.inert=true
+ function message(s){status.hidden=false;status.textContent=s}
+ message('Открываем расписание врача…')
+ function stop(){
+  stopped=true
+  clearTimeout(deadline)
+  observer?.disconnect()
+  frame.removeEventListener('load',start)
+ }
+ stop19=stop
+ function finish(error){
+  if(stopped)return
+  stop()
+  if(!frame.isConnected)return
+  host.classList.remove('pending19');host.inert=false
+  if(error){host.replaceChildren();message(error);retry.hidden=false;return}
+  status.hidden=true
+  retry.hidden=true
+  frame.title='Расписание · '+data[n].title
+ }
+ function wait(ms){clearTimeout(deadline);deadline=setTimeout(()=>finish(failed),ms)}
+ function profileId(el){
+  const link=el?.querySelector('a[href*="show=profile"]')
+  if(!link)return ''
+  const url=new URL(link.href)
+  return /(^|\.)medihost\.ru$/.test(url.hostname)?url.searchParams.get('id'):''
+ }
+ let expected=String(profile||'')
+ function inspect(){
+  queued=false
+  if(stopped||!frame.isConnected)return stop()
+  const doc=frame.contentDocument,area=doc?.querySelector('#scheduleframe #schedule-area')
+  if(!area)return
+  if(area.querySelector('.schedule-error')?.getClientRects().length)return finish(failed)
+  if(phase===0){
+   const groups=[...area.querySelectorAll('.schedule-group-name[data-group-id]')]
+   if(!groups.length)return
+   const node=groups.find(el=>el.dataset.groupId===String(group)&&norm(el.textContent.replace(/^\s*\d+\.\s*/,''))===norm(groups19[group]))
+   if(!node)return finish(unavailable)
+   phase=1;wait(18000)
+   if(!area.querySelector('table.schedule-total[data-group-id="'+group+'"]'))node.click()
+   queue()
+   return
+  }
+  if(phase===1){
+   const table=area.querySelector('table.schedule-total[data-group-id="'+group+'"]')
+   if(!table)return
+   const names=[...table.querySelectorAll('tbody tr td:first-child .name')]
+   if(!names.length)return
+   const matches=names.filter(e=>matchName(e.textContent))
+   if(matches.length!==1)return finish(unavailable)
+   const name=matches[0],id=profileId(name.closest('td'))
+   if(!id||expected&&expected!==id)return finish(failed)
+   expected=id;phase=2;wait(18000)
+   // Trigger only the provider's public name control, never a slot or patient form.
+   name.click()
+   return
+  }
+  const calendar=area.querySelector('table.schedule-personal')
+  if(!calendar)return
+  const identity=[...area.querySelectorAll('.name')].find(el=>profileId(el)===expected)
+  if(!identity)return finish(failed)
+  const copy=identity.cloneNode(true)
+  copy.querySelectorAll('a').forEach(e=>e.remove())
+  if(!matchName(copy.textContent))return finish(failed)
+  finish()
+ }
+ function queue(){
+  if(queued||stopped)return
+  queued=true
+  requestAnimationFrame(()=>{try{inspect()}catch{finish(failed)}})
+ }
+ function start(){
+  if(stopped)return
+  const doc=frame.contentDocument
+  if(!doc?.body||!doc.querySelector('#vd-widget-shell'))return
+  observer?.disconnect()
+  observer=new MutationObserver(queue)
+  observer.observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','data-group-id']})
+  queue()
+ }
+ frame.addEventListener('load',start)
+ wait(30000)
+ return {start,fail:()=>finish(failed)}
+}
+
+
 function real17(){
  const n=Number(location.hash.split('/')[1]),d=data[n]?.spec?data[n]:null
  return '<div class="content s14 v15">'+crumb('Онлайн-запись')+
  '<section class="live18"><h1>Запись на приём</h1>'+
  (d?'<div class="doctor18">'+mountArt(n,'grid')+'<div><b>'+safe(d.title)+'</b><p>'+safe(d.spec)+'</p><button class="textbtn" data-id="41">Выбрать другого врача</button></div></div>':'')+
- '<p>'+(d?'В расписании выберите этого врача ещё раз. ':'')+'Это действующая запись через Медихост. Если вы тестируете сайт, не отправляйте заявку.</p>'+
- '<div class="links18"><a href="'+bookingUrl17+'" target="_blank" rel="noopener noreferrer">Открыть на сайте клиники</a>'+phone14('Позвонить','textbtn')+'</div></section>'+
+ '<p>'+(d&&!direct19[n]?'В Медихосте нет отдельного раздела для этого специалиста. Уточните время приёма в регистратуре.':'Это действующая запись через Медихост. Если вы тестируете сайт, не отправляйте заявку.')+'</p>'+
+ '<div class="links18">'+(d?phone14('Позвонить в клинику','textbtn')+'<a href="#131">Общее расписание</a>':'<a href="'+bookingUrl17+'" target="_blank" rel="noopener noreferrer">Открыть на сайте клиники</a>'+phone14('Позвонить','textbtn'))+'</div></section>'+
  '<section class="frame18"><div id="status18" role="status">Загружаем расписание…</div><button class="textbtn" id="retry18" hidden>Обновить расписание</button><div id="mount18"></div></section></div>'
 }
 let timer18,installPrompt18
 function connect18(){
+ stop19();stop19=()=>{}
  clearTimeout(timer18)
  const host=$('#mount18'),status=$('#status18'),retry=$('#retry18')
  if(!host)return
+ const n=doctor19()
+ host.replaceChildren();host.classList.remove('pending19');host.inert=false
+ if(n&&!direct19[n]){status.hidden=true;retry.hidden=true;return}
  retry.onclick=connect18
  retry.hidden=true;status.hidden=false
  if(!navigator.onLine){status.textContent='Для просмотра расписания подключитесь к интернету или позвоните в клинику.';retry.hidden=false;return}
@@ -1523,12 +1639,18 @@ function connect18(){
  frame.sandbox='allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox'
  frame.src='./booking-widget.html'
  host.replaceChildren(frame)
+ if(n){frame.flow19=focus19(frame,n);return}
  timer18=setTimeout(()=>{if(frame.isConnected){status.textContent='Расписание загружается дольше обычного. Можно перейти на сайт клиники.';retry.hidden=false}},16000)
 }
 window.addEventListener('message',e=>{
  const f=$('#schedule18'),v=e.data
  if(!f||e.origin!==location.origin||f.contentWindow!==e.source||v?.type!=='vd-medihost-widget')return
  if(Number.isFinite(v.height))f.style.height=Math.max(140,Math.min(v.height,3000))+'px'
+ if(f.flow19){
+  if(v.state==='error'||v.state==='offline')f.flow19.fail()
+  else f.flow19.start()
+  return
+ }
  if(['loading','ready','slow','error','empty','offline'].includes(v.state)){
   clearTimeout(timer18);$('#status18').hidden=true;$('#retry18').hidden=true
  }
@@ -1713,7 +1835,7 @@ s+=h(d.group==='Новость'?'Ещё в клинике':'Связанные �
 if(i<131)s+='<div class="hint">'+ext(base+d.path,i===59?'Открыть анкету на сайте клиники':d.group==='Новость'?'Открыть публикацию целиком':'Открыть оригинал на сайте клиники','back')+'</div>';return s+'</div>'}
 for(let d of data)if(d)picker.add(new Option(String(d.i).padStart(3,'0')+'   '+d.title,d.i));
 function scale(){let a=$('.stage'),w=document.documentElement.clientWidth;a.style.width=small?'100%':'1440px';a.style.zoom=small?1:Math.min(1,w/1440)}window.addEventListener('resize',()=>{let mobile=innerWidth<=760;if(mobile===small)return scale();small=mobile;if(idx===131&&$("#schedule18")){$(".stage").classList.toggle("small",small);scale();return}draw(idx,false)});
-function draw(i,top=true){query14='';tab14=0;all14=false;offset14=0;idx=data[i]?i:140;let d=data[idx];picker.value=idx;$('.stage').classList.toggle('small',small);scale();$('#size').textContent=small?'На ПК':'На телефон';main.dataset.page=idx;main.innerHTML=header()+page(d)+footer();setMark();updateCount();document.querySelectorAll('nav.p13 [data-link]').forEach(e=>{if(+e.dataset.link===V.top(idx))e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});V.after();connect18();document.title=d.title+' · Ваш Доктор';if(top)window.scrollTo(0,0)}
+function draw(i,top=true){query14='';tab14=0;all14=false;offset14=0;idx=data[i]?i:140;let d=data[idx];picker.value=idx;$('.stage').classList.toggle('small',small);scale();$('#size').textContent=small?'На ПК':'На телефон';main.dataset.page=idx;main.innerHTML=header()+page(d)+footer();setMark();updateCount();document.querySelectorAll('nav.p13 [data-link]').forEach(e=>{if(+e.dataset.link===V.top(idx))e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});V.after();connect18();document.title=(i===131&&doctor19()?'Запись · '+data[doctor19()].title:d.title)+' · Ваш Доктор';if(top)window.scrollTo(0,0)}
 function go(i){if(i===41)reset17();if(i===131)V.fresh();if(i===132&&data[idx]?.spec)V.choose(idx);if(i===0)slide=0;if(i===131){choice13='';who=null;selected='';slot=''}if(i===132){slot='';if(data[idx].spec){who=idx;selected=''}else if(![142,143].includes(idx)){who=null;selected=data[idx].title}}
 if([133,134,141,142,143].includes(i)&&!(idx>=132&&idx<=143)){who=null;slot=selected=''}if(i===137)q='';if(i===144)q='Педиатр';if(i===57){cat='';pr=''}if(location.hash==='#'+i)draw(i);else location.hash=i}
 function route(){const parts=location.hash.slice(1).split('/');const old=parts[0].split('?')[0];let i=Object.hasOwn(routeNames18,old)?routeNames18[old]:Number(parts[0]);if(i===41&&parts[1]&&cats.includes(+parts[1])&&filterId!==+parts[1])reset17(+parts[1]);if(i===164)i=138;if(i===144&&!q)q='Педиатр';if(i===132&&data[idx]?.spec){who=idx;slot=''}draw(i)}
@@ -2082,7 +2204,7 @@ const err=t=>{$('#err15').textContent=t}
 const okPhone=t=>/^\d{11}$/.test(t.replace(/\D/g,''))
 function refresh(){draw(idx,false)}
 function after(){
- main.querySelectorAll('button[data-id="131"]').forEach(b=>{b.outerHTML=open17(b.innerHTML,b.className)})
+ main.querySelectorAll('button[data-id="131"]').forEach(b=>{b.outerHTML=open17(b.innerHTML,b.className,data[idx]?.spec?idx:null)})
  if(idx===41&&age17!=='all')refresh17()
  if(idx===144)$('#site15').value='Педиатр';let active=document.querySelector('nav.p13 [aria-current]');if(active&&active.offsetParent)active.parentNode.scrollLeft=active.offsetLeft-45;if($('#find15'))$('#find15').value=pr;if($('#doc15'))$('#doc15').value=search}
 function nav(n){

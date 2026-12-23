@@ -60,6 +60,35 @@ for relative in sorted(assets | {"vd18/mark.png"}):
 with Image.open(v / "mark.png") as logo:
     for size, name in ((180, "apple-touch-icon"), (192, "icon-192"), (512, "icon-512")):
         logo.resize((size, size), Image.Resampling.LANCZOS).save(OUT / "icons" / (name + ".png"))
+# The health committee page is an independent static project.
+committee = ROOT / "komitet-zdravoohraneniya"
+committee_out = OUT / "komitet-zdravoohraneniya"
+committee_files = (
+    "assets/Manrope-OFL.txt",
+    "assets/adamova.webp",
+    "assets/akulenak.webp",
+    "assets/association-icon.png",
+    "assets/association-mark.webp",
+    "assets/lashchinina.webp",
+    "assets/manrope-variable.woff",
+    "assets/moscow-panorama.webp",
+    "assets/nikolaishin.webp",
+    "assets/pleshakov.webp",
+    "assets/tkachenko.webp",
+    "assets/voronin.webp",
+    "index.html",
+    "privacy.html",
+    "site.js",
+    "style.css",
+)
+for relative in committee_files:
+    source = committee / relative
+    if source.is_symlink() or not source.is_file():
+        raise SystemExit(f"Missing public committee asset: {relative}")
+    target = committee_out / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+
 if any(OUT.rglob("*.php")):
     raise SystemExit("Server source must never be deployed to Pages")
 print("Public Pages artifact prepared:", OUT)

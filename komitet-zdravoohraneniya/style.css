@@ -133,3 +133,25 @@ footer{padding:22px 0;color:#d5dfdc;background:#091719;border-top:1px solid #405
 .direction-lead strong{font-size:.93rem}
 .person:target{outline:2px solid #9f6c31;outline-offset:2px}
 .chair .portrait img{object-position:center 30%}
+
+/* A single, non-interactive frame opens onto the first screen. */
+.site-opening{display:none}
+@media (prefers-reduced-motion:no-preference){
+  [data-opening] .site-opening{display:grid;place-items:center;position:fixed;inset:0;z-index:60;pointer-events:none;animation:opening-end 940ms step-end both}
+  .site-opening__panel{position:absolute;inset-inline:0;height:calc(50% + 1px);background:#102134;animation-duration:780ms;animation-delay:130ms;animation-timing-function:cubic-bezier(.72,0,.26,1);animation-fill-mode:both}
+  .site-opening__panel--upper{top:0;border-bottom:1px solid #b3946150;animation-name:opening-upper}
+  .site-opening__panel--lower{bottom:0;animation-name:opening-lower}
+  .site-opening__brand{position:relative;width:fit-content;max-width:calc(100% - 32px);display:grid;justify-items:center;gap:10px;text-align:center;color:#fff1d9;animation:opening-brand 650ms ease both}
+  .site-opening__brand img{width:58px;height:58px;border-radius:9px}
+  .site-opening__brand strong{font:600 clamp(1.25rem,4vw,2.1rem)/1.1 Georgia,serif;letter-spacing:.045em}
+  .site-opening__brand span{font-size:clamp(.62rem,2.2vw,.76rem);letter-spacing:.115em;text-transform:uppercase;color:#e2c89d}
+  [data-opening] .hero-copy>*{--opening-delay:400ms;animation:opening-content 370ms cubic-bezier(.22,.72,.22,1) var(--opening-delay) backwards}
+  [data-opening] .hero-copy h1{--opening-delay:455ms}
+  [data-opening] .hero-copy p{--opening-delay:505ms}
+  [data-opening] .hero-copy .hero-actions{--opening-delay:555ms}
+}
+@keyframes opening-end{to{visibility:hidden}}
+@keyframes opening-upper{to{transform:translateY(-102%)}}
+@keyframes opening-lower{to{transform:translateY(102%)}}
+@keyframes opening-brand{0%,24%{opacity:1;transform:translateY(0)}70%,100%{opacity:0;transform:translateY(-11px)}}
+@keyframes opening-content{from{opacity:.5;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}

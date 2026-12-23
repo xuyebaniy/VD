@@ -29,6 +29,18 @@ menu?.addEventListener('keydown', e => {
 });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement;
+const opening = document.querySelector('.site-opening');
+if (opening && root.hasAttribute('data-opening')) {
+  const endOpening = () => root.removeAttribute('data-opening');
+  opening.addEventListener('animationend', event => {
+    if (event.target === opening) endOpening();
+  });
+  // Navigation, scrolling and keyboard access immediately leave the intro.
+  ['pointerdown', 'keydown', 'scroll', 'hashchange'].forEach(event =>
+    window.addEventListener(event, endOpening, { once: true, passive: true })
+  );
+}
 const runEntrance = (element, delay = 0, offset = 12) => {
   if (!element || reducedMotion.matches || typeof element.animate !== 'function') return;
   element.animate(
@@ -36,10 +48,6 @@ const runEntrance = (element, delay = 0, offset = 12) => {
     { duration: 530, delay, easing: 'cubic-bezier(.22, .72, .22, 1)', fill: 'backwards' }
   );
 };
-if (!reducedMotion.matches && !window.location.hash) {
-  document.querySelectorAll('.hero-copy > *')
-    .forEach((element, i) => runEntrance(element, i * 78, 16));
-}
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -48,6 +56,6 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
       if (!entry.target.contains(document.activeElement)) runEntrance(entry.target);
     }
   }, { threshold: .10 });
-  document.querySelectorAll('.section-head, .contact-panel')
+  document.querySelectorAll('.section-head, .contact-panel, .plan-counts')
     .forEach(element => reveal.observe(element));
 }
